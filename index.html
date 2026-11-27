@@ -330,6 +330,14 @@
     padding:5px 10px;border-radius:999px;white-space:nowrap;text-decoration:none;
   }
   .social-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+  .social.xbox{flex-wrap:wrap;align-items:center}
+  .social.xbox .social-actions{
+    width:100%;justify-content:flex-end;gap:8px;
+    border-top:1px dashed var(--line);padding-top:10px;margin-top:2px;
+  }
+  .social.xbox .social-cta,.social.xbox .copy-btn{
+    min-height:30px;display:inline-flex;align-items:center;
+  }
   .social.ig .social-ico{background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)}
   .social.tt .social-ico{background:#000}
   .social.x .social-ico{background:#000}
@@ -555,7 +563,7 @@
   [data-theme="dark"] .copy-btn:hover{background:linear-gradient(135deg,#159a19,#22ad22)}
   [data-theme="dark"] .tpl-head span{color:#ffd166}
   [data-theme="dark"] .tpl-head span::before{background:#ffb900;box-shadow:14px 0 0 #3fd28b,28px 0 0 #a3e635}
-  [data-theme="dark"] .social.xbox .social-ico{background:#3fd28b;color:#06160e}
+  [data-theme="dark"] .social.xbox .social-ico{background:#107c10;color:#fff;box-shadow:0 0 0 1px #3fd28b inset}
   [data-theme="dark"] .social.ubi .social-ico{background:linear-gradient(135deg,#0b3d24,#107c10)}
   [data-theme="dark"] .fab{background:linear-gradient(135deg,#0b0d0e,#107c10);border-color:#1a931a}
   [data-theme="dark"] .toast{background:linear-gradient(135deg,#0b0d0e,#7a5a00)}
@@ -1133,12 +1141,12 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
 
           <a class="social fb" href="https://www.facebook.com/share/1SnyAj1ebC/" target="_blank" rel="noopener noreferrer">
             <span class="social-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></span>
-            <span class="social-body"><strong>Facebook</strong><small>Francisco Benavides</small></span>
+            <span class="social-body"><strong>Facebook</strong><small>Fran Dev</small></span>
             <span class="social-cta">Seguir</span>
           </a>
 
           <div class="social xbox">
-            <span class="social-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg></span>
+            <span class="social-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.102 21.033A11.95 11.95 0 0 0 12 24a11.96 11.96 0 0 0 7.902-2.967c1.877-1.912-4.316-8.709-7.902-11.417c-3.582 2.708-9.779 9.505-7.898 11.417m11.16-14.406c2.5 2.961 7.484 10.313 6.076 12.912A11.94 11.94 0 0 0 24 12.004a11.95 11.95 0 0 0-3.57-8.536s-.027-.022-.082-.042a.8.8 0 0 0-.281-.045c-.592 0-1.985.434-4.805 3.246M3.654 3.426c-.057.02-.082.041-.086.042A11.96 11.96 0 0 0 0 12.004c0 2.854.998 5.473 2.661 7.533c-1.401-2.605 3.579-9.951 6.08-12.91c-2.82-2.813-4.216-3.245-4.806-3.245a.7.7 0 0 0-.281.046zM12 3.551S9.055 1.828 6.755 1.746c-.903-.033-1.454.295-1.521.339C7.379.646 9.659 0 11.984 0H12c2.334 0 4.605.646 6.766 2.085c-.068-.046-.615-.372-1.52-.339C14.946 1.828 12 3.545 12 3.545z"/></svg></span>
             <span class="social-body"><strong>Xbox</strong><small>SCAR967129</small></span>
             <span class="social-actions">
               <a class="social-cta" href="https://www.xbox.com/play/user/SCAR967129" target="_blank" rel="noopener noreferrer">Perfil</a>
