@@ -344,6 +344,23 @@
   .social.atvi .social-ico{background:linear-gradient(135deg,#1f2937,#000)}
   .social .copy-btn{padding:6px 10px;font-size:11.5px;white-space:nowrap}
 
+  /* ===== Community groups ===== */
+  .community-group + .community-group{
+    margin-top:26px;padding-top:22px;border-top:1px solid var(--line);
+  }
+  .community-head{
+    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px;
+  }
+  .community-head h3{
+    margin:0;font-size:16px;display:inline-flex;align-items:center;gap:9px;
+  }
+  .community-head h3::before{
+    content:"";width:8px;height:8px;border-radius:50%;flex:0 0 auto;
+    background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);
+  }
+  .community-head p{margin:0;color:var(--muted);font-size:13px}
+  .community-group .social-grid{margin:0}
+
   /* ===== FAQ ===== */
   details.faq{
     background:var(--surface-2);border:1px solid var(--line);border-radius:12px;
@@ -565,6 +582,7 @@
   [data-theme="dark"] .social.atvi .social-ico{background:#ffb900;color:#07090a}
   [data-theme="dark"] .fab{background:linear-gradient(135deg,#0b0d0e,#107c10);border-color:#1a931a}
   [data-theme="dark"] .toast{background:linear-gradient(135deg,#0b0d0e,#7a5a00)}
+  [data-theme="dark"] .fab,[data-theme="dark"] .toast{color:var(--ink)}
 
   /* ===== Print ===== */
   @media print{
@@ -590,7 +608,7 @@
     .section,.section:hover{transform:none;box-shadow:none;border-left:1px solid #cbd5e1}
     .meta,.meta:nth-child(n){border-top-color:#cbd5e1;background:#fff}
     .callout{padding-left:16px}
-    .callout::before,.tpl-head span::before,.social::before,.brand-mark::after{display:none}
+    .callout::before,.tpl-head span::before,.social::before,.brand-mark::after,.community-head h3::before{display:none}
     .tpl-head span{padding-left:0;color:#334155}
     .step .num,.eyebrow .n{box-shadow:none;background:#e2e8f0;color:#0f172a}
     details.faq[open]{background:#fff}
@@ -659,7 +677,7 @@
         <li><a href="#faq">Preguntas frecuentes</a></li>
         <li><a href="#seguridad">Seguridad</a></li>
         <li><a href="#checklist">Checklist final</a></li>
-        <li><a href="#redes">Conecta conmigo</a></li>
+        <li><a href="#redes">Comunidad</a></li>
       </ol>
     </nav>
 
@@ -1108,11 +1126,16 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
       <section id="redes" class="section" aria-labelledby="redes-title">
         <div class="section-head">
           <span class="eyebrow">Comunidad</span>
-          <h2 id="redes-title">Conecta conmigo</h2>
+          <h2 id="redes-title">Comunidad</h2>
         </div>
-        <p class="section-lead">Sígueme y agrégame en tus plataformas. Un clic y listo.</p>
+        <p class="section-lead">Elige cómo quieres conectar: sígueme en redes o agrégame en tus juegos.</p>
 
-        <div class="social-grid">
+        <div class="community-group">
+          <div class="community-head">
+            <h3>Conecta conmigo</h3>
+            <p>Mis redes sociales.</p>
+          </div>
+          <div class="social-grid">
           <a class="social ig" href="https://www.instagram.com/frxndev" target="_blank" rel="noopener noreferrer">
             <span class="social-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></span>
             <span class="social-body"><strong>Instagram</strong><small>@frxndev</small></span>
@@ -1142,6 +1165,15 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
             <span class="social-body"><strong>Facebook</strong><small>Fran Dev</small></span>
             <span class="social-actions"><span class="social-cta">Seguir</span></span>
           </a>
+          </div>
+        </div>
+
+        <div class="community-group">
+          <div class="community-head">
+            <h3>Juega conmigo</h3>
+            <p>Mis perfiles de juego: abre el perfil o copia el ID.</p>
+          </div>
+          <div class="social-grid">
 
           <div class="social xbox">
             <span class="social-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.102 21.033A11.95 11.95 0 0 0 12 24a11.96 11.96 0 0 0 7.902-2.967c1.877-1.912-4.316-8.709-7.902-11.417c-3.582 2.708-9.779 9.505-7.898 11.417m11.16-14.406c2.5 2.961 7.484 10.313 6.076 12.912A11.94 11.94 0 0 0 24 12.004a11.95 11.95 0 0 0-3.57-8.536s-.027-.022-.082-.042a.8.8 0 0 0-.281-.045c-.592 0-1.985.434-4.805 3.246M3.654 3.426c-.057.02-.082.041-.086.042A11.96 11.96 0 0 0 0 12.004c0 2.854.998 5.473 2.661 7.533c-1.401-2.605 3.579-9.951 6.08-12.91c-2.82-2.813-4.216-3.245-4.806-3.245a.7.7 0 0 0-.281.046zM12 3.551S9.055 1.828 6.755 1.746c-.903-.033-1.454.295-1.521.339C7.379.646 9.659 0 11.984 0H12c2.334 0 4.605.646 6.766 2.085c-.068-.046-.615-.372-1.52-.339C14.946 1.828 12 3.545 12 3.545z"/></svg></span>
@@ -1166,6 +1198,7 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
             <span class="social-actions">
               <button class="copy-btn" type="button" data-copy-text="SCAR96#7159579">Copiar ID</button>
             </span>
+          </div>
           </div>
         </div>
 
