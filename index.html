@@ -330,12 +330,12 @@
     padding:5px 10px;border-radius:999px;white-space:nowrap;text-decoration:none;
   }
   .social-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
-  .social.xbox{flex-wrap:wrap;align-items:center}
-  .social.xbox .social-actions{
+  .social.xbox,.social.ubi{flex-wrap:wrap;align-items:center}
+  .social.xbox .social-actions,.social.ubi .social-actions{
     width:100%;justify-content:flex-end;gap:8px;
     border-top:1px dashed var(--line);padding-top:10px;margin-top:2px;
   }
-  .social.xbox .social-cta,.social.xbox .copy-btn{
+  .social.xbox .social-cta,.social.xbox .copy-btn,.social.ubi .copy-btn{
     min-height:30px;display:inline-flex;align-items:center;
   }
   .social.ig .social-ico{background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)}
@@ -1155,9 +1155,11 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
           </div>
 
           <div class="social ubi">
-            <span class="social-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8h12a4 4 0 0 1 3.9 4.9l-.8 3.6A3 3 0 0 1 15 18l-1.2-1.2a2 2 0 0 0-2.8 0L9.8 18a3 3 0 0 1-5.1-1.5l-.8-3.6A4 4 0 0 1 6 8z"/><path d="M8 11v2M7 12h2M16 11h.01M18 13h.01"/></svg></span>
+            <span class="social-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M29.503 30.132a7.511 7.511 0 0 0-12.836-7.34a7.73 7.73 0 0 0-1.774 4.968a8.04 8.04 0 0 0 1.798 4.97a8.64 8.64 0 0 0 4.482 2.852a9.7 9.7 0 0 0 5.328-.156a11 11 0 0 0 4.54-2.826a12.8 12.8 0 0 0 2.824-4.557a14.3 14.3 0 0 0-.45-10.68a14.98 14.98 0 0 0-7.68-7.468a15.7 15.7 0 0 0-10.722-.53a16.52 16.52 0 0 0-8.643 6.404a17.6 17.6 0 0 0-2.974 8.407A19.1 19.1 0 0 0 4.776 33a20.2 20.2 0 0 0 7.686 9.234a20.63 20.63 0 0 0 11.571 3.26a21.06 21.06 0 0 0 11.437-3.726a21.5 21.5 0 0 0 7.557-9.368a21.61 21.61 0 0 0-9.39-27.156a21.61 21.61 0 0 0-28.062 6.18"/><path d="M29.503 30.132A10.487 10.487 0 0 0 12.64 19.736a10.63 10.63 0 0 0-3.84 7.473a13.4 13.4 0 0 0 .351 3.778a18.51 18.51 0 0 0 16.706 14.385"/></svg></span>
             <span class="social-body"><strong>Ubisoft Connect</strong><small>SCAR09 · búscame en la app</small></span>
-            <button class="copy-btn" type="button" data-copy-text="SCAR09">Copiar ID</button>
+            <span class="social-actions">
+              <button class="copy-btn" type="button" data-copy-text="SCAR09">Copiar ID</button>
+            </span>
           </div>
         </div>
 
