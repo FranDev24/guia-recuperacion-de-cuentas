@@ -1,469 +1,975 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Guía de Recuperación de Cuenta Ubisoft — Sin acceso al correo</title>
 <meta name="description" content="Guía paso a paso para recuperar tu cuenta de Ubisoft cuando perdiste el acceso al correo registrado, sin perder progreso ni compras. Método oficial.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7f9">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Guía de Recuperación de Cuenta Ubisoft">
+<meta property="og:description" content="Recupera tu cuenta sin acceso al correo registrado, sin perder progreso, logros ni compras. Método oficial y gratuito.">
+<meta property="og:url" content="https://guia-recuperacion-ubisoft.vercel.app">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='bold' fill='white' text-anchor='middle'%3EU%3C/text%3E%3C/svg%3E">
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem('guia-theme');
+    if(!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  }catch(e){}
+})();
+</script>
 <style>
+  /* ===== Tokens ===== */
+  *,*::before,*::after{box-sizing:border-box}
+
   :root{
-    --bg:#f5f7fb;
-    --card:#ffffff;
-    --ink:#0f172a;
-    --muted:#475569;
-    --line:#e2e8f0;
-    --brand:#0b1220;
+    --bg:#f6f7f9;
+    --bg-2:#eef0f4;
+    --surface:#ffffff;
+    --surface-2:#fbfcfe;
+    --ink:#0b1220;
+    --ink-2:#334155;
+    --muted:#5b6b82;
+    --line:#e4e8ef;
+    --line-strong:#d3d9e3;
     --accent:#2563eb;
-    --accent-2:#1d4ed8;
-    --accent-soft:#eff6ff;
-    --ok:#047857;
-    --ok-soft:#ecfdf5;
-    --warn:#b45309;
-    --warn-soft:#fffbeb;
-    --danger:#b91c1c;
-    --danger-soft:#fef2f2;
-    --radius:16px;
-    --shadow:0 12px 34px rgba(2,6,23,.08);
+    --accent-ink:#1d4ed8;
+    --accent-soft:#eef4ff;
+    --violet:#7c3aed;
+    --on-accent:#ffffff;
+    --ok:#047857; --ok-soft:#ecfdf5; --ok-ink:#065f46;
+    --warn:#b45309; --warn-soft:#fffbeb; --warn-ink:#92400e;
+    --danger:#b91c1c; --danger-soft:#fef2f2; --danger-ink:#991b1b;
+    --info-ink:#1e3a8a;
+    --btn:#1d4ed8; --btn-hover:#1e40af;
+    --code-bg:#0b1220;
+    --code-head:#111a2e;
+    --code-line:#1e293b;
+    --code-ink:#e2e8f0;
+    --shadow:0 1px 2px rgba(2,6,23,.04),0 18px 40px -24px rgba(2,6,23,.28);
+    --radius:18px;
+    --radius-sm:12px;
+    --sidebar-w:288px;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
   }
-  *{box-sizing:border-box}
+
+  [data-theme="dark"]{
+    --bg:#070b14;
+    --bg-2:#0b1120;
+    --surface:#0f172a;
+    --surface-2:#111c30;
+    --ink:#e6ebf3;
+    --ink-2:#c3ccda;
+    --muted:#94a3b8;
+    --line:#1e2a3f;
+    --line-strong:#2a3a55;
+    --accent:#60a5fa;
+    --accent-ink:#93c5fd;
+    --accent-soft:#12233f;
+    --violet:#a78bfa;
+    --on-accent:#06101f;
+    --ok:#34d399; --ok-soft:#0d2a22; --ok-ink:#6ee7b7;
+    --warn:#fbbf24; --warn-soft:#2a2110; --warn-ink:#fcd34d;
+    --danger:#f87171; --danger-soft:#2a1414; --danger-ink:#fca5a5;
+    --info-ink:#93c5fd;
+    --btn:#2563eb; --btn-hover:#3b82f6;
+    --code-bg:#05080f;
+    --code-head:#0b1220;
+    --code-line:#1e293b;
+    --code-ink:#e2e8f0;
+    --shadow:0 1px 2px rgba(0,0,0,.5),0 24px 50px -24px rgba(0,0,0,.8);
+  }
+
+  /* ===== Base ===== */
   html{scroll-behavior:smooth}
   body{
     margin:0;background:var(--bg);color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;
-    line-height:1.68;-webkit-font-smoothing:antialiased;
+    font-family:var(--font);line-height:1.7;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    -webkit-text-size-adjust:100%;text-size-adjust:100%;
   }
-  a{color:var(--accent);text-decoration:none}
+  svg{max-width:100%}
+  a{color:var(--accent);text-decoration:none;text-underline-offset:3px}
   a:hover{text-decoration:underline}
-  .wrap{max-width:920px;margin:0 auto;padding:0 18px 90px}
+  a[target="_blank"]::after{content:"↗" / "";display:inline-block;margin-left:3px;font-size:.85em;line-height:1;color:var(--muted)}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+  ::selection{background:var(--accent);color:var(--on-accent)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
-  /* Hero */
-  header.hero{
-    background:linear-gradient(135deg,#070d1a 0%,#0f2a5c 55%,#1d4ed8 100%);
-    color:#fff;padding:58px 18px 50px;position:relative;overflow:hidden;
+  .skip-link{
+    position:fixed;left:16px;top:-100px;z-index:100;
+    background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;
+    font-weight:800;font-size:14px;transition:top .2s;
   }
-  header.hero::after{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(circle at 82% 18%,rgba(96,165,250,.38),transparent 46%),
-               radial-gradient(circle at 8% 92%,rgba(37,99,235,.35),transparent 42%);
+  .skip-link:focus{top:16px}
+
+  /* ===== Layout ===== */
+  .app{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);min-height:100vh}
+
+  .sidebar{
+    position:sticky;top:0;height:100vh;overflow-y:auto;
+    padding:26px 20px;background:var(--surface);border-right:1px solid var(--line);
+    display:flex;flex-direction:column;gap:18px;
+    scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent;
   }
-  .hero-inner{max-width:920px;margin:0 auto;position:relative;z-index:1}
+
+  .brand{display:flex;align-items:center;gap:12px;padding:2px 6px 14px;border-bottom:1px solid var(--line)}
+  .brand-mark{
+    width:38px;height:38px;border-radius:11px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--accent),var(--violet));
+    color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px;
+    letter-spacing:-.02em;box-shadow:0 8px 18px -10px var(--accent);
+  }
+  .brand strong{display:block;font-size:15px;letter-spacing:-.01em}
+  .brand small{display:block;color:var(--muted);font-size:11.5px;font-weight:600}
+
+  .progress-wrap{display:flex;align-items:center;gap:10px;padding:0 6px}
+  .progress-track{flex:1;height:6px;background:var(--bg-2);border-radius:999px;overflow:hidden}
+  .progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--violet));border-radius:999px;transition:width .1s linear}
+  .progress-label{font-size:11.5px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
+
+  .toc-title{font-size:10.5px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;padding:0 6px}
+  .toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+  .toc a{
+    display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;
+    color:var(--ink-2);font-size:13.5px;font-weight:600;line-height:1.35;
+    transition:background .15s,color .15s;
+  }
+  .toc a::before{
+    content:"";width:5px;height:5px;border-radius:50%;background:var(--line-strong);
+    flex:0 0 auto;transition:background .15s,transform .15s;
+  }
+  .toc a:hover{background:var(--bg-2);color:var(--ink);text-decoration:none}
+  .toc a.active{background:var(--accent-soft);color:var(--accent-ink)}
+  .toc a.active::before{background:var(--accent);transform:scale(1.6)}
+
+  .sidebar-footer{margin-top:auto;display:flex;flex-direction:column;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
+  .theme-toggle{
+    display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;
+    border:1px solid var(--line);border-radius:12px;background:var(--surface-2);
+    color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer;
+    transition:border-color .15s,background .15s;
+  }
+  .theme-toggle:hover{border-color:var(--line-strong);background:var(--bg-2)}
+  .theme-toggle svg{width:18px;height:18px;flex:0 0 auto}
+  .sidebar-note{margin:0;padding:0 6px;color:var(--muted);font-size:11.5px;line-height:1.5}
+
+  /* ===== Content ===== */
+  .content{max-width:900px;width:100%;margin:0 auto;padding:40px 28px 70px}
+  .site-footer{max-width:900px;margin:0 auto;padding:0 28px 44px}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;overflow:hidden;background:var(--surface);
+    border:1px solid var(--line);border-radius:26px;
+    padding:clamp(26px,4vw,46px);box-shadow:var(--shadow);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.9;
+    background:
+      radial-gradient(620px 260px at 88% -12%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 70%),
+      radial-gradient(520px 240px at -12% 112%,color-mix(in srgb,var(--violet) 15%,transparent),transparent 70%);
+  }
+  [data-theme="dark"] .hero::before{opacity:.6}
+  .hero > *{position:relative;z-index:1}
+
   .kicker{
-    display:inline-block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
-    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
-    padding:7px 13px;border-radius:999px;margin-bottom:18px;font-weight:600;
+    display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;
+    font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:800;
+    color:var(--accent-ink);background:var(--accent-soft);
+    border:1px solid color-mix(in srgb,var(--accent) 24%,transparent);
+    padding:6px 12px;border-radius:999px;
   }
-  h1{font-size:clamp(28px,4.6vw,46px);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em;font-weight:800}
-  .hero p{font-size:clamp(15px,2vw,18px);color:#cbd5e1;max-width:700px;margin:0 0 26px}
-  .badges{display:flex;flex-wrap:wrap;gap:10px}
-  .badge{
-    display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);
-    border:1px solid rgba(255,255,255,.22);color:#e2e8f0;padding:8px 13px;
-    border-radius:999px;font-size:13px;font-weight:600;
+  .kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+
+  h1{
+    font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.04;letter-spacing:-.035em;
+    font-weight:850;margin:0 0 16px;text-wrap:balance;
+  }
+  .lead{
+    font-size:clamp(1rem,1.6vw,1.15rem);color:var(--muted);
+    max-width:62ch;margin:0 0 28px;text-wrap:pretty;
   }
 
-  /* Cards & sections */
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 26px}
-  section{margin-top:26px}
-  h2{font-size:clamp(21px,2.6vw,28px);margin:0 0 6px;letter-spacing:-.01em;font-weight:800}
-  h3{font-size:18px;margin:22px 0 8px;font-weight:750}
-  .section-lead{color:var(--muted);margin:0 0 18px;font-size:15.5px}
-  .eyebrow{
-    display:inline-block;font-size:12px;font-weight:800;letter-spacing:.12em;
-    text-transform:uppercase;color:var(--accent);background:var(--accent-soft);
-    padding:5px 10px;border-radius:999px;margin-bottom:10px;
+  .meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .meta{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .meta-k{display:block;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .meta-v{display:block;font-size:19px;font-weight:850;letter-spacing:-.02em;color:var(--ink)}
+  .meta-s{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:1px}
+
+  /* ===== Sections ===== */
+  .section{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:clamp(22px,3vw,34px);margin-top:22px;box-shadow:var(--shadow);
+    scroll-margin-top:24px;
   }
+  .section-head{margin-bottom:4px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;margin-bottom:10px;
+    font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--accent-ink);background:var(--accent-soft);
+    padding:5px 10px;border-radius:999px;
+  }
+  .eyebrow .n{
+    display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;
+    background:var(--accent);color:var(--on-accent);font-size:10.5px;letter-spacing:0;
+  }
+  h2{
+    font-size:clamp(1.35rem,2.4vw,1.8rem);line-height:1.15;letter-spacing:-.025em;
+    font-weight:850;margin:0 0 8px;text-wrap:balance;
+  }
+  h3{font-size:1.05rem;line-height:1.3;letter-spacing:-.01em;font-weight:800;margin:26px 0 8px}
+  .section-lead{color:var(--muted);margin:0 0 20px;font-size:15px;max-width:68ch;text-wrap:pretty}
   p{margin:10px 0}
   ul,ol{margin:10px 0;padding-left:22px}
   li{margin:7px 0}
+  li::marker{color:var(--muted)}
+  strong{font-weight:800}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:16px}
 
-  /* TOC */
-  .toc ol{columns:2;column-gap:34px;margin:8px 0 0;padding-left:20px}
-  .toc li{margin:6px 0}
-  @media(max-width:640px){.toc ol{columns:1}}
-
-  /* Flow */
-  .flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:8px 0 4px}
+  /* ===== Flow ===== */
+  .flow{
+    list-style:none;padding:0;margin:18px 0 6px;counter-reset:flow;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px;
+  }
   .flow .node{
-    flex:1 1 120px;min-width:120px;background:var(--accent-soft);border:1px solid #dbeafe;
-    border-radius:12px;padding:12px 12px;text-align:center;font-weight:700;font-size:13.5px;color:#1e3a8a;
+    background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 18%,transparent);
+    border-radius:12px;padding:12px 12px 12px 14px;
+    font-weight:800;font-size:13px;color:var(--accent-ink);line-height:1.3;
   }
-  .flow .node small{display:block;font-weight:600;color:#3b5b9a;font-size:11.5px;margin-top:3px}
+  .flow .node::before{
+    counter-increment:flow;content:counter(flow);
+    display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;
+    background:var(--accent);color:var(--on-accent);font-size:11px;
+    margin-right:7px;vertical-align:-4px;
+  }
+  .flow .node small{display:block;font-weight:600;color:var(--muted);font-size:11px;margin-top:4px}
 
-  /* Steps */
-  .step{
-    display:flex;gap:16px;padding:18px 0;border-top:1px solid var(--line);
+  /* ===== Steps ===== */
+  .steps{list-style:none;padding:0;margin:18px 0 0}
+  .step{position:relative;display:grid;grid-template-columns:38px minmax(0,1fr);gap:16px;padding-bottom:20px}
+  .step:last-child{padding-bottom:0}
+  .step:not(:last-child)::before{
+    content:"";position:absolute;left:18px;top:40px;bottom:0;width:2px;
+    background:var(--line);border-radius:2px;
   }
-  .step:first-of-type{border-top:0}
   .step .num{
-    flex:0 0 34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;
-    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;
+    width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--on-accent);
+    display:grid;place-items:center;font-weight:850;font-size:15px;position:relative;z-index:1;
+    box-shadow:0 0 0 5px var(--surface);
   }
-  .step .body{flex:1;min-width:0}
-  .step .body h4{margin:0 0 4px;font-size:16px;font-weight:750}
-  .step .body p{margin:4px 0;color:var(--muted);font-size:15px}
+  .step h3{margin:6px 0 4px;font-size:15.5px;font-weight:800;letter-spacing:-.01em}
+  .step p{margin:4px 0;color:var(--muted);font-size:14.5px}
 
-  /* Callouts */
-  .callout{border-radius:12px;padding:14px 16px;margin:14px 0;font-size:14.5px;border:1px solid}
+  /* ===== Callouts ===== */
+  .callout{
+    border-radius:12px;padding:14px 16px;margin:16px 0;font-size:14.5px;
+    border:1px solid;border-left-width:4px;line-height:1.6;
+  }
   .callout strong{font-weight:800}
-  .callout.tip{background:var(--ok-soft);border-color:#bbf7d0;color:#065f46}
-  .callout.warn{background:var(--warn-soft);border-color:#fde68a;color:#92400e}
-  .callout.danger{background:var(--danger-soft);border-color:#fecaca;color:#991b1b}
-  .callout.info{background:var(--accent-soft);border-color:#dbeafe;color:#1e3a8a}
+  .callout.tip{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 32%,transparent);color:var(--ok-ink)}
+  .callout.warn{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 38%,transparent);color:var(--warn-ink)}
+  .callout.danger{background:var(--danger-soft);border-color:color-mix(in srgb,var(--danger) 38%,transparent);color:var(--danger-ink)}
+  .callout.info{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 26%,transparent);color:var(--info-ink)}
 
-  /* Table */
-  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
-  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{background:#f8fafc;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#334155}
-  tr:last-child td{border-bottom:0}
+  /* ===== Table ===== */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:16px 0}
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:var(--surface-2);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:800}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:var(--surface-2)}
 
-  /* Templates */
-  .tpl{position:relative;background:#0b1220;border-radius:12px;padding:0;margin:12px 0 18px;overflow:hidden;border:1px solid #1e293b}
-  .tpl .tpl-head{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:#111a2e;border-bottom:1px solid #1e293b}
-  .tpl .tpl-head span{color:#93c5fd;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-  .tpl pre{margin:0;padding:16px;color:#e2e8f0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
-  .copy-btn{
-    background:#2563eb;color:#fff;border:0;border-radius:8px;padding:6px 12px;
-    font-size:12.5px;font-weight:700;cursor:pointer;transition:background .15s;
+  /* ===== Templates ===== */
+  .tpl{
+    background:var(--code-bg);border:1px solid var(--code-line);border-radius:14px;
+    margin:12px 0 20px;overflow:hidden;
+    box-shadow:0 14px 34px -20px rgba(0,0,0,.55);
   }
-  .copy-btn:hover{background:#1d4ed8}
+  .tpl-head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    padding:9px 14px;background:var(--code-head);border-bottom:1px solid var(--code-line);
+  }
+  .tpl-head span{color:#93c5fd;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+  .tpl pre{
+    margin:0;padding:16px;color:var(--code-ink);font-family:var(--mono);
+    font-size:12.8px;line-height:1.65;white-space:pre-wrap;word-break:break-word;
+  }
+  .copy-btn{
+    display:inline-flex;align-items:center;gap:6px;background:var(--btn);color:#fff;
+    border:0;border-radius:8px;padding:6px 12px;font:inherit;font-size:12px;
+    font-weight:800;cursor:pointer;transition:background .15s,transform .1s;
+  }
+  .copy-btn:hover{background:var(--btn-hover)}
+  .copy-btn:active{transform:scale(.97)}
 
-  /* Social */
-  .social-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:16px 0}
-  .social{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;transition:transform .12s,box-shadow .12s;text-decoration:none;color:var(--ink)}
-  .social:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(2,6,23,.10);text-decoration:none}
-  .social-ico{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#fff;flex:0 0 auto}
-  .social-ico svg{width:21px;height:21px;display:block}
+  /* ===== Social ===== */
+  .social-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:18px 0}
+  .social{
+    display:flex;align-items:center;gap:12px;padding:14px;
+    border:1px solid var(--line);border-radius:14px;background:var(--surface-2);
+    transition:transform .15s,border-color .15s,box-shadow .15s;
+    text-decoration:none;color:var(--ink);
+  }
+  .social:hover{
+    transform:translateY(-2px);border-color:var(--line-strong);
+    box-shadow:0 12px 26px -16px rgba(2,6,23,.45);text-decoration:none;
+  }
+  .social-ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;flex:0 0 auto}
+  .social-ico svg{width:21px;height:21px}
   .social-body{flex:1;min-width:0}
-  .social-body strong{display:block;font-size:14.5px;font-weight:800}
-  .social-body small{display:block;color:var(--muted);font-size:12.5px}
-  .social-cta{font-size:12.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:6px 10px;border-radius:999px;white-space:nowrap}
+  .social-body strong{display:block;font-size:14px;font-weight:800}
+  .social-body small{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .social-cta{
+    font-size:11.5px;font-weight:800;color:var(--accent-ink);background:var(--accent-soft);
+    padding:5px 10px;border-radius:999px;white-space:nowrap;text-decoration:none;
+  }
+  .social-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
   .social.ig .social-ico{background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)}
   .social.tt .social-ico{background:#000}
   .social.x .social-ico{background:#000}
   .social.th .social-ico{background:#000}
   .social.fb .social-ico{background:#1877f2}
   .social.xbox .social-ico{background:#107c10}
-  .social.ubi .social-ico{background:#0b1220}
-  .social .copy-btn{padding:6px 10px;font-size:12px;white-space:nowrap}
+  .social.ubi .social-ico{background:linear-gradient(135deg,#0b1220,#2563eb)}
+  .social .copy-btn{padding:6px 10px;font-size:11.5px;white-space:nowrap}
 
-  /* FAQ */
-  details.faq{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:2px 16px;margin:10px 0}
-  details.faq summary{cursor:pointer;font-weight:700;padding:13px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
-  details.faq summary::-webkit-details-marker{display:none}
-  details.faq summary::after{content:"+";font-weight:800;color:var(--accent)}
-  details.faq[open] summary::after{content:"–"}
-  details.faq p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
-
-  /* Checklist */
-  .checklist{list-style:none;padding-left:0}
-  .checklist li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line)}
-  .checklist li:last-child{border-bottom:0}
-  .checklist input{width:18px;height:18px;margin-top:3px;accent-color:var(--accent);flex:0 0 auto}
-
-  /* Footer */
-  footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center;line-height:1.7}
-  footer .disclaimer{max-width:640px;margin:0 auto}
-
-  /* FAB */
-  .fab{
-    position:fixed;right:20px;bottom:20px;z-index:20;background:var(--brand);color:#fff;
-    border:0;border-radius:999px;padding:13px 18px;font-size:14px;font-weight:700;
-    cursor:pointer;box-shadow:0 12px 30px rgba(2,6,23,.35);
+  /* ===== FAQ ===== */
+  details.faq{
+    background:var(--surface-2);border:1px solid var(--line);border-radius:12px;
+    padding:0 16px;margin:10px 0;transition:border-color .15s;
   }
-  .fab:hover{background:#1e293b}
+  details.faq:hover{border-color:var(--line-strong)}
+  details.faq summary{
+    cursor:pointer;font-weight:750;padding:14px 0;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:14.5px;
+  }
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";font-weight:800;color:var(--accent);font-size:18px;line-height:1}
+  details.faq[open] summary::after{content:"–"}
+  details.faq p{color:var(--muted);margin:0 0 14px;font-size:14px}
 
-  /* Print */
+  /* ===== Checklist ===== */
+  .checklist{list-style:none;padding-left:0;margin:14px 0}
+  .checklist li{padding:0;margin:0;border-bottom:1px dashed var(--line)}
+  .checklist li:last-child{border-bottom:0}
+  .checklist label{display:flex;gap:11px;align-items:flex-start;padding:11px 2px;cursor:pointer;font-size:14.5px}
+  .checklist input{width:19px;height:19px;margin-top:3px;accent-color:var(--accent);flex:0 0 auto}
+  .checklist label:has(input:checked){color:var(--muted);text-decoration:line-through}
+
+  /* ===== Footer ===== */
+  .site-footer{
+    margin-top:36px;padding:26px 4px 10px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:12.5px;line-height:1.7;text-align:center;
+  }
+  .site-footer .disclaimer{max-width:640px;margin:0 auto 10px}
+  .site-footer a{font-weight:600}
+
+  /* ===== FAB + toast ===== */
+  .fab{
+    position:fixed;right:20px;bottom:20px;z-index:30;
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--ink);color:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 80%,transparent);
+    border-radius:999px;padding:12px 18px;font:inherit;font-size:13.5px;font-weight:800;
+    cursor:pointer;box-shadow:0 16px 34px -12px rgba(2,6,23,.5);
+    transition:transform .15s,filter .15s;
+  }
+  .fab:hover{transform:translateY(-2px);filter:brightness(1.05)}
+  .fab svg{width:16px;height:16px}
+
+  .toast{
+    position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:40;
+    background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;
+    font-size:13px;font-weight:700;opacity:0;pointer-events:none;
+    transition:opacity .2s,transform .2s;box-shadow:0 16px 34px -12px rgba(2,6,23,.5);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ===== Responsive ===== */
+  @media (max-width:1023px){
+    .app{display:block}
+    .sidebar{
+      position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);
+      padding:16px 18px;gap:14px;
+    }
+    .brand{padding-bottom:12px}
+    .toc ol{flex-direction:row;gap:8px;overflow-x:auto;padding-bottom:6px}
+    .toc li{flex:0 0 auto}
+    .toc a{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:var(--surface-2)}
+    .toc a::before{display:none}
+    .toc a.active{border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+    .sidebar-footer{flex-direction:row;align-items:center;justify-content:space-between;margin-top:0}
+    .theme-toggle{width:auto}
+    .sidebar-note{display:none}
+    .content{padding:24px 18px 64px}
+    .site-footer{padding:0 18px 40px}
+  }
+
+  @media (max-width:560px){
+    .hero{border-radius:18px}
+    .section{border-radius:14px}
+    .meta-grid{grid-template-columns:repeat(2,1fr)}
+    .step{grid-template-columns:32px minmax(0,1fr);gap:12px}
+    .step .num{width:32px;height:32px;font-size:13.5px;box-shadow:0 0 0 4px var(--surface)}
+    .step:not(:last-child)::before{left:15px;top:34px}
+    .fab{right:14px;bottom:14px;padding:11px 15px;font-size:12.5px}
+    .toast{max-width:calc(100vw - 28px);text-align:center}
+  }
+
+  /* ===== Refresh visual (dashboard) ===== */
+  :root{
+    --accent:#4f46e5;
+    --accent-ink:#4338ca;
+    --accent-soft:#eef2ff;
+    --violet:#7c3aed;
+    --btn:#4f46e5; --btn-hover:#4338ca;
+    --shadow-hover:0 22px 50px -24px rgba(49,46,129,.45);
+  }
+  [data-theme="dark"]{
+    --bg:#07090a;
+    --bg-2:#0c0f11;
+    --surface:#111417;
+    --surface-2:#161a1e;
+    --ink:#f3f5f7;
+    --ink-2:#cbd1d8;
+    --muted:#98a2ac;
+    --line:#262b30;
+    --line-strong:#394148;
+    --accent:#3fd28b;
+    --accent-ink:#7ee2b1;
+    --accent-soft:#0d2a1e;
+    --violet:#ffb900;
+    --on-accent:#06160e;
+    --ok:#3fd28b; --ok-soft:#0d2a1e; --ok-ink:#7ee2b1;
+    --warn:#ffb900; --warn-soft:#2a2008; --warn-ink:#ffd166;
+    --danger:#ff6b6b; --danger-soft:#2a1212; --danger-ink:#ff9c9c;
+    --info-ink:#7ee2b1;
+    --btn:#107c10; --btn-hover:#1a931a;
+    --code-bg:#050607; --code-head:#0b0e10; --code-line:#1b2024; --code-ink:#dfe5ea;
+    --shadow:0 1px 2px rgba(0,0,0,.6),0 24px 50px -24px rgba(0,0,0,.9);
+  }
+
+  .app{
+    background:
+      radial-gradient(900px 480px at 100% 0%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 60%),
+      radial-gradient(700px 420px at 0% 100%,color-mix(in srgb,var(--violet) 7%,transparent),transparent 60%),
+      var(--bg);
+  }
+
+  .sidebar{
+    background:linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--accent-soft) 45%,var(--surface)));
+    box-shadow:1px 0 0 var(--line),12px 0 40px -30px rgba(15,23,42,.45);
+  }
+  .brand-mark{
+    position:relative;
+    background:linear-gradient(135deg,#4f46e5,#9333ea 55%,#2563eb);
+    box-shadow:0 10px 24px -8px rgba(79,70,229,.75);
+  }
+  .brand-mark::after{content:"";position:absolute;inset:3px;border:1px solid rgba(255,255,255,.35);border-radius:8px}
+  .toc a.active{box-shadow:inset 3px 0 0 var(--accent),0 8px 20px -14px rgba(79,70,229,.8)}
+  .progress-bar{
+    background:linear-gradient(90deg,#4f46e5,#a855f7,#2563eb);
+    background-size:200% 100%;animation:progressFlow 3s linear infinite;
+  }
+  @keyframes progressFlow{to{background-position:200% 0}}
+
+  .hero{
+    border-color:color-mix(in srgb,var(--accent) 22%,var(--line));
+    background:linear-gradient(135deg,var(--surface),color-mix(in srgb,var(--accent-soft) 55%,var(--surface)));
+  }
+  .hero::before{
+    background:
+      radial-gradient(680px 300px at 92% -8%,color-mix(in srgb,var(--accent) 30%,transparent),transparent 68%),
+      radial-gradient(520px 260px at -8% 110%,color-mix(in srgb,var(--violet) 24%,transparent),transparent 70%);
+  }
+  .kicker{
+    background:linear-gradient(90deg,var(--accent-soft),color-mix(in srgb,var(--violet) 14%,var(--accent-soft)));
+    border-color:color-mix(in srgb,var(--accent) 35%,transparent);
+  }
+
+  .meta{border-top:3px solid var(--accent);background:linear-gradient(180deg,var(--surface-2),var(--surface))}
+  .meta:nth-child(2){border-top-color:#7c3aed}
+  .meta:nth-child(3){border-top-color:#059669}
+  .meta:nth-child(4){border-top-color:#0891b2}
+
+  .section{
+    border-left:4px solid color-mix(in srgb,var(--accent) 35%,var(--line));
+    transition:transform .2s,box-shadow .2s,border-color .2s;
+  }
+  .section:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-left-color:var(--accent)}
+  .eyebrow{background:linear-gradient(90deg,var(--accent-soft),color-mix(in srgb,var(--violet) 12%,var(--accent-soft)))}
+  .eyebrow .n{box-shadow:0 4px 12px -4px var(--accent)}
+  .flow .node{box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--accent) 35%,transparent)}
+
+  .step .num{background:linear-gradient(135deg,var(--accent),var(--violet));box-shadow:0 0 0 5px var(--surface),0 8px 18px -8px var(--accent)}
+  .step:not(:last-child)::before{background:linear-gradient(180deg,var(--accent),var(--line))}
+
+  .callout{position:relative;padding-left:44px}
+  .callout::before{
+    content:"";position:absolute;left:14px;top:14px;width:20px;height:20px;border-radius:50%;
+    display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;
+  }
+  .callout.tip::before{content:"✓";background:var(--ok)}
+  .callout.warn::before{content:"!";background:var(--warn)}
+  .callout.info::before{content:"i";background:var(--accent)}
+  .callout.danger::before{content:"!";background:var(--danger)}
+
+  thead th{background:linear-gradient(90deg,var(--accent-soft),var(--surface-2))}
+  tbody tr:nth-child(even){background:color-mix(in srgb,var(--surface-2) 60%,transparent)}
+  tbody tr:hover{background:var(--accent-soft)}
+
+  .tpl-head span{position:relative;padding-left:48px;color:#c7d2fe}
+  .tpl-head span::before{
+    content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
+    width:9px;height:9px;border-radius:50%;background:#fb7185;
+    box-shadow:14px 0 0 #fbbf24,28px 0 0 #34d399;
+  }
+  .copy-btn{background:linear-gradient(135deg,#4f46e5,#7c3aed);box-shadow:0 6px 16px -8px #4f46e5}
+
+  details.faq summary::after{transition:transform .2s}
+  details.faq[open]{background:linear-gradient(135deg,var(--accent-soft),var(--surface-2));border-color:color-mix(in srgb,var(--accent) 30%,var(--line))}
+  details.faq[open] summary::after{transform:rotate(180deg)}
+
+  .social{position:relative;overflow:hidden}
+  .social::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:transparent;transition:background .15s}
+  .social:hover::before{background:var(--accent)}
+
+  .fab{background:linear-gradient(135deg,var(--ink),color-mix(in srgb,var(--accent) 55%,var(--ink)));border-color:transparent}
+  .toast{background:linear-gradient(135deg,var(--ink),color-mix(in srgb,var(--violet) 45%,var(--ink)))}
+
+  /* ===== Dark palette: Xbox (negro + verde + dorado) ===== */
+  [data-theme="dark"] .brand-mark{background:linear-gradient(135deg,#107c10,#3fd28b 55%,#ffb900);box-shadow:0 10px 24px -8px rgba(63,210,139,.5)}
+  [data-theme="dark"] .brand-mark::after{border-color:rgba(255,255,255,.28)}
+  [data-theme="dark"] .progress-bar{background:linear-gradient(90deg,#107c10,#ffb900,#3fd28b)}
+  [data-theme="dark"] .meta:nth-child(2){border-top-color:#ffb900}
+  [data-theme="dark"] .meta:nth-child(3){border-top-color:#3fd28b}
+  [data-theme="dark"] .meta:nth-child(4){border-top-color:#a3e635}
+  [data-theme="dark"] .step .num{background:linear-gradient(135deg,#107c10,#3fd28b)}
+  [data-theme="dark"] .step:not(:last-child)::before{background:linear-gradient(180deg,#3fd28b,var(--line))}
+  [data-theme="dark"] .copy-btn{background:linear-gradient(135deg,#107c10,#1a931a);box-shadow:0 6px 16px -8px rgba(16,124,16,.9)}
+  [data-theme="dark"] .copy-btn:hover{background:linear-gradient(135deg,#159a19,#22ad22)}
+  [data-theme="dark"] .tpl-head span{color:#ffd166}
+  [data-theme="dark"] .tpl-head span::before{background:#ffb900;box-shadow:14px 0 0 #3fd28b,28px 0 0 #a3e635}
+  [data-theme="dark"] .social.xbox .social-ico{background:#3fd28b;color:#06160e}
+  [data-theme="dark"] .social.ubi .social-ico{background:linear-gradient(135deg,#0b3d24,#107c10)}
+  [data-theme="dark"] .fab{background:linear-gradient(135deg,#0b0d0e,#107c10);border-color:#1a931a}
+  [data-theme="dark"] .toast{background:linear-gradient(135deg,#0b0d0e,#7a5a00)}
+
+  /* ===== Print ===== */
   @media print{
-    body{background:#fff}
-    header.hero{background:#0b1220 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .no-print{display:none !important}
-    .card{box-shadow:none;border:1px solid #cbd5e1;break-inside:avoid}
-    section{break-inside:avoid}
-    a{color:#0f172a;text-decoration:none}
-    .tpl{break-inside:avoid}
+    @page{margin:14mm}
+    body{background:#fff;color:#000}
+    .sidebar,.fab,.toast,.skip-link{display:none !important}
+    .app{display:block}
+    .content{max-width:none;padding:0}
+    .site-footer{max-width:none;padding:0}
+    .hero,.section{box-shadow:none;border:1px solid #cbd5e1;break-inside:avoid}
+    .hero::before{display:none}
+    .section{page-break-inside:avoid}
+    .tpl{background:#fff;border:1px solid #cbd5e1;break-inside:avoid;box-shadow:none}
+    .tpl-head{background:#f1f5f9;border-bottom:1px solid #cbd5e1}
+    .tpl-head span{color:#334155}
+    .tpl pre{color:#0f172a}
+    .copy-btn{display:none}
+    a{color:#000;text-decoration:none}
+    .meta-grid{grid-template-columns:repeat(4,1fr)}
+    .app{background:#fff}
+    .sidebar{background:#fff;box-shadow:none}
+    .hero{background:#fff;border-color:#cbd5e1}
+    .section,.section:hover{transform:none;box-shadow:none;border-left:1px solid #cbd5e1}
+    .meta,.meta:nth-child(n){border-top-color:#cbd5e1;background:#fff}
+    .callout{padding-left:16px}
+    .callout::before,.tpl-head span::before,.social::before,.brand-mark::after{display:none}
+    .tpl-head span{padding-left:0;color:#334155}
+    .step .num,.eyebrow .n{box-shadow:none;background:#e2e8f0;color:#0f172a}
+    details.faq[open]{background:#fff}
+    details.faq summary::after{transform:none}
+    [data-theme="dark"] .tpl-head span{color:#334155}
+    [data-theme="dark"] .step .num,[data-theme="dark"] .eyebrow .n{background:#e2e8f0;color:#0f172a}
+    [data-theme="dark"] .brand-mark::after{display:none}
+    [data-theme="dark"] .copy-btn{background:#e2e8f0;color:#0f172a;box-shadow:none}
+  }
+
+  /* ===== Contraste forzado / alto contraste ===== */
+  @media (forced-colors: active){
+    :focus,:focus-visible{outline:3px solid Highlight;outline-offset:2px}
+    .hero,.section,.tpl,.callout,.table-wrap,.details,.faq,.social{border:1px solid CanvasText}
+    .toc a.active{outline:2px solid Highlight}
+    .progress-bar{background:Highlight;forced-color-adjust:none}
+    .step .num,.brand-mark{forced-color-adjust:none}
+  }
+
+  @media (prefers-contrast: more){
+    :root{--line:var(--line-strong);--muted:var(--ink-2)}
+  }
+
+  /* ===== Motion ===== */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{
+      animation-duration:.01ms !important;animation-iteration-count:1 !important;
+      transition-duration:.01ms !important;scroll-behavior:auto !important;
+    }
   }
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="hero-inner">
-    <span class="kicker">Guía oficial · Paso a paso</span>
-    <h1>Recupera tu cuenta de Ubisoft sin acceso al correo registrado</h1>
-    <p>Método oficial para cambiar el correo de tu cuenta y conservar tu progreso, logros y compras. Sin pagar a terceros y sin crear cuentas nuevas.</p>
-    <div class="badges">
-      <span class="badge">⏱ 30–60 min</span>
-      <span class="badge">🟢 Dificultad media</span>
-      <span class="badge">💸 Gratis</span>
-      <span class="badge">🎮 Progreso intacto</span>
-    </div>
-  </div>
-</header>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-<main class="wrap">
+<div class="app">
 
-  <nav class="toc card no-print" aria-label="Índice">
-    <h2>Índice</h2>
-    <ol>
-      <li><a href="#antes">Antes de empezar</a></li>
-      <li><a href="#fase1">Fase 1 · Identifica tu cuenta</a></li>
-      <li><a href="#fase2">Fase 2 · Reúne pruebas</a></li>
-      <li><a href="#fase3">Fase 3 · Abre el caso</a></li>
-      <li><a href="#fase4">Fase 4 · Verifica la titularidad</a></li>
-      <li><a href="#fase5">Fase 5 · Cambia el correo</a></li>
-      <li><a href="#fase6">Fase 6 · Después del cambio</a></li>
-      <li><a href="#especiales">Casos especiales</a></li>
-      <li><a href="#plantillas">Plantillas listas</a></li>
-      <li><a href="#faq">Preguntas frecuentes</a></li>
-      <li><a href="#seguridad">Seguridad</a></li>
-      <li><a href="#checklist">Checklist final</a></li>
-      <li><a href="#redes">Conecta conmigo</a></li>
-    </ol>
-  </nav>
-
-  <section id="antes" class="card">
-    <span class="eyebrow">Punto de partida</span>
-    <h2>Antes de empezar</h2>
-    <p class="section-lead">Esta guía sirve cuando tu cuenta de Ubisoft está registrada con un correo al que ya no tienes acceso (temporal, antiguo o borrado) y quieres recuperarla sin perder tu progreso ni tus compras.</p>
-
-    <div class="flow" aria-label="Resumen del proceso">
-      <div class="node">Diagnóstico<small>Tu cuenta y correo</small></div>
-      <div class="node">Pruebas<small>Capturas y recibos</small></div>
-      <div class="node">Caso<small>Soporte Ubisoft</small></div>
-      <div class="node">Verificación<small>Plataforma vinculada</small></div>
-      <div class="node">Cambio<small>Correo nuevo</small></div>
-      <div class="node">Confirmación<small>Progreso intacto</small></div>
-    </div>
-
-    <h3>Lo que necesitas tener a mano</h3>
-    <ul>
-      <li><strong>Tu usuario de Ubisoft</strong> (o el correo que recuerdes, aunque sea parcial).</li>
-      <li><strong>El correo perdido</strong> que Ubisoft tiene registrado (no el que quieres usar).</li>
-      <li><strong>Un correo nuevo</strong> al que sí tengas acceso y que <em>nunca</em> hayas usado en Ubisoft.</li>
-      <li><strong>Acceso a una plataforma vinculada:</strong> Xbox, PlayStation, Twitch o Steam.</li>
-      <li><strong>Pruebas de propiedad:</strong> capturas de progreso, logros, compras y cuentas vinculadas.</li>
-      <li><strong>30–60 minutos</strong> para preparar todo (la respuesta de Ubisoft puede tardar 1–7 días).</li>
-    </ul>
-
-    <div class="callout warn">
-      <strong>Importante:</strong> este es el proceso <strong>oficial y gratuito</strong>. No pagues a terceros, no uses “recuperadores” externos y <strong>no crees una cuenta nueva</strong>: perderías tu progreso.
-    </div>
-  </section>
-
-  <section id="fase1" class="card">
-    <span class="eyebrow">Fase 1</span>
-    <h2>Identifica tu cuenta y tu correo perdido</h2>
-    <p class="section-lead">Antes de escribir a soporte, necesitas saber exactamente qué cuenta quieres recuperar y qué correo tiene registrado.</p>
-
-    <div class="step">
-      <div class="num">1</div>
-      <div class="body">
-        <h4>Entra a la web de cuenta de Ubisoft</h4>
-        <p>Abre <a href="https://account.ubisoft.com" target="_blank" rel="noopener">account.ubisoft.com</a> e intenta iniciar sesión con tu usuario o correo. Si no recuerdas el usuario, usa <strong>“¿Olvidaste tu contraseña?”</strong>: el sistema suele mostrar pistas del correo registrado.</p>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">U</span>
+      <div>
+        <strong>Guía Ubisoft</strong>
+        <small>Recuperación de cuenta</small>
       </div>
     </div>
 
-    <div class="step">
-      <div class="num">2</div>
-      <div class="body">
-        <h4>Anota estos datos</h4>
-        <p><strong>Usuario de Ubisoft</strong>, <strong>correo perdido</strong> (aunque sea parcial) y <strong>plataformas vinculadas</strong>. Los usarás en el formulario de soporte.</p>
-      </div>
+    <div class="progress-wrap">
+      <div class="progress-track" id="progressTrack" role="progressbar" aria-label="Progreso de lectura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-bar" id="progressBar"></div></div>
+      <span class="progress-label" id="progressLabel" aria-hidden="true">0%</span>
     </div>
 
-    <div class="step">
-      <div class="num">3</div>
-      <div class="body">
-        <h4>Revisa tus cuentas vinculadas</h4>
-        <p>Si puedes entrar, ve a <strong>Seguridad → Cuentas vinculadas</strong>. Si no, revisa capturas antiguas o la app de tu plataforma (Xbox, PlayStation, etc.) para confirmar tu gamertag.</p>
-      </div>
+    <nav class="toc" aria-label="Índice de contenidos">
+      <p class="toc-title">Contenido</p>
+      <ol id="tocList">
+        <li><a href="#antes">Antes de empezar</a></li>
+        <li><a href="#fase1">Fase 1 · Identifica tu cuenta</a></li>
+        <li><a href="#fase2">Fase 2 · Reúne pruebas</a></li>
+        <li><a href="#fase3">Fase 3 · Abre el caso</a></li>
+        <li><a href="#fase4">Fase 4 · Verifica la titularidad</a></li>
+        <li><a href="#fase5">Fase 5 · Cambia el correo</a></li>
+        <li><a href="#fase6">Fase 6 · Después del cambio</a></li>
+        <li><a href="#especiales">Casos especiales</a></li>
+        <li><a href="#plantillas">Plantillas listas</a></li>
+        <li><a href="#faq">Preguntas frecuentes</a></li>
+        <li><a href="#seguridad">Seguridad</a></li>
+        <li><a href="#checklist">Checklist final</a></li>
+        <li><a href="#redes">Conecta conmigo</a></li>
+      </ol>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/>
+        </svg>
+        <span>Tema oscuro</span>
+      </button>
+      <p class="sidebar-note">Basada en un caso real resuelto con el soporte oficial de Ubisoft.</p>
     </div>
+  </aside>
 
-    <div class="callout tip">
-      <strong>Truco:</strong> si el correo registrado es un servicio temporal (tipo temp-mail), no pierdas tiempo intentando recuperarlo. Ve directo al soporte con pruebas.
-    </div>
-  </section>
+  <div class="main-col">
 
-  <section id="fase2" class="card">
-    <span class="eyebrow">Fase 2</span>
-    <h2>Reúne pruebas de propiedad</h2>
-    <p class="section-lead">Cuanto más claro demuestres que la cuenta es tuya, más rápido avanza el caso. Prepara estas capturas:</p>
+    <main id="contenido" class="content" tabindex="-1">
 
-    <table>
-      <thead>
-        <tr><th>Prueba</th><th>Qué debe mostrar</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><strong>Cuentas vinculadas</strong></td><td>Tu perfil de Ubisoft con la plataforma y el gamertag (ej. Xbox: TuGamertag).</td></tr>
-        <tr><td><strong>Progreso / logros</strong></td><td>Horas jugadas, porcentaje de avance o logros de un juego.</td></tr>
-        <tr><td><strong>Compras</strong></td><td>Recibos de Microsoft Store, PlayStation Store o Steam con fecha y número de pedido.</td></tr>
-        <tr><td><strong>Historial de pedidos</strong></td><td>Correos de compra con tu nombre y el juego adquirido.</td></tr>
-        <tr><td><strong>App de la plataforma</strong></td><td>Tu perfil con el gamertag visible (prueba extra).</td></tr>
-      </tbody>
-    </table>
+      <header class="hero">
+        <span class="kicker">Guía oficial · Paso a paso</span>
+        <h1>Recupera tu cuenta de Ubisoft sin acceso al correo registrado</h1>
+        <p class="lead">Método oficial para cambiar el correo de tu cuenta y conservar tu progreso, logros y compras. Sin pagar a terceros y sin crear cuentas nuevas.</p>
+        <div class="meta-grid">
+          <div class="meta"><span class="meta-k">Tiempo</span><span class="meta-v">30–60 min</span><span class="meta-s">de preparación</span></div>
+          <div class="meta"><span class="meta-k">Respuesta</span><span class="meta-v">1–7 días</span><span class="meta-s">de Ubisoft</span></div>
+          <div class="meta"><span class="meta-k">Coste</span><span class="meta-v">Gratis</span><span class="meta-s">100% oficial</span></div>
+          <div class="meta"><span class="meta-k">Progreso</span><span class="meta-v">Intacto</span><span class="meta-s">logros y compras</span></div>
+        </div>
+      </header>
 
-    <div class="callout info">
-      <strong>Consejo:</strong> que se vea tu nombre o gamertag y la fecha. Recorta datos sensibles (dirección, tarjeta) antes de adjuntar.
-    </div>
-  </section>
+      <!-- ================= ANTES ================= -->
+      <section id="antes" class="section" aria-labelledby="antes-title">
+        <div class="section-head">
+          <span class="eyebrow">Punto de partida</span>
+          <h2 id="antes-title">Antes de empezar</h2>
+        </div>
+        <p class="section-lead">Esta guía sirve cuando tu cuenta de Ubisoft está registrada con un correo al que ya no tienes acceso (temporal, antiguo o borrado) y quieres recuperarla sin perder tu progreso ni tus compras.</p>
 
-  <section id="fase3" class="card">
-    <span class="eyebrow">Fase 3</span>
-    <h2>Abre el caso en el soporte de Ubisoft</h2>
-    <p class="section-lead">Este es el paso clave. Sigue la ruta exacta para que tu caso llegue al equipo correcto.</p>
+        <ol class="flow" aria-label="Resumen del proceso en seis etapas">
+          <li class="node">Diagnóstico<small>Tu cuenta y correo</small></li>
+          <li class="node">Pruebas<small>Capturas y recibos</small></li>
+          <li class="node">Caso<small>Soporte Ubisoft</small></li>
+          <li class="node">Verificación<small>Plataforma vinculada</small></li>
+          <li class="node">Cambio<small>Correo nuevo</small></li>
+          <li class="node">Confirmación<small>Progreso intacto</small></li>
+        </ol>
 
-    <div class="step">
-      <div class="num">1</div>
-      <div class="body">
-        <h4>Entra al centro de ayuda</h4>
-        <p>Abre <a href="https://www.ubisoft.com/help" target="_blank" rel="noopener">ubisoft.com/help</a> e inicia sesión (o continúa como invitado si te lo permite).</p>
-      </div>
-    </div>
+        <h3>Lo que necesitas tener a mano</h3>
+        <ul>
+          <li><strong>Tu usuario de Ubisoft</strong> (o el correo que recuerdes, aunque sea parcial).</li>
+          <li><strong>El correo perdido</strong> que Ubisoft tiene registrado (no el que quieres usar).</li>
+          <li><strong>Un correo nuevo</strong> al que sí tengas acceso y que <em>nunca</em> hayas usado en Ubisoft.</li>
+          <li><strong>Acceso a una plataforma vinculada:</strong> Xbox, PlayStation, Twitch o Steam.</li>
+          <li><strong>Pruebas de propiedad:</strong> capturas de progreso, logros, compras y cuentas vinculadas.</li>
+          <li><strong>30–60 minutos</strong> para preparar todo (la respuesta de Ubisoft puede tardar 1–7 días).</li>
+        </ul>
 
-    <div class="step">
-      <div class="num">2</div>
-      <div class="body">
-        <h4>Elige la ruta correcta</h4>
-        <p>
-          <strong>Juego/Servicio:</strong> Gestión de cuenta y seguridad<br>
-          <strong>Plataforma:</strong> Accounts<br>
-          <strong>Categoría:</strong> Gestión y seguridad de la cuenta<br>
-          <strong>Subcategoría:</strong> Inicio de sesión y recuperación de la cuenta<br>
-          <strong>Motivo:</strong> No puedo acceder al correo electrónico vinculado
-        </p>
-      </div>
-    </div>
+        <div class="callout warn">
+          <strong>Importante:</strong> este es el proceso <strong>oficial y gratuito</strong>. No pagues a terceros, no uses “recuperadores” externos y <strong>no crees una cuenta nueva</strong>: perderías tu progreso.
+        </div>
 
-    <div class="step">
-      <div class="num">3</div>
-      <div class="body">
-        <h4>Rellena el formulario</h4>
-        <p>Usa un <strong>correo de contacto al que sí tengas acceso</strong>. Indica tu usuario, el correo perdido y la plataforma vinculada. En “Datos adicionales” pega la <a href="#plantillas">Plantilla 1</a>.</p>
-      </div>
-    </div>
+        <p class="hint">Los enlaces externos de esta guía se abren en una pestaña nueva.</p>
+      </section>
 
-    <div class="step">
-      <div class="num">4</div>
-      <div class="body">
-        <h4>Adjunta las pruebas y envía</h4>
-        <p>Sube las capturas de la Fase 2. Al enviar, <strong>guarda el número de caso</strong> (te lo darán en pantalla y por correo).</p>
-      </div>
-    </div>
+      <!-- ================= FASE 1 ================= -->
+      <section id="fase1" class="section" aria-labelledby="fase1-title">
+        <div class="section-head">
+          <span class="eyebrow"><span class="n">1</span> Fase 1 de 6</span>
+          <h2 id="fase1-title">Identifica tu cuenta y tu correo perdido</h2>
+        </div>
+        <p class="section-lead">Antes de escribir a soporte, necesitas saber exactamente qué cuenta quieres recuperar y qué correo tiene registrado.</p>
 
-    <div class="callout warn">
-      <strong>No abras varios casos.</strong> Responde siempre al mismo correo del caso para que no se dupliquen y se retrase.
-    </div>
-  </section>
+        <ol class="steps">
+          <li class="step">
+            <div class="num" aria-hidden="true">1</div>
+            <div class="body">
+              <h3>Entra a la web de cuenta de Ubisoft</h3>
+              <p>Abre <a href="https://account.ubisoft.com" target="_blank" rel="noopener noreferrer">account.ubisoft.com</a> e intenta iniciar sesión con tu usuario o correo. Si no recuerdas el usuario, usa <strong>“¿Olvidaste tu contraseña?”</strong>: el sistema suele mostrar pistas del correo registrado.</p>
+            </div>
+          </li>
 
-  <section id="fase4" class="card">
-    <span class="eyebrow">Fase 4</span>
-    <h2>Verifica la titularidad de la cuenta</h2>
-    <p class="section-lead">Ubisoft debe confirmar que la cuenta es tuya. Lo hace con un correo de verificación que te permite usar una plataforma vinculada.</p>
+          <li class="step">
+            <div class="num" aria-hidden="true">2</div>
+            <div class="body">
+              <h3>Anota estos datos</h3>
+              <p><strong>Usuario de Ubisoft</strong>, <strong>correo perdido</strong> (aunque sea parcial) y <strong>plataformas vinculadas</strong>. Los usarás en el formulario de soporte.</p>
+            </div>
+          </li>
 
-    <div class="step">
-      <div class="num">1</div>
-      <div class="body">
-        <h4>Busca el correo de verificación</h4>
-        <p>Llegará desde <strong>updates@account.ubisoft.com</strong> con el asunto <strong>“Verificación de cuenta de Ubisoft”</strong> y un botón tipo <strong>“Verificar con Xbox / PlayStation / Twitch / Steam”</strong>. Revisa también Spam y la pestaña “Otros”.</p>
-      </div>
-    </div>
+          <li class="step">
+            <div class="num" aria-hidden="true">3</div>
+            <div class="body">
+              <h3>Revisa tus cuentas vinculadas</h3>
+              <p>Si puedes entrar, ve a <strong>Seguridad → Cuentas vinculadas</strong>. Si no, revisa capturas antiguas o la app de tu plataforma (Xbox, PlayStation, etc.) para confirmar tu gamertag.</p>
+            </div>
+          </li>
+        </ol>
 
-    <div class="step">
-      <div class="num">2</div>
-      <div class="body">
-        <h4>Haz clic y verifica</h4>
-        <p>Pulsa el botón, elige tu plataforma vinculada e inicia sesión con esa cuenta (ej. Microsoft/Xbox). Completa el proceso hasta ver el mensaje de confirmación.</p>
-      </div>
-    </div>
+        <div class="callout tip">
+          <strong>Truco:</strong> si el correo registrado es un servicio temporal (tipo temp-mail), no pierdas tiempo intentando recuperarlo. Ve directo al soporte con pruebas.
+        </div>
+      </section>
 
-    <div class="step">
-      <div class="num">3</div>
-      <div class="body">
-        <h4>Si el botón no responde</h4>
-        <p>Abre el correo en <strong>Chrome o Edge</strong>, permite ventanas emergentes, prueba <strong>modo incógnito</strong> o copia el enlace y pégalo en el navegador.</p>
-      </div>
-    </div>
+      <!-- ================= FASE 2 ================= -->
+      <section id="fase2" class="section" aria-labelledby="fase2-title">
+        <div class="section-head">
+          <span class="eyebrow"><span class="n">2</span> Fase 2 de 6</span>
+          <h2 id="fase2-title">Reúne pruebas de propiedad</h2>
+        </div>
+        <p class="section-lead">Cuanto más claro demuestres que la cuenta es tuya, más rápido avanza el caso. Prepara estas capturas:</p>
 
-    <div class="callout info">
-      <strong>Dato clave:</strong> el enlace de verificación vence en <strong>72 horas</strong>. Si expira, responde al correo del caso pidiendo uno nuevo. El aviso que llega al correo perdido es solo informativo y no requiere acción.
-    </div>
-  </section>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">Pruebas de propiedad recomendadas y qué debe mostrar cada una</caption>
+            <thead>
+              <tr><th scope="col">Prueba</th><th scope="col">Qué debe mostrar</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Cuentas vinculadas</strong></td><td>Tu perfil de Ubisoft con la plataforma y el gamertag (ej. Xbox: TuGamertag).</td></tr>
+              <tr><td><strong>Progreso / logros</strong></td><td>Horas jugadas, porcentaje de avance o logros de un juego.</td></tr>
+              <tr><td><strong>Compras</strong></td><td>Recibos de Microsoft Store, PlayStation Store o Steam con fecha y número de pedido.</td></tr>
+              <tr><td><strong>Historial de pedidos</strong></td><td>Correos de compra con tu nombre y el juego adquirido.</td></tr>
+              <tr><td><strong>App de la plataforma</strong></td><td>Tu perfil con el gamertag visible (prueba extra).</td></tr>
+            </tbody>
+          </table>
+        </div>
 
-  <section id="fase5" class="card">
-    <span class="eyebrow">Fase 5</span>
-    <h2>Cambia el correo de la cuenta</h2>
-    <p class="section-lead">Una vez verificada la titularidad, Ubisoft hará el cambio. Si tu correo preferido ya está en otra cuenta, te pedirán uno nuevo.</p>
+        <div class="callout info">
+          <strong>Consejo:</strong> que se vea tu nombre o gamertag y la fecha. Recorta datos sensibles (dirección, tarjeta) antes de adjuntar.
+        </div>
+      </section>
 
-    <div class="step">
-      <div class="num">1</div>
-      <div class="body">
-        <h4>Prepara un correo válido</h4>
-        <p>Debe ser <strong>tuyo</strong>, <strong>accesible</strong> y <strong>nunca usado en Ubisoft</strong>. No sirve un alias del mismo correo (ej. <em>tucorreo+ubisoft@...</em>).</p>
-      </div>
-    </div>
+      <!-- ================= FASE 3 ================= -->
+      <section id="fase3" class="section" aria-labelledby="fase3-title">
+        <div class="section-head">
+          <span class="eyebrow"><span class="n">3</span> Fase 3 de 6</span>
+          <h2 id="fase3-title">Abre el caso en el soporte de Ubisoft</h2>
+        </div>
+        <p class="section-lead">Este es el paso clave. Sigue la ruta exacta para que tu caso llegue al equipo correcto.</p>
 
-    <div class="step">
-      <div class="num">2</div>
-      <div class="body">
-        <h4>Responde con la dirección nueva</h4>
-        <p>Contesta al correo del caso usando la <a href="#plantillas">Plantilla 3</a>. Ubisoft aplicará el cambio y te lo confirmará.</p>
-      </div>
-    </div>
+        <ol class="steps">
+          <li class="step">
+            <div class="num" aria-hidden="true">1</div>
+            <div class="body">
+              <h3>Entra al centro de ayuda</h3>
+              <p>Abre <a href="https://www.ubisoft.com/help" target="_blank" rel="noopener noreferrer">ubisoft.com/help</a> e inicia sesión (o continúa como invitado si te lo permite).</p>
+            </div>
+          </li>
 
-    <div class="step">
-      <div class="num">3</div>
-      <div class="body">
-        <h4>Verifica el resultado</h4>
-        <p>Entra a <strong>account.ubisoft.com → Información de inicio de sesión</strong> y confirma que aparece tu correo nuevo (se muestra parcialmente por seguridad).</p>
-      </div>
-    </div>
+          <li class="step">
+            <div class="num" aria-hidden="true">2</div>
+            <div class="body">
+              <h3>Elige la ruta correcta</h3>
+              <p>
+                <strong>Juego/Servicio:</strong> Gestión de cuenta y seguridad<br>
+                <strong>Plataforma:</strong> Accounts<br>
+                <strong>Categoría:</strong> Gestión y seguridad de la cuenta<br>
+                <strong>Subcategoría:</strong> Inicio de sesión y recuperación de la cuenta<br>
+                <strong>Motivo:</strong> No puedo acceder al correo electrónico vinculado
+              </p>
+            </div>
+          </li>
 
-    <div class="callout warn">
-      <strong>Restricción normal:</strong> tras cambiar el correo, Ubisoft no permite cambiarlo de nuevo de inmediato por seguridad. No afecta tu acceso ni tu progreso.
-    </div>
-  </section>
+          <li class="step">
+            <div class="num" aria-hidden="true">3</div>
+            <div class="body">
+              <h3>Rellena el formulario</h3>
+              <p>Usa un <strong>correo de contacto al que sí tengas acceso</strong>. Indica tu usuario, el correo perdido y la plataforma vinculada. En “Datos adicionales” pega la <a href="#plantillas">Plantilla 1</a>.</p>
+            </div>
+          </li>
 
-  <section id="fase6" class="card">
-    <span class="eyebrow">Fase 6</span>
-    <h2>Después del cambio</h2>
-    <ul>
-      <li>Inicia sesión con el <strong>correo nuevo</strong> o con tu <strong>plataforma vinculada</strong>.</li>
-      <li>Comprueba que tu <strong>progreso, logros y compras</strong> siguen intactos.</li>
-      <li>Activa la <strong>verificación en dos pasos (2FA)</strong> en el correo nuevo y en Ubisoft.</li>
-      <li>Guarda el <strong>número de caso</strong> y las capturas por si necesitas volver a contactar.</li>
-      <li>Si el caso se cierra solo a los 10 días, responde para confirmar que todo quedó bien.</li>
-    </ul>
-  </section>
+          <li class="step">
+            <div class="num" aria-hidden="true">4</div>
+            <div class="body">
+              <h3>Adjunta las pruebas y envía</h3>
+              <p>Sube las capturas de la Fase 2. Al enviar, <strong>guarda el número de caso</strong> (te lo darán en pantalla y por correo).</p>
+            </div>
+          </li>
+        </ol>
 
-  <section id="especiales" class="card">
-    <span class="eyebrow">Situaciones frecuentes</span>
-    <h2>Casos especiales</h2>
+        <div class="callout warn">
+          <strong>No abras varios casos.</strong> Responde siempre al mismo correo del caso para que no se dupliquen y se retrase.
+        </div>
+      </section>
 
-    <h3>1. “El correo ya está vinculado a otra cuenta”</h3>
-    <p>Usa otro correo nuevo que nunca hayas usado en Ubisoft. Si la otra cuenta es tuya y no la usas, puedes pedir a soporte que libere el correo (o cerrar esa cuenta; el cierre tarda 30 días).</p>
+      <!-- ================= FASE 4 ================= -->
+      <section id="fase4" class="section" aria-labelledby="fase4-title">
+        <div class="section-head">
+          <span class="eyebrow"><span class="n">4</span> Fase 4 de 6</span>
+          <h2 id="fase4-title">Verifica la titularidad de la cuenta</h2>
+        </div>
+        <p class="section-lead">Ubisoft debe confirmar que la cuenta es tuya. Lo hace con un correo de verificación que te permite usar una plataforma vinculada.</p>
 
-    <h3>2. “Creé una cuenta duplicada por error”</h3>
-    <p>Solicita el cierre de la duplicada (30 días) o pide a soporte que libere el correo. No uses esa cuenta: la real, con tu progreso, es la original.</p>
+        <ol class="steps">
+          <li class="step">
+            <div class="num" aria-hidden="true">1</div>
+            <div class="body">
+              <h3>Busca el correo de verificación</h3>
+              <p>Llegará desde <strong>updates@account.ubisoft.com</strong> con el asunto <strong>“Verificación de cuenta de Ubisoft”</strong> y un botón tipo <strong>“Verificar con Xbox / PlayStation / Twitch / Steam”</strong>. Revisa también Spam y la pestaña “Otros”.</p>
+            </div>
+          </li>
 
-    <h3>3. “El botón de verificación no hace nada”</h3>
-    <p>Abre el correo en un navegador completo, permite ventanas emergentes, usa modo incógnito o copia el enlace. Si persiste, pide el reenvío respondiendo al caso.</p>
+          <li class="step">
+            <div class="num" aria-hidden="true">2</div>
+            <div class="body">
+              <h3>Haz clic y verifica</h3>
+              <p>Pulsa el botón, elige tu plataforma vinculada e inicia sesión con esa cuenta (ej. Microsoft/Xbox). Completa el proceso hasta ver el mensaje de confirmación.</p>
+            </div>
+          </li>
 
-    <h3>4. “No tengo ninguna plataforma vinculada”</h3>
-    <p>Contacta a soporte igualmente. Pueden pedirte otras pruebas (recibos, historial de compras) para verificar la titularidad.</p>
+          <li class="step">
+            <div class="num" aria-hidden="true">3</div>
+            <div class="body">
+              <h3>Si el botón no responde</h3>
+              <p>Abre el correo en <strong>Chrome o Edge</strong>, permite ventanas emergentes, prueba <strong>modo incógnito</strong> o copia el enlace y pégalo en el navegador.</p>
+            </div>
+          </li>
+        </ol>
 
-    <h3>5. “El caso se cerró por error”</h3>
-    <p>Responde al mismo correo del caso. No abras uno nuevo: así conservas el historial y las pruebas ya enviadas.</p>
-  </section>
+        <div class="callout info">
+          <strong>Dato clave:</strong> el enlace de verificación vence en <strong>72 horas</strong>. Si expira, responde al correo del caso pidiendo uno nuevo. El aviso que llega al correo perdido es solo informativo y no requiere acción.
+        </div>
+      </section>
 
-  <section id="plantillas" class="card">
-    <span class="eyebrow">Copiar y pegar</span>
-    <h2>Plantillas listas</h2>
-    <p class="section-lead">Reemplaza lo que está entre corchetes <strong>[ ]</strong> con tus datos. No borres el resto.</p>
+      <!-- ================= FASE 5 ================= -->
+      <section id="fase5" class="section" aria-labelledby="fase5-title">
+        <div class="section-head">
+          <span class="eyebrow"><span class="n">5</span> Fase 5 de 6</span>
+          <h2 id="fase5-title">Cambia el correo de la cuenta</h2>
+        </div>
+        <p class="section-lead">Una vez verificada la titularidad, Ubisoft hará el cambio. Si tu correo preferido ya está en otra cuenta, te pedirán uno nuevo.</p>
 
-    <h3>Plantilla 1 · Solicitud inicial</h3>
-    <div class="tpl">
-      <div class="tpl-head"><span>Solicitud inicial</span><button class="copy-btn" data-copy="tpl1">Copiar</button></div>
-      <pre id="tpl1">Hola. Mi cuenta de Ubisoft está vinculada a mi cuenta de [PLATAFORMA] ([CORREO DE LA PLATAFORMA]). La cuenta quedó registrada con un correo ([CORREO PERDIDO]) al que ya no tengo acceso. Al intentar cambiar el correo desde la configuración, el sistema exige un código enviado a ese correo, por lo que no puedo completar el cambio.
+        <ol class="steps">
+          <li class="step">
+            <div class="num" aria-hidden="true">1</div>
+            <div class="body">
+              <h3>Prepara un correo válido</h3>
+              <p>Debe ser <strong>tuyo</strong>, <strong>accesible</strong> y <strong>nunca usado en Ubisoft</strong>. No sirve un alias del mismo correo (ej. <em>tucorreo+ubisoft@...</em>).</p>
+            </div>
+          </li>
+
+          <li class="step">
+            <div class="num" aria-hidden="true">2</div>
+            <div class="body">
+              <h3>Responde con la dirección nueva</h3>
+              <p>Contesta al correo del caso usando la <a href="#plantillas">Plantilla 3</a>. Ubisoft aplicará el cambio y te lo confirmará.</p>
+            </div>
+          </li>
+
+          <li class="step">
+            <div class="num" aria-hidden="true">3</div>
+            <div class="body">
+              <h3>Verifica el resultado</h3>
+              <p>Entra a <strong>account.ubisoft.com → Información de inicio de sesión</strong> y confirma que aparece tu correo nuevo (se muestra parcialmente por seguridad).</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="callout warn">
+          <strong>Restricción normal:</strong> tras cambiar el correo, Ubisoft no permite cambiarlo de nuevo de inmediato por seguridad. No afecta tu acceso ni tu progreso.
+        </div>
+      </section>
+
+      <!-- ================= FASE 6 ================= -->
+      <section id="fase6" class="section" aria-labelledby="fase6-title">
+        <div class="section-head">
+          <span class="eyebrow"><span class="n">6</span> Fase 6 de 6</span>
+          <h2 id="fase6-title">Después del cambio</h2>
+        </div>
+        <p class="section-lead">Ya tienes el correo nuevo. Ahora asegura la cuenta y confirma que todo quedó bien.</p>
+
+        <ul>
+          <li>Inicia sesión con el <strong>correo nuevo</strong> o con tu <strong>plataforma vinculada</strong>.</li>
+          <li>Comprueba que tu <strong>progreso, logros y compras</strong> siguen intactos.</li>
+          <li>Activa la <strong>verificación en dos pasos (2FA)</strong> en el correo nuevo y en Ubisoft.</li>
+          <li>Guarda el <strong>número de caso</strong> y las capturas por si necesitas volver a contactar.</li>
+          <li>Si el caso se cierra solo a los 10 días, responde para confirmar que todo quedó bien.</li>
+        </ul>
+      </section>
+
+      <!-- ================= ESPECIALES ================= -->
+      <section id="especiales" class="section" aria-labelledby="especiales-title">
+        <div class="section-head">
+          <span class="eyebrow">Situaciones frecuentes</span>
+          <h2 id="especiales-title">Casos especiales</h2>
+        </div>
+        <p class="section-lead">Las situaciones más comunes y cómo resolverlas sin abrir un caso nuevo.</p>
+
+        <h3>1. “El correo ya está vinculado a otra cuenta”</h3>
+        <p>Usa otro correo nuevo que nunca hayas usado en Ubisoft. Si la otra cuenta es tuya y no la usas, puedes pedir a soporte que libere el correo (o cerrar esa cuenta; el cierre tarda 30 días).</p>
+
+        <h3>2. “Creé una cuenta duplicada por error”</h3>
+        <p>Solicita el cierre de la duplicada (30 días) o pide a soporte que libere el correo. No uses esa cuenta: la real, con tu progreso, es la original.</p>
+
+        <h3>3. “El botón de verificación no hace nada”</h3>
+        <p>Abre el correo en un navegador completo, permite ventanas emergentes, usa modo incógnito o copia el enlace. Si persiste, pide el reenvío respondiendo al caso.</p>
+
+        <h3>4. “No tengo ninguna plataforma vinculada”</h3>
+        <p>Contacta a soporte igualmente. Pueden pedirte otras pruebas (recibos, historial de compras) para verificar la titularidad.</p>
+
+        <h3>5. “El caso se cerró por error”</h3>
+        <p>Responde al mismo correo del caso. No abras uno nuevo: así conservas el historial y las pruebas ya enviadas.</p>
+      </section>
+
+      <!-- ================= PLANTILLAS ================= -->
+      <section id="plantillas" class="section" aria-labelledby="plantillas-title">
+        <div class="section-head">
+          <span class="eyebrow">Copiar y pegar</span>
+          <h2 id="plantillas-title">Plantillas listas</h2>
+        </div>
+        <p class="section-lead">Reemplaza lo que está entre corchetes <strong>[ ]</strong> con tus datos. No borres el resto.</p>
+
+        <h3>Plantilla 1 · Solicitud inicial</h3>
+        <div class="tpl">
+          <div class="tpl-head"><span>Solicitud inicial</span><button class="copy-btn" type="button" data-copy="tpl1">Copiar</button></div>
+          <pre id="tpl1" tabindex="0" aria-label="Plantilla 1: solicitud inicial">Hola. Mi cuenta de Ubisoft está vinculada a mi cuenta de [PLATAFORMA] ([CORREO DE LA PLATAFORMA]). La cuenta quedó registrada con un correo ([CORREO PERDIDO]) al que ya no tengo acceso. Al intentar cambiar el correo desde la configuración, el sistema exige un código enviado a ese correo, por lo que no puedo completar el cambio.
 
 Solicito que cambien el correo de mi cuenta a [CORREO NUEVO] SIN perder mi progreso, logros ni compras. La cuenta es mía y está vinculada a mi [PLATAFORMA]; puedo aportar pruebas de propiedad (progreso, cuentas vinculadas, recibos de compra). Mi correo de contacto es [CORREO DE CONTACTO].
 
@@ -472,205 +978,340 @@ Correo perdido: [CORREO PERDIDO]
 Cuenta vinculada: [PLATAFORMA] — [GAMERTAG]
 
 Gracias.</pre>
-    </div>
+        </div>
 
-    <h3>Plantilla 2 · Aclaración de gamertag</h3>
-    <div class="tpl">
-      <div class="tpl-head"><span>Aclaración de nombre</span><button class="copy-btn" data-copy="tpl2">Copiar</button></div>
-      <pre id="tpl2">Hola, aclaro un dato del caso [NÚMERO DE CASO]. En el formulario puse [NOMBRE CORTO], pero el nombre exacto que aparece en mi perfil de Ubisoft Connect (Cuentas vinculadas) es [NOMBRE COMPLETO]. Es la misma cuenta; Ubisoft solo muestra el nombre con el sufijo.
+        <h3>Plantilla 2 · Aclaración de gamertag</h3>
+        <div class="tpl">
+          <div class="tpl-head"><span>Aclaración de nombre</span><button class="copy-btn" type="button" data-copy="tpl2">Copiar</button></div>
+          <pre id="tpl2" tabindex="0" aria-label="Plantilla 2: aclaración de gamertag">Hola, aclaro un dato del caso [NÚMERO DE CASO]. En el formulario puse [NOMBRE CORTO], pero el nombre exacto que aparece en mi perfil de Ubisoft Connect (Cuentas vinculadas) es [NOMBRE COMPLETO]. Es la misma cuenta; Ubisoft solo muestra el nombre con el sufijo.
 
 Mi usuario es [USUARIO] y mi correo de contacto es [CORREO DE CONTACTO]. Adjunto la captura de "Cuentas vinculadas".
 
 Gracias.</pre>
-    </div>
+        </div>
 
-    <h3>Plantilla 3 · Correo nuevo</h3>
-    <div class="tpl">
-      <div class="tpl-head"><span>Correo nuevo</span><button class="copy-btn" data-copy="tpl3">Copiar</button></div>
-      <pre id="tpl3">Hola, gracias por la aclaración. Para finalizar el proceso de recuperación de la cuenta [USUARIO], por favor usen esta nueva dirección: [CORREO NUEVO]. Esta dirección no ha sido utilizada anteriormente para registrar ninguna cuenta de Ubisoft. Caso [NÚMERO DE CASO]. Gracias.</pre>
-    </div>
+        <h3>Plantilla 3 · Correo nuevo</h3>
+        <div class="tpl">
+          <div class="tpl-head"><span>Correo nuevo</span><button class="copy-btn" type="button" data-copy="tpl3">Copiar</button></div>
+          <pre id="tpl3" tabindex="0" aria-label="Plantilla 3: correo nuevo">Hola, gracias por la aclaración. Para finalizar el proceso de recuperación de la cuenta [USUARIO], por favor usen esta nueva dirección: [CORREO NUEVO]. Esta dirección no ha sido utilizada anteriormente para registrar ninguna cuenta de Ubisoft. Caso [NÚMERO DE CASO]. Gracias.</pre>
+        </div>
 
-    <h3>Plantilla 4 · Liberar correo de una cuenta duplicada</h3>
-    <div class="tpl">
-      <div class="tpl-head"><span>Liberar correo</span><button class="copy-btn" data-copy="tpl4">Copiar</button></div>
-      <pre id="tpl4">Hola, confirmo que la cuenta duplicada que usaba [CORREO] ya fue suspendida y se cerrará automáticamente el [FECHA] (recibí la confirmación de Ubisoft). Esa cuenta no tiene progreso, logros ni compras. La cuenta real, con todo mi progreso, es [USUARIO].
+        <h3>Plantilla 4 · Liberar correo de una cuenta duplicada</h3>
+        <div class="tpl">
+          <div class="tpl-head"><span>Liberar correo</span><button class="copy-btn" type="button" data-copy="tpl4">Copiar</button></div>
+          <pre id="tpl4" tabindex="0" aria-label="Plantilla 4: liberar correo de una cuenta duplicada">Hola, confirmo que la cuenta duplicada que usaba [CORREO] ya fue suspendida y se cerrará automáticamente el [FECHA] (recibí la confirmación de Ubisoft). Esa cuenta no tiene progreso, logros ni compras. La cuenta real, con todo mi progreso, es [USUARIO].
 
 ¿Podrían liberar/desvincular [CORREO] de esa cuenta en proceso de cierre y asignarla a [USUARIO]? Si no es posible hasta que se complete el cierre, indíquenme el plazo o el procedimiento para hacerlo sin perder mi progreso.
 
 Caso [NÚMERO DE CASO]. Gracias.</pre>
-    </div>
+        </div>
 
-    <h3>Plantilla 5 · Confirmación final</h3>
-    <div class="tpl">
-      <div class="tpl-head"><span>Confirmación</span><button class="copy-btn" data-copy="tpl5">Copiar</button></div>
-      <pre id="tpl5">Hola, confirmo que el cambio de correo de la cuenta [USUARIO] se realizó correctamente a [CORREO NUEVO]. Gracias por la ayuda. Caso [NÚMERO DE CASO].</pre>
-    </div>
-  </section>
+        <h3>Plantilla 5 · Confirmación final</h3>
+        <div class="tpl">
+          <div class="tpl-head"><span>Confirmación</span><button class="copy-btn" type="button" data-copy="tpl5">Copiar</button></div>
+          <pre id="tpl5" tabindex="0" aria-label="Plantilla 5: confirmación final">Hola, confirmo que el cambio de correo de la cuenta [USUARIO] se realizó correctamente a [CORREO NUEVO]. Gracias por la ayuda. Caso [NÚMERO DE CASO].</pre>
+        </div>
+      </section>
 
-  <section id="faq" class="card">
-    <span class="eyebrow">Dudas comunes</span>
-    <h2>Preguntas frecuentes</h2>
+      <!-- ================= FAQ ================= -->
+      <section id="faq" class="section" aria-labelledby="faq-title">
+        <div class="section-head">
+          <span class="eyebrow">Dudas comunes</span>
+          <h2 id="faq-title">Preguntas frecuentes</h2>
+        </div>
 
-    <details class="faq">
-      <summary>¿Este proceso es gratis?</summary>
-      <p>Sí. El soporte oficial de Ubisoft es gratuito. Nunca pagues a terceros ni uses servicios de “recuperación” externos.</p>
-    </details>
+        <details class="faq">
+          <summary>¿Este proceso es gratis?</summary>
+          <p>Sí. El soporte oficial de Ubisoft es gratuito. Nunca pagues a terceros ni uses servicios de “recuperación” externos.</p>
+        </details>
 
-    <details class="faq">
-      <summary>¿Pierdo mi progreso, logros o compras?</summary>
-      <p>No. Al cambiar el correo de la <strong>misma cuenta</strong>, todo el progreso y las compras se conservan. Crear una cuenta nueva sí haría perder el progreso.</p>
-    </details>
+        <details class="faq">
+          <summary>¿Pierdo mi progreso, logros o compras?</summary>
+          <p>No. Al cambiar el correo de la <strong>misma cuenta</strong>, todo el progreso y las compras se conservan. Crear una cuenta nueva sí haría perder el progreso.</p>
+        </details>
 
-    <details class="faq">
-      <summary>¿Cuánto tarda el proceso?</summary>
-      <p>La preparación toma 30–60 minutos. La respuesta de Ubisoft suele tardar entre 1 y 7 días hábiles, según el volumen de casos.</p>
-    </details>
+        <details class="faq">
+          <summary>¿Cuánto tarda el proceso?</summary>
+          <p>La preparación toma 30–60 minutos. La respuesta de Ubisoft suele tardar entre 1 y 7 días hábiles, según el volumen de casos.</p>
+        </details>
 
-    <details class="faq">
-      <summary>¿Puedo usar un correo temporal?</summary>
-      <p>No es recomendable. Ubisoft puede rechazarlo y perderías el acceso otra vez. Usa un correo real y seguro.</p>
-    </details>
+        <details class="faq">
+          <summary>¿Puedo usar un correo temporal?</summary>
+          <p>No es recomendable. Ubisoft puede rechazarlo y perderías el acceso otra vez. Usa un correo real y seguro.</p>
+        </details>
 
-    <details class="faq">
-      <summary>¿Qué pasa si no tengo ninguna plataforma vinculada?</summary>
-      <p>Puedes abrir el caso igualmente. Soporte puede pedirte otras pruebas de propiedad, como recibos de compra o historial de pedidos.</p>
-    </details>
+        <details class="faq">
+          <summary>¿Qué pasa si no tengo ninguna plataforma vinculada?</summary>
+          <p>Puedes abrir el caso igualmente. Soporte puede pedirte otras pruebas de propiedad, como recibos de compra o historial de pedidos.</p>
+        </details>
 
-    <details class="faq">
-      <summary>¿Debo crear una cuenta nueva?</summary>
-      <p>No. Crear una cuenta nueva no recupera tu progreso y complica el proceso. Cambia el correo de la cuenta original.</p>
-    </details>
+        <details class="faq">
+          <summary>¿Debo crear una cuenta nueva?</summary>
+          <p>No. Crear una cuenta nueva no recupera tu progreso y complica el proceso. Cambia el correo de la cuenta original.</p>
+        </details>
 
-    <details class="faq">
-      <summary>¿Puedo volver a cambiar el correo?</summary>
-      <p>No de inmediato: Ubisoft aplica una restricción temporal de seguridad tras cada cambio. Espera el plazo que te indiquen.</p>
-    </details>
+        <details class="faq">
+          <summary>¿Puedo volver a cambiar el correo?</summary>
+          <p>No de inmediato: Ubisoft aplica una restricción temporal de seguridad tras cada cambio. Espera el plazo que te indiquen.</p>
+        </details>
 
-    <details class="faq">
-      <summary>¿Qué hago si el enlace de verificación expira?</summary>
-      <p>Responde al correo del caso pidiendo un enlace nuevo. El enlace vence a las 72 horas.</p>
-    </details>
-  </section>
+        <details class="faq">
+          <summary>¿Qué hago si el enlace de verificación expira?</summary>
+          <p>Responde al correo del caso pidiendo un enlace nuevo. El enlace vence a las 72 horas.</p>
+        </details>
+      </section>
 
-  <section id="seguridad" class="card">
-    <span class="eyebrow">Protege tu cuenta</span>
-    <h2>Seguridad</h2>
-    <ul>
-      <li><strong>Nunca compartas</strong> códigos de verificación ni enlaces de recuperación.</li>
-      <li>Desconfía de correos que pidan tu contraseña. Ubisoft no la pide por correo.</li>
-      <li>Verifica siempre que el dominio sea <strong>ubisoft.com</strong> antes de hacer clic.</li>
-      <li>Activa <strong>2FA</strong> en tu correo nuevo y en tu cuenta de Ubisoft.</li>
-      <li>Usa una contraseña única y un gestor de contraseñas.</li>
-      <li>No uses correos temporales para la cuenta final.</li>
-    </ul>
-  </section>
+      <!-- ================= SEGURIDAD ================= -->
+      <section id="seguridad" class="section" aria-labelledby="seguridad-title">
+        <div class="section-head">
+          <span class="eyebrow">Protege tu cuenta</span>
+          <h2 id="seguridad-title">Seguridad</h2>
+        </div>
+        <p class="section-lead">Protege tu cuenta después de la recuperación.</p>
 
-  <section id="checklist" class="card">
-    <span class="eyebrow">Cierre</span>
-    <h2>Checklist final</h2>
-    <ul class="checklist">
-      <li><input type="checkbox"> Identifiqué mi usuario y el correo perdido.</li>
-      <li><input type="checkbox"> Reuní capturas de progreso, compras y cuentas vinculadas.</li>
-      <li><input type="checkbox"> Abrí el caso en soporte y guardé el número de caso.</li>
-      <li><input type="checkbox"> Verifiqué la titularidad con mi plataforma vinculada.</li>
-      <li><input type="checkbox"> Proporcioné un correo nuevo válido (nunca usado en Ubisoft).</li>
-      <li><input type="checkbox"> Confirmé el cambio en la configuración de la cuenta.</li>
-      <li><input type="checkbox"> Activé 2FA y revisé que mi progreso sigue intacto.</li>
-    </ul>
-  </section>
+        <ul>
+          <li><strong>Nunca compartas</strong> códigos de verificación ni enlaces de recuperación.</li>
+          <li>Desconfía de correos que pidan tu contraseña. Ubisoft no la pide por correo.</li>
+          <li>Verifica siempre que el dominio sea <strong>ubisoft.com</strong> antes de hacer clic.</li>
+          <li>Activa <strong>2FA</strong> en tu correo nuevo y en tu cuenta de Ubisoft.</li>
+          <li>Usa una contraseña única y un gestor de contraseñas.</li>
+          <li>No uses correos temporales para la cuenta final.</li>
+        </ul>
+      </section>
 
-  <section id="redes" class="card">
-    <span class="eyebrow">Comunidad</span>
-    <h2>Conecta conmigo</h2>
-    <p class="section-lead">Sígueme y agrégame en tus plataformas. Un clic y listo.</p>
+      <!-- ================= CHECKLIST ================= -->
+      <section id="checklist" class="section" aria-labelledby="checklist-title">
+        <div class="section-head">
+          <span class="eyebrow">Cierre</span>
+          <h2 id="checklist-title">Checklist final</h2>
+        </div>
+        <p class="section-lead">Marca cada punto a medida que avanzas.</p>
 
-    <div class="social-grid">
-      <a class="social ig" href="https://www.instagram.com/frxndev" target="_blank" rel="noopener">
-        <span class="social-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></span>
-        <span class="social-body"><strong>Instagram</strong><small>@frxndev</small></span>
-        <span class="social-cta">Seguir</span>
-      </a>
+        <ul class="checklist">
+          <li><label><input type="checkbox"> Identifiqué mi usuario y el correo perdido.</label></li>
+          <li><label><input type="checkbox"> Reuní capturas de progreso, compras y cuentas vinculadas.</label></li>
+          <li><label><input type="checkbox"> Abrí el caso en soporte y guardé el número de caso.</label></li>
+          <li><label><input type="checkbox"> Verifiqué la titularidad con mi plataforma vinculada.</label></li>
+          <li><label><input type="checkbox"> Proporcioné un correo nuevo válido (nunca usado en Ubisoft).</label></li>
+          <li><label><input type="checkbox"> Confirmé el cambio en la configuración de la cuenta.</label></li>
+          <li><label><input type="checkbox"> Activé 2FA y revisé que mi progreso sigue intacto.</label></li>
+        </ul>
+      </section>
 
-      <a class="social tt" href="https://www.tiktok.com/@frxn24g" target="_blank" rel="noopener">
-        <span class="social-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span>
-        <span class="social-body"><strong>TikTok</strong><small>@frxn24g</small></span>
-        <span class="social-cta">Seguir</span>
-      </a>
+      <!-- ================= REDES ================= -->
+      <section id="redes" class="section" aria-labelledby="redes-title">
+        <div class="section-head">
+          <span class="eyebrow">Comunidad</span>
+          <h2 id="redes-title">Conecta conmigo</h2>
+        </div>
+        <p class="section-lead">Sígueme y agrégame en tus plataformas. Un clic y listo.</p>
 
-      <a class="social x" href="https://x.com/frxn24" target="_blank" rel="noopener">
-        <span class="social-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
-        <span class="social-body"><strong>X (Twitter)</strong><small>@frxn24</small></span>
-        <span class="social-cta">Seguir</span>
-      </a>
+        <div class="social-grid">
+          <a class="social ig" href="https://www.instagram.com/frxndev" target="_blank" rel="noopener noreferrer">
+            <span class="social-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></span>
+            <span class="social-body"><strong>Instagram</strong><small>@frxndev</small></span>
+            <span class="social-cta">Seguir</span>
+          </a>
 
-      <a class="social th" href="https://www.threads.com/@frxndev" target="_blank" rel="noopener">
-        <span class="social-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg></span>
-        <span class="social-body"><strong>Threads</strong><small>@frxndev</small></span>
-        <span class="social-cta">Seguir</span>
-      </a>
+          <a class="social tt" href="https://www.tiktok.com/@frxn24g" target="_blank" rel="noopener noreferrer">
+            <span class="social-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span>
+            <span class="social-body"><strong>TikTok</strong><small>@frxn24g</small></span>
+            <span class="social-cta">Seguir</span>
+          </a>
 
-      <a class="social fb" href="https://www.facebook.com/share/1SnyAj1ebC/" target="_blank" rel="noopener">
-        <span class="social-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></span>
-        <span class="social-body"><strong>Facebook</strong><small>Francisco Benavides</small></span>
-        <span class="social-cta">Seguir</span>
-      </a>
+          <a class="social x" href="https://x.com/frxn24" target="_blank" rel="noopener noreferrer">
+            <span class="social-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
+            <span class="social-body"><strong>X (Twitter)</strong><small>@frxn24</small></span>
+            <span class="social-cta">Seguir</span>
+          </a>
 
-      <a class="social xbox" href="https://www.xbox.com/play/user/SCAR967129" target="_blank" rel="noopener">
-        <span class="social-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg></span>
-        <span class="social-body"><strong>Xbox</strong><small>SCAR967129</small></span>
-        <span class="social-cta">Agregar</span>
-      </a>
+          <a class="social th" href="https://www.threads.com/@frxndev" target="_blank" rel="noopener noreferrer">
+            <span class="social-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg></span>
+            <span class="social-body"><strong>Threads</strong><small>@frxndev</small></span>
+            <span class="social-cta">Seguir</span>
+          </a>
 
-      <div class="social ubi">
-        <span class="social-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8h12a4 4 0 0 1 3.9 4.9l-.8 3.6A3 3 0 0 1 15 18l-1.2-1.2a2 2 0 0 0-2.8 0L9.8 18a3 3 0 0 1-5.1-1.5l-.8-3.6A4 4 0 0 1 6 8z"/><path d="M8 11v2M7 12h2M16 11h.01M18 13h.01"/></svg></span>
-        <span class="social-body"><strong>Ubisoft Connect</strong><small>SCAR09 · búscame en la app</small></span>
-        <button class="copy-btn" data-copy-text="SCAR09">Copiar ID</button>
-      </div>
-    </div>
+          <a class="social fb" href="https://www.facebook.com/share/1SnyAj1ebC/" target="_blank" rel="noopener noreferrer">
+            <span class="social-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></span>
+            <span class="social-body"><strong>Facebook</strong><small>Francisco Benavides</small></span>
+            <span class="social-cta">Seguir</span>
+          </a>
 
-    <div class="callout info">
-      <strong>Nota sobre Ubisoft:</strong> Ubisoft retiró los perfiles públicos de Ubisoft Connect, por eso no existe un link directo. Búscame como <strong>SCAR09</strong> dentro de la app o en el juego y envíame solicitud de amistad. En Xbox, el enlace abre mi perfil (puede pedirte iniciar sesión).
-    </div>
-  </section>
+          <div class="social xbox">
+            <span class="social-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg></span>
+            <span class="social-body"><strong>Xbox</strong><small>SCAR967129</small></span>
+            <span class="social-actions">
+              <a class="social-cta" href="https://www.xbox.com/play/user/SCAR967129" target="_blank" rel="noopener noreferrer">Perfil</a>
+              <button class="copy-btn" type="button" data-copy-text="SCAR967129">Copiar ID</button>
+            </span>
+          </div>
 
-  <footer>
-    <p class="disclaimer">Guía elaborada a partir de un caso real de recuperación de cuenta. No está afiliada ni patrocinada por Ubisoft. Los nombres de productos y marcas pertenecen a sus respectivos dueños.</p>
-    <p>Sígueme: <a href="https://www.instagram.com/frxndev" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@frxn24g" target="_blank" rel="noopener">TikTok</a> · <a href="https://x.com/frxn24" target="_blank" rel="noopener">X</a> · <a href="https://www.threads.com/@frxndev" target="_blank" rel="noopener">Threads</a> · <a href="https://www.facebook.com/share/1SnyAj1ebC/" target="_blank" rel="noopener">Facebook</a></p>
-    <p>Comparte esta guía con quien la necesite.</p>
-  </footer>
+          <div class="social ubi">
+            <span class="social-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8h12a4 4 0 0 1 3.9 4.9l-.8 3.6A3 3 0 0 1 15 18l-1.2-1.2a2 2 0 0 0-2.8 0L9.8 18a3 3 0 0 1-5.1-1.5l-.8-3.6A4 4 0 0 1 6 8z"/><path d="M8 11v2M7 12h2M16 11h.01M18 13h.01"/></svg></span>
+            <span class="social-body"><strong>Ubisoft Connect</strong><small>SCAR09 · búscame en la app</small></span>
+            <button class="copy-btn" type="button" data-copy-text="SCAR09">Copiar ID</button>
+          </div>
+        </div>
 
-</main>
+        <div class="callout info">
+          <strong>Nota sobre Ubisoft:</strong> Ubisoft retiró los perfiles públicos web de Ubisoft Connect, así que no hay un enlace directo a mi perfil. Búscame como <strong>SCAR09</strong> dentro de la app o en el juego y envíame solicitud de amistad; el botón copia el ID exacto. En Xbox sí hay perfil público: abre <strong>SCAR967129</strong> o copia el ID.
+        </div>
+      </section>
 
-<button class="fab no-print" onclick="window.print()">🖨️ Imprimir / PDF</button>
+      <footer class="site-footer">
+        <p class="disclaimer">Guía elaborada a partir de un caso real de recuperación de cuenta. No está afiliada ni patrocinada por Ubisoft. Los nombres de productos y marcas pertenecen a sus respectivos dueños.</p>
+        <p>Sígueme: <a href="https://www.instagram.com/frxndev" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="https://www.tiktok.com/@frxn24g" target="_blank" rel="noopener noreferrer">TikTok</a> · <a href="https://x.com/frxn24" target="_blank" rel="noopener noreferrer">X</a> · <a href="https://www.threads.com/@frxndev" target="_blank" rel="noopener noreferrer">Threads</a> · <a href="https://www.facebook.com/share/1SnyAj1ebC/" target="_blank" rel="noopener noreferrer">Facebook</a></p>
+        <p>Comparte esta guía con quien la necesite.</p>
+      </footer>
+
+    </main>
+  </div>
+</div>
+
+<button class="fab" type="button" onclick="window.print()">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+  Imprimir / PDF
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+(function(){
+  var root = document.documentElement;
+  var themeBtns = document.querySelectorAll('[data-theme-toggle]');
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function applyTheme(t){
+    root.setAttribute('data-theme', t);
+    var dark = t === 'dark';
+    themeBtns.forEach(function(btn){
+      btn.setAttribute('aria-pressed', String(dark));
+      btn.setAttribute('aria-label', dark ? 'Desactivar tema oscuro' : 'Activar tema oscuro');
+    });
+    if(themeMeta) themeMeta.setAttribute('content', dark ? '#07090a' : '#f6f7f9');
+  }
+
+  var stored = null;
+  try{ stored = localStorage.getItem('guia-theme'); }catch(e){}
+  applyTheme(stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+
+  themeBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      try{ localStorage.setItem('guia-theme', next); }catch(e){}
+      applyTheme(next);
+    });
+  });
+
+  if(window.matchMedia){
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var onChange = function(e){
+      var s = null;
+      try{ s = localStorage.getItem('guia-theme'); }catch(err){}
+      if(!s) applyTheme(e.matches ? 'dark' : 'light');
+    };
+    if(mq.addEventListener) mq.addEventListener('change', onChange);
+    else if(mq.addListener) mq.addListener(onChange);
+  }
+
+  /* Progreso de lectura + sección activa */
+  var bar = document.getElementById('progressBar');
+  var track = document.getElementById('progressTrack');
+  var label = document.getElementById('progressLabel');
+  var links = Array.prototype.slice.call(document.querySelectorAll('#tocList a'));
+  var sections = links.map(function(a){
+    return document.querySelector(a.getAttribute('href'));
+  }).filter(Boolean);
+
+  function update(){
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    var rounded = Math.round(pct);
+    if(bar) bar.style.width = pct + '%';
+    if(track) track.setAttribute('aria-valuenow', String(rounded));
+    if(label) label.textContent = rounded + '%';
+
+    var current = sections[0];
+    for(var i = 0; i < sections.length; i++){
+      if(sections[i].getBoundingClientRect().top - 120 <= 0) current = sections[i];
+    }
+    links.forEach(function(a){
+      var active = current && a.getAttribute('href') === '#' + current.id;
+      a.classList.toggle('active', !!active);
+      if(active) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  }
+
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if(!ticking){
+      window.requestAnimationFrame(function(){ update(); ticking = false; });
+      ticking = true;
+    }
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+
+  /* Copiar con anuncio accesible */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function announce(msg){
+    if(!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try{ ok = document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta);
+      if(ok) resolve(); else reject(new Error('copy failed'));
+    });
+  }
+
   document.querySelectorAll('[data-copy]').forEach(function(btn){
-    btn.addEventListener('click', async function(){
+    btn.addEventListener('click', function(){
       var target = document.getElementById(btn.dataset.copy);
       if(!target) return;
-      try{
-        await navigator.clipboard.writeText(target.innerText);
+      copyText(target.innerText).then(function(){
         var prev = btn.textContent;
         btn.textContent = '¡Copiado!';
+        announce('Plantilla copiada al portapapeles');
         setTimeout(function(){ btn.textContent = prev; }, 1600);
-      }catch(e){
-        btn.textContent = 'Selecciona y copia';
-      }
+      }).catch(function(){
+        announce('No se pudo copiar. Selecciona el texto manualmente.');
+      });
     });
   });
 
   document.querySelectorAll('[data-copy-text]').forEach(function(btn){
-    btn.addEventListener('click', async function(){
-      try{
-        await navigator.clipboard.writeText(btn.dataset.copyText);
+    btn.addEventListener('click', function(){
+      copyText(btn.dataset.copyText).then(function(){
         var prev = btn.textContent;
         btn.textContent = '¡Copiado!';
+        announce(btn.dataset.copyText + ' copiado al portapapeles');
         setTimeout(function(){ btn.textContent = prev; }, 1600);
-      }catch(e){
-        btn.textContent = btn.dataset.copyText;
-      }
+      }).catch(function(){
+        announce('No se pudo copiar: ' + btn.dataset.copyText);
+      });
     });
   });
+})();
 </script>
 
 </body>
