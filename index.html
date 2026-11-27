@@ -1265,10 +1265,7 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
     toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
   }
 
-  function copyText(text){
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      return navigator.clipboard.writeText(text);
-    }
+  function legacyCopy(text){
     return new Promise(function(resolve, reject){
       var ta = document.createElement('textarea');
       ta.value = text;
@@ -1282,6 +1279,13 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
       document.body.removeChild(ta);
       if(ok) resolve(); else reject(new Error('copy failed'));
     });
+  }
+
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).catch(function(){ return legacyCopy(text); });
+    }
+    return legacyCopy(text);
   }
 
   document.querySelectorAll('[data-copy]').forEach(function(btn){
