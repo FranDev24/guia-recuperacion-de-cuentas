@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Recuperación de Cuenta Ubisoft — Sin acceso al correo</title>
+<meta name="description" content="Guía paso a paso para recuperar tu cuenta de Ubisoft cuando perdiste el acceso al correo registrado, sin perder progreso ni compras. Método oficial.">
+<style>
+  :root{
+    --bg:#f5f7fb;
+    --card:#ffffff;
+    --ink:#0f172a;
+    --muted:#475569;
+    --line:#e2e8f0;
+    --brand:#0b1220;
+    --accent:#2563eb;
+    --accent-2:#1d4ed8;
+    --accent-soft:#eff6ff;
+    --ok:#047857;
+    --ok-soft:#ecfdf5;
+    --warn:#b45309;
+    --warn-soft:#fffbeb;
+    --danger:#b91c1c;
+    --danger-soft:#fef2f2;
+    --radius:16px;
+    --shadow:0 12px 34px rgba(2,6,23,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;
+    line-height:1.68;-webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:920px;margin:0 auto;padding:0 18px 90px}
+
+  /* Hero */
+  header.hero{
+    background:linear-gradient(135deg,#070d1a 0%,#0f2a5c 55%,#1d4ed8 100%);
+    color:#fff;padding:58px 18px 50px;position:relative;overflow:hidden;
+  }
+  header.hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(circle at 82% 18%,rgba(96,165,250,.38),transparent 46%),
+               radial-gradient(circle at 8% 92%,rgba(37,99,235,.35),transparent 42%);
+  }
+  .hero-inner{max-width:920px;margin:0 auto;position:relative;z-index:1}
+  .kicker{
+    display:inline-block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+    padding:7px 13px;border-radius:999px;margin-bottom:18px;font-weight:600;
+  }
+  h1{font-size:clamp(28px,4.6vw,46px);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em;font-weight:800}
+  .hero p{font-size:clamp(15px,2vw,18px);color:#cbd5e1;max-width:700px;margin:0 0 26px}
+  .badges{display:flex;flex-wrap:wrap;gap:10px}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.22);color:#e2e8f0;padding:8px 13px;
+    border-radius:999px;font-size:13px;font-weight:600;
+  }
+
+  /* Cards & sections */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 26px}
+  section{margin-top:26px}
+  h2{font-size:clamp(21px,2.6vw,28px);margin:0 0 6px;letter-spacing:-.01em;font-weight:800}
+  h3{font-size:18px;margin:22px 0 8px;font-weight:750}
+  .section-lead{color:var(--muted);margin:0 0 18px;font-size:15.5px}
+  .eyebrow{
+    display:inline-block;font-size:12px;font-weight:800;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--accent);background:var(--accent-soft);
+    padding:5px 10px;border-radius:999px;margin-bottom:10px;
+  }
+  p{margin:10px 0}
+  ul,ol{margin:10px 0;padding-left:22px}
+  li{margin:7px 0}
+
+  /* TOC */
+  .toc ol{columns:2;column-gap:34px;margin:8px 0 0;padding-left:20px}
+  .toc li{margin:6px 0}
+  @media(max-width:640px){.toc ol{columns:1}}
+
+  /* Flow */
+  .flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:8px 0 4px}
+  .flow .node{
+    flex:1 1 120px;min-width:120px;background:var(--accent-soft);border:1px solid #dbeafe;
+    border-radius:12px;padding:12px 12px;text-align:center;font-weight:700;font-size:13.5px;color:#1e3a8a;
+  }
+  .flow .node small{display:block;font-weight:600;color:#3b5b9a;font-size:11.5px;margin-top:3px}
+
+  /* Steps */
+  .step{
+    display:flex;gap:16px;padding:18px 0;border-top:1px solid var(--line);
+  }
+  .step:first-of-type{border-top:0}
+  .step .num{
+    flex:0 0 34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;
+  }
+  .step .body{flex:1;min-width:0}
+  .step .body h4{margin:0 0 4px;font-size:16px;font-weight:750}
+  .step .body p{margin:4px 0;color:var(--muted);font-size:15px}
+
+  /* Callouts */
+  .callout{border-radius:12px;padding:14px 16px;margin:14px 0;font-size:14.5px;border:1px solid}
+  .callout strong{font-weight:800}
+  .callout.tip{background:var(--ok-soft);border-color:#bbf7d0;color:#065f46}
+  .callout.warn{background:var(--warn-soft);border-color:#fde68a;color:#92400e}
+  .callout.danger{background:var(--danger-soft);border-color:#fecaca;color:#991b1b}
+  .callout.info{background:var(--accent-soft);border-color:#dbeafe;color:#1e3a8a}
+
+  /* Table */
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f8fafc;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#334155}
+  tr:last-child td{border-bottom:0}
+
+  /* Templates */
+  .tpl{position:relative;background:#0b1220;border-radius:12px;padding:0;margin:12px 0 18px;overflow:hidden;border:1px solid #1e293b}
+  .tpl .tpl-head{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:#111a2e;border-bottom:1px solid #1e293b}
+  .tpl .tpl-head span{color:#93c5fd;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .tpl pre{margin:0;padding:16px;color:#e2e8f0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+  .copy-btn{
+    background:#2563eb;color:#fff;border:0;border-radius:8px;padding:6px 12px;
+    font-size:12.5px;font-weight:700;cursor:pointer;transition:background .15s;
+  }
+  .copy-btn:hover{background:#1d4ed8}
+
+  /* FAQ */
+  details.faq{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:2px 16px;margin:10px 0}
+  details.faq summary{cursor:pointer;font-weight:700;padding:13px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";font-weight:800;color:var(--accent)}
+  details.faq[open] summary::after{content:"–"}
+  details.faq p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
+
+  /* Checklist */
+  .checklist{list-style:none;padding-left:0}
+  .checklist li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .checklist li:last-child{border-bottom:0}
+  .checklist input{width:18px;height:18px;margin-top:3px;accent-color:var(--accent);flex:0 0 auto}
+
+  /* Footer */
+  footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center;line-height:1.7}
+  footer .disclaimer{max-width:640px;margin:0 auto}
+
+  /* FAB */
+  .fab{
+    position:fixed;right:20px;bottom:20px;z-index:20;background:var(--brand);color:#fff;
+    border:0;border-radius:999px;padding:13px 18px;font-size:14px;font-weight:700;
+    cursor:pointer;box-shadow:0 12px 30px rgba(2,6,23,.35);
+  }
+  .fab:hover{background:#1e293b}
+
+  /* Print */
+  @media print{
+    body{background:#fff}
+    header.hero{background:#0b1220 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .no-print{display:none !important}
+    .card{box-shadow:none;border:1px solid #cbd5e1;break-inside:avoid}
+    section{break-inside:avoid}
+    a{color:#0f172a;text-decoration:none}
+    .tpl{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="kicker">Guía oficial · Paso a paso</span>
+    <h1>Recupera tu cuenta de Ubisoft sin acceso al correo registrado</h1>
+    <p>Método oficial para cambiar el correo de tu cuenta y conservar tu progreso, logros y compras. Sin pagar a terceros y sin crear cuentas nuevas.</p>
+    <div class="badges">
+      <span class="badge">⏱ 30–60 min</span>
+      <span class="badge">🟢 Dificultad media</span>
+      <span class="badge">💸 Gratis</span>
+      <span class="badge">🎮 Progreso intacto</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="toc card no-print" aria-label="Índice">
+    <h2>Índice</h2>
+    <ol>
+      <li><a href="#antes">Antes de empezar</a></li>
+      <li><a href="#fase1">Fase 1 · Identifica tu cuenta</a></li>
+      <li><a href="#fase2">Fase 2 · Reúne pruebas</a></li>
+      <li><a href="#fase3">Fase 3 · Abre el caso</a></li>
+      <li><a href="#fase4">Fase 4 · Verifica la titularidad</a></li>
+      <li><a href="#fase5">Fase 5 · Cambia el correo</a></li>
+      <li><a href="#fase6">Fase 6 · Después del cambio</a></li>
+      <li><a href="#especiales">Casos especiales</a></li>
+      <li><a href="#plantillas">Plantillas listas</a></li>
+      <li><a href="#faq">Preguntas frecuentes</a></li>
+      <li><a href="#seguridad">Seguridad</a></li>
+      <li><a href="#checklist">Checklist final</a></li>
+    </ol>
+  </nav>
+
+  <section id="antes" class="card">
+    <span class="eyebrow">Punto de partida</span>
+    <h2>Antes de empezar</h2>
+    <p class="section-lead">Esta guía sirve cuando tu cuenta de Ubisoft está registrada con un correo al que ya no tienes acceso (temporal, antiguo o borrado) y quieres recuperarla sin perder tu progreso ni tus compras.</p>
+
+    <div class="flow" aria-label="Resumen del proceso">
+      <div class="node">Diagnóstico<small>Tu cuenta y correo</small></div>
+      <div class="node">Pruebas<small>Capturas y recibos</small></div>
+      <div class="node">Caso<small>Soporte Ubisoft</small></div>
+      <div class="node">Verificación<small>Plataforma vinculada</small></div>
+      <div class="node">Cambio<small>Correo nuevo</small></div>
+      <div class="node">Confirmación<small>Progreso intacto</small></div>
+    </div>
+
+    <h3>Lo que necesitas tener a mano</h3>
+    <ul>
+      <li><strong>Tu usuario de Ubisoft</strong> (o el correo que recuerdes, aunque sea parcial).</li>
+      <li><strong>El correo perdido</strong> que Ubisoft tiene registrado (no el que quieres usar).</li>
+      <li><strong>Un correo nuevo</strong> al que sí tengas acceso y que <em>nunca</em> hayas usado en Ubisoft.</li>
+      <li><strong>Acceso a una plataforma vinculada:</strong> Xbox, PlayStation, Twitch o Steam.</li>
+      <li><strong>Pruebas de propiedad:</strong> capturas de progreso, logros, compras y cuentas vinculadas.</li>
+      <li><strong>30–60 minutos</strong> para preparar todo (la respuesta de Ubisoft puede tardar 1–7 días).</li>
+    </ul>
+
+    <div class="callout warn">
+      <strong>Importante:</strong> este es el proceso <strong>oficial y gratuito</strong>. No pagues a terceros, no uses “recuperadores” externos y <strong>no crees una cuenta nueva</strong>: perderías tu progreso.
+    </div>
+  </section>
+
+  <section id="fase1" class="card">
+    <span class="eyebrow">Fase 1</span>
+    <h2>Identifica tu cuenta y tu correo perdido</h2>
+    <p class="section-lead">Antes de escribir a soporte, necesitas saber exactamente qué cuenta quieres recuperar y qué correo tiene registrado.</p>
+
+    <div class="step">
+      <div class="num">1</div>
+      <div class="body">
+        <h4>Entra a la web de cuenta de Ubisoft</h4>
+        <p>Abre <a href="https://account.ubisoft.com" target="_blank" rel="noopener">account.ubisoft.com</a> e intenta iniciar sesión con tu usuario o correo. Si no recuerdas el usuario, usa <strong>“¿Olvidaste tu contraseña?”</strong>: el sistema suele mostrar pistas del correo registrado.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">2</div>
+      <div class="body">
+        <h4>Anota estos datos</h4>
+        <p><strong>Usuario de Ubisoft</strong>, <strong>correo perdido</strong> (aunque sea parcial) y <strong>plataformas vinculadas</strong>. Los usarás en el formulario de soporte.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">3</div>
+      <div class="body">
+        <h4>Revisa tus cuentas vinculadas</h4>
+        <p>Si puedes entrar, ve a <strong>Seguridad → Cuentas vinculadas</strong>. Si no, revisa capturas antiguas o la app de tu plataforma (Xbox, PlayStation, etc.) para confirmar tu gamertag.</p>
+      </div>
+    </div>
+
+    <div class="callout tip">
+      <strong>Truco:</strong> si el correo registrado es un servicio temporal (tipo temp-mail), no pierdas tiempo intentando recuperarlo. Ve directo al soporte con pruebas.
+    </div>
+  </section>
+
+  <section id="fase2" class="card">
+    <span class="eyebrow">Fase 2</span>
+    <h2>Reúne pruebas de propiedad</h2>
+    <p class="section-lead">Cuanto más claro demuestres que la cuenta es tuya, más rápido avanza el caso. Prepara estas capturas:</p>
+
+    <table>
+      <thead>
+        <tr><th>Prueba</th><th>Qué debe mostrar</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Cuentas vinculadas</strong></td><td>Tu perfil de Ubisoft con la plataforma y el gamertag (ej. Xbox: TuGamertag).</td></tr>
+        <tr><td><strong>Progreso / logros</strong></td><td>Horas jugadas, porcentaje de avance o logros de un juego.</td></tr>
+        <tr><td><strong>Compras</strong></td><td>Recibos de Microsoft Store, PlayStation Store o Steam con fecha y número de pedido.</td></tr>
+        <tr><td><strong>Historial de pedidos</strong></td><td>Correos de compra con tu nombre y el juego adquirido.</td></tr>
+        <tr><td><strong>App de la plataforma</strong></td><td>Tu perfil con el gamertag visible (prueba extra).</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout info">
+      <strong>Consejo:</strong> que se vea tu nombre o gamertag y la fecha. Recorta datos sensibles (dirección, tarjeta) antes de adjuntar.
+    </div>
+  </section>
+
+  <section id="fase3" class="card">
+    <span class="eyebrow">Fase 3</span>
+    <h2>Abre el caso en el soporte de Ubisoft</h2>
+    <p class="section-lead">Este es el paso clave. Sigue la ruta exacta para que tu caso llegue al equipo correcto.</p>
+
+    <div class="step">
+      <div class="num">1</div>
+      <div class="body">
+        <h4>Entra al centro de ayuda</h4>
+        <p>Abre <a href="https://www.ubisoft.com/help" target="_blank" rel="noopener">ubisoft.com/help</a> e inicia sesión (o continúa como invitado si te lo permite).</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">2</div>
+      <div class="body">
+        <h4>Elige la ruta correcta</h4>
+        <p>
+          <strong>Juego/Servicio:</strong> Gestión de cuenta y seguridad<br>
+          <strong>Plataforma:</strong> Accounts<br>
+          <strong>Categoría:</strong> Gestión y seguridad de la cuenta<br>
+          <strong>Subcategoría:</strong> Inicio de sesión y recuperación de la cuenta<br>
+          <strong>Motivo:</strong> No puedo acceder al correo electrónico vinculado
+        </p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">3</div>
+      <div class="body">
+        <h4>Rellena el formulario</h4>
+        <p>Usa un <strong>correo de contacto al que sí tengas acceso</strong>. Indica tu usuario, el correo perdido y la plataforma vinculada. En “Datos adicionales” pega la <a href="#plantillas">Plantilla 1</a>.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">4</div>
+      <div class="body">
+        <h4>Adjunta las pruebas y envía</h4>
+        <p>Sube las capturas de la Fase 2. Al enviar, <strong>guarda el número de caso</strong> (te lo darán en pantalla y por correo).</p>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <strong>No abras varios casos.</strong> Responde siempre al mismo correo del caso para que no se dupliquen y se retrase.
+    </div>
+  </section>
+
+  <section id="fase4" class="card">
+    <span class="eyebrow">Fase 4</span>
+    <h2>Verifica la titularidad de la cuenta</h2>
+    <p class="section-lead">Ubisoft debe confirmar que la cuenta es tuya. Lo hace con un correo de verificación que te permite usar una plataforma vinculada.</p>
+
+    <div class="step">
+      <div class="num">1</div>
+      <div class="body">
+        <h4>Busca el correo de verificación</h4>
+        <p>Llegará desde <strong>updates@account.ubisoft.com</strong> con el asunto <strong>“Verificación de cuenta de Ubisoft”</strong> y un botón tipo <strong>“Verificar con Xbox / PlayStation / Twitch / Steam”</strong>. Revisa también Spam y la pestaña “Otros”.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">2</div>
+      <div class="body">
+        <h4>Haz clic y verifica</h4>
+        <p>Pulsa el botón, elige tu plataforma vinculada e inicia sesión con esa cuenta (ej. Microsoft/Xbox). Completa el proceso hasta ver el mensaje de confirmación.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">3</div>
+      <div class="body">
+        <h4>Si el botón no responde</h4>
+        <p>Abre el correo en <strong>Chrome o Edge</strong>, permite ventanas emergentes, prueba <strong>modo incógnito</strong> o copia el enlace y pégalo en el navegador.</p>
+      </div>
+    </div>
+
+    <div class="callout info">
+      <strong>Dato clave:</strong> el enlace de verificación vence en <strong>72 horas</strong>. Si expira, responde al correo del caso pidiendo uno nuevo. El aviso que llega al correo perdido es solo informativo y no requiere acción.
+    </div>
+  </section>
+
+  <section id="fase5" class="card">
+    <span class="eyebrow">Fase 5</span>
+    <h2>Cambia el correo de la cuenta</h2>
+    <p class="section-lead">Una vez verificada la titularidad, Ubisoft hará el cambio. Si tu correo preferido ya está en otra cuenta, te pedirán uno nuevo.</p>
+
+    <div class="step">
+      <div class="num">1</div>
+      <div class="body">
+        <h4>Prepara un correo válido</h4>
+        <p>Debe ser <strong>tuyo</strong>, <strong>accesible</strong> y <strong>nunca usado en Ubisoft</strong>. No sirve un alias del mismo correo (ej. <em>tucorreo+ubisoft@...</em>).</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">2</div>
+      <div class="body">
+        <h4>Responde con la dirección nueva</h4>
+        <p>Contesta al correo del caso usando la <a href="#plantillas">Plantilla 3</a>. Ubisoft aplicará el cambio y te lo confirmará.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">3</div>
+      <div class="body">
+        <h4>Verifica el resultado</h4>
+        <p>Entra a <strong>account.ubisoft.com → Información de inicio de sesión</strong> y confirma que aparece tu correo nuevo (se muestra parcialmente por seguridad).</p>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <strong>Restricción normal:</strong> tras cambiar el correo, Ubisoft no permite cambiarlo de nuevo de inmediato por seguridad. No afecta tu acceso ni tu progreso.
+    </div>
+  </section>
+
+  <section id="fase6" class="card">
+    <span class="eyebrow">Fase 6</span>
+    <h2>Después del cambio</h2>
+    <ul>
+      <li>Inicia sesión con el <strong>correo nuevo</strong> o con tu <strong>plataforma vinculada</strong>.</li>
+      <li>Comprueba que tu <strong>progreso, logros y compras</strong> siguen intactos.</li>
+      <li>Activa la <strong>verificación en dos pasos (2FA)</strong> en el correo nuevo y en Ubisoft.</li>
+      <li>Guarda el <strong>número de caso</strong> y las capturas por si necesitas volver a contactar.</li>
+      <li>Si el caso se cierra solo a los 10 días, responde para confirmar que todo quedó bien.</li>
+    </ul>
+  </section>
+
+  <section id="especiales" class="card">
+    <span class="eyebrow">Situaciones frecuentes</span>
+    <h2>Casos especiales</h2>
+
+    <h3>1. “El correo ya está vinculado a otra cuenta”</h3>
+    <p>Usa otro correo nuevo que nunca hayas usado en Ubisoft. Si la otra cuenta es tuya y no la usas, puedes pedir a soporte que libere el correo (o cerrar esa cuenta; el cierre tarda 30 días).</p>
+
+    <h3>2. “Creé una cuenta duplicada por error”</h3>
+    <p>Solicita el cierre de la duplicada (30 días) o pide a soporte que libere el correo. No uses esa cuenta: la real, con tu progreso, es la original.</p>
+
+    <h3>3. “El botón de verificación no hace nada”</h3>
+    <p>Abre el correo en un navegador completo, permite ventanas emergentes, usa modo incógnito o copia el enlace. Si persiste, pide el reenvío respondiendo al caso.</p>
+
+    <h3>4. “No tengo ninguna plataforma vinculada”</h3>
+    <p>Contacta a soporte igualmente. Pueden pedirte otras pruebas (recibos, historial de compras) para verificar la titularidad.</p>
+
+    <h3>5. “El caso se cerró por error”</h3>
+    <p>Responde al mismo correo del caso. No abras uno nuevo: así conservas el historial y las pruebas ya enviadas.</p>
+  </section>
+
+  <section id="plantillas" class="card">
+    <span class="eyebrow">Copiar y pegar</span>
+    <h2>Plantillas listas</h2>
+    <p class="section-lead">Reemplaza lo que está entre corchetes <strong>[ ]</strong> con tus datos. No borres el resto.</p>
+
+    <h3>Plantilla 1 · Solicitud inicial</h3>
+    <div class="tpl">
+      <div class="tpl-head"><span>Solicitud inicial</span><button class="copy-btn" data-copy="tpl1">Copiar</button></div>
+      <pre id="tpl1">Hola. Mi cuenta de Ubisoft está vinculada a mi cuenta de [PLATAFORMA] ([CORREO DE LA PLATAFORMA]). La cuenta quedó registrada con un correo ([CORREO PERDIDO]) al que ya no tengo acceso. Al intentar cambiar el correo desde la configuración, el sistema exige un código enviado a ese correo, por lo que no puedo completar el cambio.
+
+Solicito que cambien el correo de mi cuenta a [CORREO NUEVO] SIN perder mi progreso, logros ni compras. La cuenta es mía y está vinculada a mi [PLATAFORMA]; puedo aportar pruebas de propiedad (progreso, cuentas vinculadas, recibos de compra). Mi correo de contacto es [CORREO DE CONTACTO].
+
+Usuario de Ubisoft: [USUARIO]
+Correo perdido: [CORREO PERDIDO]
+Cuenta vinculada: [PLATAFORMA] — [GAMERTAG]
+
+Gracias.</pre>
+    </div>
+
+    <h3>Plantilla 2 · Aclaración de gamertag</h3>
+    <div class="tpl">
+      <div class="tpl-head"><span>Aclaración de nombre</span><button class="copy-btn" data-copy="tpl2">Copiar</button></div>
+      <pre id="tpl2">Hola, aclaro un dato del caso [NÚMERO DE CASO]. En el formulario puse [NOMBRE CORTO], pero el nombre exacto que aparece en mi perfil de Ubisoft Connect (Cuentas vinculadas) es [NOMBRE COMPLETO]. Es la misma cuenta; Ubisoft solo muestra el nombre con el sufijo.
+
+Mi usuario es [USUARIO] y mi correo de contacto es [CORREO DE CONTACTO]. Adjunto la captura de "Cuentas vinculadas".
+
+Gracias.</pre>
+    </div>
+
+    <h3>Plantilla 3 · Correo nuevo</h3>
+    <div class="tpl">
+      <div class="tpl-head"><span>Correo nuevo</span><button class="copy-btn" data-copy="tpl3">Copiar</button></div>
+      <pre id="tpl3">Hola, gracias por la aclaración. Para finalizar el proceso de recuperación de la cuenta [USUARIO], por favor usen esta nueva dirección: [CORREO NUEVO]. Esta dirección no ha sido utilizada anteriormente para registrar ninguna cuenta de Ubisoft. Caso [NÚMERO DE CASO]. Gracias.</pre>
+    </div>
+
+    <h3>Plantilla 4 · Liberar correo de una cuenta duplicada</h3>
+    <div class="tpl">
+      <div class="tpl-head"><span>Liberar correo</span><button class="copy-btn" data-copy="tpl4">Copiar</button></div>
+      <pre id="tpl4">Hola, confirmo que la cuenta duplicada que usaba [CORREO] ya fue suspendida y se cerrará automáticamente el [FECHA] (recibí la confirmación de Ubisoft). Esa cuenta no tiene progreso, logros ni compras. La cuenta real, con todo mi progreso, es [USUARIO].
+
+¿Podrían liberar/desvincular [CORREO] de esa cuenta en proceso de cierre y asignarla a [USUARIO]? Si no es posible hasta que se complete el cierre, indíquenme el plazo o el procedimiento para hacerlo sin perder mi progreso.
+
+Caso [NÚMERO DE CASO]. Gracias.</pre>
+    </div>
+
+    <h3>Plantilla 5 · Confirmación final</h3>
+    <div class="tpl">
+      <div class="tpl-head"><span>Confirmación</span><button class="copy-btn" data-copy="tpl5">Copiar</button></div>
+      <pre id="tpl5">Hola, confirmo que el cambio de correo de la cuenta [USUARIO] se realizó correctamente a [CORREO NUEVO]. Gracias por la ayuda. Caso [NÚMERO DE CASO].</pre>
+    </div>
+  </section>
+
+  <section id="faq" class="card">
+    <span class="eyebrow">Dudas comunes</span>
+    <h2>Preguntas frecuentes</h2>
+
+    <details class="faq">
+      <summary>¿Este proceso es gratis?</summary>
+      <p>Sí. El soporte oficial de Ubisoft es gratuito. Nunca pagues a terceros ni uses servicios de “recuperación” externos.</p>
+    </details>
+
+    <details class="faq">
+      <summary>¿Pierdo mi progreso, logros o compras?</summary>
+      <p>No. Al cambiar el correo de la <strong>misma cuenta</strong>, todo el progreso y las compras se conservan. Crear una cuenta nueva sí haría perder el progreso.</p>
+    </details>
+
+    <details class="faq">
+      <summary>¿Cuánto tarda el proceso?</summary>
+      <p>La preparación toma 30–60 minutos. La respuesta de Ubisoft suele tardar entre 1 y 7 días hábiles, según el volumen de casos.</p>
+    </details>
+
+    <details class="faq">
+      <summary>¿Puedo usar un correo temporal?</summary>
+      <p>No es recomendable. Ubisoft puede rechazarlo y perderías el acceso otra vez. Usa un correo real y seguro.</p>
+    </details>
+
+    <details class="faq">
+      <summary>¿Qué pasa si no tengo ninguna plataforma vinculada?</summary>
+      <p>Puedes abrir el caso igualmente. Soporte puede pedirte otras pruebas de propiedad, como recibos de compra o historial de pedidos.</p>
+    </details>
+
+    <details class="faq">
+      <summary>¿Debo crear una cuenta nueva?</summary>
+      <p>No. Crear una cuenta nueva no recupera tu progreso y complica el proceso. Cambia el correo de la cuenta original.</p>
+    </details>
+
+    <details class="faq">
+      <summary>¿Puedo volver a cambiar el correo?</summary>
+      <p>No de inmediato: Ubisoft aplica una restricción temporal de seguridad tras cada cambio. Espera el plazo que te indiquen.</p>
+    </details>
+
+    <details class="faq">
+      <summary>¿Qué hago si el enlace de verificación expira?</summary>
+      <p>Responde al correo del caso pidiendo un enlace nuevo. El enlace vence a las 72 horas.</p>
+    </details>
+  </section>
+
+  <section id="seguridad" class="card">
+    <span class="eyebrow">Protege tu cuenta</span>
+    <h2>Seguridad</h2>
+    <ul>
+      <li><strong>Nunca compartas</strong> códigos de verificación ni enlaces de recuperación.</li>
+      <li>Desconfía de correos que pidan tu contraseña. Ubisoft no la pide por correo.</li>
+      <li>Verifica siempre que el dominio sea <strong>ubisoft.com</strong> antes de hacer clic.</li>
+      <li>Activa <strong>2FA</strong> en tu correo nuevo y en tu cuenta de Ubisoft.</li>
+      <li>Usa una contraseña única y un gestor de contraseñas.</li>
+      <li>No uses correos temporales para la cuenta final.</li>
+    </ul>
+  </section>
+
+  <section id="checklist" class="card">
+    <span class="eyebrow">Cierre</span>
+    <h2>Checklist final</h2>
+    <ul class="checklist">
+      <li><input type="checkbox"> Identifiqué mi usuario y el correo perdido.</li>
+      <li><input type="checkbox"> Reuní capturas de progreso, compras y cuentas vinculadas.</li>
+      <li><input type="checkbox"> Abrí el caso en soporte y guardé el número de caso.</li>
+      <li><input type="checkbox"> Verifiqué la titularidad con mi plataforma vinculada.</li>
+      <li><input type="checkbox"> Proporcioné un correo nuevo válido (nunca usado en Ubisoft).</li>
+      <li><input type="checkbox"> Confirmé el cambio en la configuración de la cuenta.</li>
+      <li><input type="checkbox"> Activé 2FA y revisé que mi progreso sigue intacto.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p class="disclaimer">Guía elaborada a partir de un caso real de recuperación de cuenta. No está afiliada ni patrocinada por Ubisoft. Los nombres de productos y marcas pertenecen a sus respectivos dueños.</p>
+    <p>Comparte esta guía con quien la necesite · <strong>@tu_usuario</strong></p>
+  </footer>
+
+</main>
+
+<button class="fab no-print" onclick="window.print()">🖨️ Imprimir / PDF</button>
+
+<script>
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', async function(){
+      var target = document.getElementById(btn.dataset.copy);
+      if(!target) return;
+      try{
+        await navigator.clipboard.writeText(target.innerText);
+        var prev = btn.textContent;
+        btn.textContent = '¡Copiado!';
+        setTimeout(function(){ btn.textContent = prev; }, 1600);
+      }catch(e){
+        btn.textContent = 'Selecciona y copia';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
