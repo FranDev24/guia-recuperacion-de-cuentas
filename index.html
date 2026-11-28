@@ -1400,13 +1400,7 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
 
     <p class="auth-policy">Al enviar el formulario aceptas la <a href="politica-de-privacidad.html" target="_blank" rel="noopener">Política de Tratamiento de Datos Personales y Privacidad</a>. Allí se detallan los datos recolectados, su finalidad, almacenamiento, conservación y cómo solicitar su eliminación.</p>
     <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
-    <div class="auth-code" id="authCodeWrap">
-      <label for="authCode">Código de 8 dígitos</label>
-      <input id="authCode" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" pattern="[0-9]{8}" placeholder="00000000">
-      <button class="auth-verify" id="authVerify" type="button">Confirmar código</button>
-      <p class="auth-code-note">También puedes abrir el enlace del correo. El código sirve si el enlace no abre.</p>
-    </div>
-    <button class="auth-submit" id="authSubmit" type="submit">Enviar enlace y código</button>
+    <button class="auth-submit" id="authSubmit" type="submit">Enviar enlace</button>
     <button class="auth-delete" id="authDelete" type="button">Solicitar eliminación de mis datos</button>
   </form>
 </dialog>
@@ -1570,9 +1564,6 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
   var submitBtn = document.getElementById('authSubmit');
   var accountDeleteBtn = document.getElementById('accountDelete');
   var deleteBtn = document.getElementById('authDelete');
-  var codeWrap = document.getElementById('authCodeWrap');
-  var codeInput = document.getElementById('authCode');
-  var verifyBtn = document.getElementById('authVerify');
   var hint = document.getElementById('checklistHint');
   var checks = Array.prototype.slice.call(document.querySelectorAll('[data-check]'));
   var session = null;
@@ -1754,47 +1745,7 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
     deleteBtn.addEventListener('click', requestDeletion);
   }
 
-  function verifyCode(){
-    if(!window.supabaseClient){ formMessage('Supabase no está disponible en este momento.'); return; }
-    if(!pendingEmail){ formMessage('Primero escribe tu correo y solicita el código.'); return; }
-    var code = (codeInput && codeInput.value ? codeInput.value : '').replace(/\D/g, '');
-    if(code.length !== 8){ formMessage('Escribe el código de 8 dígitos que llegó a tu correo.'); return; }
-    verifyBtn.disabled = true;
-    formMessage('Verificando código…');
-    window.supabaseClient.auth.verifyOtp({ email: pendingEmail, token: code, type: 'email' }).then(function(res){
-      if(!res.error){
-        verifyBtn.disabled = false;
-        formMessage('¡Listo! Sesión iniciada.');
-        setTimeout(closeDialog, 700);
-        return;
-      }
-      window.supabaseClient.auth.verifyOtp({ email: pendingEmail, token: code, type: 'magiclink' }).then(function(res2){
-        verifyBtn.disabled = false;
-        if(!res2.error){
-          formMessage('¡Listo! Sesión iniciada.');
-          setTimeout(closeDialog, 700);
-          return;
-        }
-        formMessage('Código incorrecto o expirado: ' + (res2.error.message || res.error.message) + '. Pide uno nuevo.');
-      }).catch(function(err){
-        verifyBtn.disabled = false;
-        formMessage('No se pudo verificar: ' + err.message);
-      });
-    }).catch(function(err){
-      verifyBtn.disabled = false;
-      formMessage('No se pudo verificar: ' + err.message);
-    });
-  }
-
-  if(verifyBtn) verifyBtn.addEventListener('click', verifyCode);
-  if(codeInput){
-    codeInput.addEventListener('input', function(){
-      codeInput.value = codeInput.value.replace(/\D/g, '').slice(0, 8);
-    });
-    codeInput.addEventListener('keydown', function(e){
-      if(e.key === 'Enter'){ e.preventDefault(); verifyCode(); }
-    });
-  }
+  
 
   if(form){
     form.addEventListener('submit', function(e){
@@ -1818,10 +1769,8 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
         submitBtn.disabled = false;
         if(res.error){ formMessage('No se pudo enviar: ' + res.error.message); return; }
         pendingEmail = email;
-        if(codeWrap) codeWrap.classList.add('show');
-        if(codeInput){ codeInput.value = ''; codeInput.focus(); }
-        submitBtn.textContent = 'Reenviar enlace y código';
-        formMessage('Te enviamos un enlace y un código a ' + email + '. Puedes abrir el enlace o escribir el código aquí.');
+        submitBtn.textContent = 'Reenviar enlace';
+        formMessage('Te enviamos un enlace a ' + email + '. Revisa tu bandeja de entrada.');
       }).catch(function(err){
         submitBtn.disabled = false;
         formMessage('No se pudo enviar: ' + err.message);
