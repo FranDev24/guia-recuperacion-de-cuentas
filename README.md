@@ -34,6 +34,10 @@ Guía paso a paso para **recuperar una cuenta de Ubisoft cuando ya no tienes acc
 3. Usa las plantillas (botón **Copiar**) reemplazando lo que está entre `[corchetes]`.
 4. Para PDF, usa el botón **Imprimir / PDF**.
 
+## 🤝 Contribuir
+
+¿Encontraste un error o tienes una idea? Abre un [issue](https://github.com/FranDev24/guia-recuperacion-ubisoft/issues/new/choose) o envía un pull request. Lee primero [CONTRIBUTING.md](CONTRIBUTING.md): todo cambio pasa por revisión del autor antes de publicarse.
+
 ## 🔗 Conecta conmigo
 
 - [Instagram](https://www.instagram.com/frxndev) · [TikTok](https://www.tiktok.com/@frxn24g) · [X](https://x.com/frxn24) · [Threads](https://www.threads.com/@frxndev) · [Facebook](https://www.facebook.com/share/1SnyAj1ebC/)
