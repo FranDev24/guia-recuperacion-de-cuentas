@@ -1759,10 +1759,24 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
     verifyBtn.disabled = true;
     formMessage('Verificando código…');
     window.supabaseClient.auth.verifyOtp({ email: pendingEmail, token: code, type: 'email' }).then(function(res){
-      verifyBtn.disabled = false;
-      if(res.error){ formMessage('Código incorrecto o expirado: ' + res.error.message + '. Pide uno nuevo.'); return; }
-      formMessage('¡Listo! Sesión iniciada.');
-      setTimeout(closeDialog, 700);
+      if(!res.error){
+        verifyBtn.disabled = false;
+        formMessage('¡Listo! Sesión iniciada.');
+        setTimeout(closeDialog, 700);
+        return;
+      }
+      window.supabaseClient.auth.verifyOtp({ email: pendingEmail, token: code, type: 'magiclink' }).then(function(res2){
+        verifyBtn.disabled = false;
+        if(!res2.error){
+          formMessage('¡Listo! Sesión iniciada.');
+          setTimeout(closeDialog, 700);
+          return;
+        }
+        formMessage('Código incorrecto o expirado: ' + (res2.error.message || res.error.message) + '. Pide uno nuevo.');
+      }).catch(function(err){
+        verifyBtn.disabled = false;
+        formMessage('No se pudo verificar: ' + err.message);
+      });
     }).catch(function(err){
       verifyBtn.disabled = false;
       formMessage('No se pudo verificar: ' + err.message);
