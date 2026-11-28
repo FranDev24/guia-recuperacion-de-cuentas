@@ -923,7 +923,7 @@
             </div>
             <p class="progress-message" id="progressMessage">Marca los pasos que ya completaste. Se guardan en este navegador.</p>
             <div class="progress-bar-mini" aria-hidden="true"><span id="progressBarFill"></span></div>
-            <button class="progress-toggle" id="progressToggle" type="button" aria-expanded="true" aria-controls="progressChecklist">Ver checklist</button>
+            <button class="progress-toggle" id="progressToggle" type="button" aria-expanded="true" aria-controls="progressChecklist">Ocultar checklist</button>
           </div>
         </div>
 
@@ -1495,26 +1495,26 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
     <p id="formIntro">Crea tu cuenta con correo y contraseña. Tu checklist queda guardada automáticamente y podrás recuperarla sin verificar el correo cada vez.</p>
 
     <label for="authEmail">Correo electrónico <span aria-hidden="true">*</span></label>
-    <input id="authEmail" name="email" type="email" autocomplete="email" placeholder="tu@correo.com" required>
+    <input id="authEmail" name="email" type="email" autocomplete="email" placeholder="tu@correo.com" maxlength="254" required>
 
     <div class="auth-field-group signup-only" id="signupFields">
       <label for="authNombre">Nombre <span aria-hidden="true">*</span></label>
-      <input id="authNombre" name="nombre" type="text" autocomplete="given-name" placeholder="Tu nombre" required>
+      <input id="authNombre" name="nombre" type="text" autocomplete="given-name" placeholder="Tu nombre" maxlength="80" required>
 
       <label for="authCelular">Celular <span aria-hidden="true">*</span></label>
-      <input id="authCelular" name="celular" type="tel" autocomplete="tel" placeholder="Tu número de celular" required>
+      <input id="authCelular" name="celular" type="tel" autocomplete="tel" placeholder="Tu número de celular" maxlength="30" required>
 
       <label for="authDocumento">Documento <small>(opcional)</small></label>
-      <input id="authDocumento" name="documento" type="text" autocomplete="off" placeholder="Cédula, tarjeta de identidad o extranjera">
+      <input id="authDocumento" name="documento" type="text" autocomplete="off" placeholder="Cédula, tarjeta de identidad o extranjera" maxlength="60">
     </div>
 
     <div class="auth-field-group">
       <label for="authPassword">Contraseña <small id="passwordHint">· mínimo 8 caracteres</small></label>
-      <input id="authPassword" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="Mínimo 8 caracteres" required>
+      <input id="authPassword" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Mínimo 8 caracteres" required>
 
       <div class="confirm-only" id="confirmPasswordField">
         <label for="authPasswordConfirm">Confirmar contraseña</label>
-        <input id="authPasswordConfirm" name="passwordConfirm" type="password" autocomplete="new-password" minlength="8" placeholder="Repite tu contraseña" required>
+        <input id="authPasswordConfirm" name="passwordConfirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Repite tu contraseña" required>
       </div>
     </div>
 
@@ -1536,10 +1536,10 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
     <p>Con una contraseña podrás entrar siempre con tu correo, sin depender del enlace de verificación. Se guarda de forma segura en Supabase Auth.</p>
 
     <label for="newPassword">Nueva contraseña <small>· mínimo 8 caracteres</small></label>
-    <input id="newPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Mínimo 8 caracteres">
+    <input id="newPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Mínimo 8 caracteres">
 
     <label for="newPasswordConfirm">Confirmar contraseña</label>
-    <input id="newPasswordConfirm" type="password" autocomplete="new-password" minlength="8" placeholder="Repite tu contraseña">
+    <input id="newPasswordConfirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Repite tu contraseña">
 
     <p class="auth-status" id="passwordSetupStatus" role="status" aria-live="polite"></p>
     <button class="auth-submit" id="passwordSetupSave" type="button">Guardar contraseña</button>
@@ -1689,6 +1689,34 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
       });
     });
   });
+
+  window.guideTrack = function(name, params){
+    if(typeof window.gtag === 'function') window.gtag('event', name, params || {});
+  };
+
+  (function(){
+    var id = root.getAttribute('data-ga-id') || '';
+    function load(measurementId){
+      if(!measurementId || !/^G-[A-Z0-9]+$/i.test(measurementId)) return;
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ window.dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', measurementId, { send_page_view: false });
+      gtag('event', 'page_view', { page_path: location.pathname || '/' });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
+      document.head.appendChild(s);
+    }
+    if(id){ load(id); return; }
+    if(!/^https?:$/.test(location.protocol)) return;
+    if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+    fetch('/api/config', { credentials: 'omit' })
+      .then(function(r){ return r.ok ? r.json() : {}; })
+      .then(function(cfg){ load(cfg && cfg.gaMeasurementId); })
+      .catch(function(){});
+  })();
 })();
 </script>
 
@@ -1734,6 +1762,9 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
   var progressToggle = document.getElementById('progressToggle');
   var progressChecklist = document.getElementById('progressChecklist');
   var RING_CIRCUMFERENCE = 2 * Math.PI * 52;
+  function trackEvent(name, params){
+    if(typeof window.guideTrack === 'function') window.guideTrack(name, params || {});
+  }
   var session = null;
   var saveTimer;
   var authMode = 'register';
@@ -1816,8 +1847,10 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
 
   checks.forEach(function(c){
     c.addEventListener('change', function(){
-      writeLocal(currentValues());
+      var values = currentValues();
+      writeLocal(values);
       updateProgressUI();
+      trackEvent('checklist_change', { completed: values.filter(Boolean).length, total: values.length });
       if(session) scheduleSync();
     });
   });
@@ -1827,6 +1860,7 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
       var values = currentValues();
       values[i] = c.checked ? 1 : 0;
       applyChecks(values);
+      trackEvent('checklist_change', { completed: values.filter(Boolean).length, total: values.length });
       if(session) scheduleSync();
     });
   });
@@ -1875,8 +1909,9 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
   function loadChecklist(s){
     if(!window.supabaseClient) return;
     window.supabaseClient.from('checklists').select('items').eq('user_id', s.user.id).maybeSingle().then(function(res){
+      if(res && res.error){ setSyncState('Error al cargar', 'error'); return; }
       if(res.data && Array.isArray(res.data.items)) applyChecks(res.data.items);
-    });
+    }).catch(function(){ setSyncState('Error al cargar', 'error'); });
   }
 
   function setSyncState(label, state){
@@ -2013,9 +2048,16 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
     progressToggle.addEventListener('click', function(){
       var expanded = progressToggle.getAttribute('aria-expanded') === 'true';
       progressToggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      progressToggle.textContent = expanded ? 'Ver checklist' : 'Ocultar checklist';
       progressChecklist.hidden = expanded;
     });
   }
+
+  window.addEventListener('offline', function(){ setSyncState('Sin conexión', 'error'); });
+  window.addEventListener('online', function(){
+    if(session) scheduleSync();
+    else setSyncState('Guardado local', 'local');
+  });
 
   if(modeBtn){
     modeBtn.addEventListener('click', function(){
@@ -2027,6 +2069,7 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
 
   if(magicBtn){
     magicBtn.addEventListener('click', function(){
+      if(magicBtn.disabled) return;
       if(!window.supabaseClient){ formMessage('Supabase no está disponible en este momento.'); return; }
       var email = form.elements.namedItem('email').value.trim();
       if(!email){ formMessage('Escribe tu correo para enviarte el enlace.'); return; }
@@ -2039,6 +2082,7 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
         magicBtn.disabled = false;
         if(res.error){ formMessage('No se pudo enviar: ' + res.error.message); return; }
         formMessage('Te enviamos un enlace a ' + email + '. Ábrelo en este mismo navegador.');
+        trackEvent('login', { method: 'magic_link' });
       }).catch(function(err){
         magicBtn.disabled = false;
         formMessage('No se pudo enviar: ' + err.message);
@@ -2060,6 +2104,7 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
 
   if(passwordSetupSave){
     passwordSetupSave.addEventListener('click', function(){
+      if(passwordSetupSave.disabled) return;
       if(!window.supabaseClient){ passwordSetupStatus.textContent = 'Supabase no está disponible en este momento.'; return; }
       var pass = newPasswordInput ? newPasswordInput.value : '';
       var confirm = newPasswordConfirmInput ? newPasswordConfirmInput.value : '';
@@ -2071,6 +2116,7 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
         passwordSetupSave.disabled = false;
         if(res.error){ passwordSetupStatus.textContent = 'No se pudo guardar: ' + res.error.message; return; }
         markPasswordReady();
+        trackEvent('password_setup_completed');
         if(newPasswordInput) newPasswordInput.value = '';
         if(newPasswordConfirmInput) newPasswordConfirmInput.value = '';
         closeDialog();
@@ -2084,6 +2130,7 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
   if(form){
     form.addEventListener('submit', function(e){
       e.preventDefault();
+      if(submitBtn && submitBtn.disabled) return;
       if(!window.supabaseClient){ formMessage('Supabase no está disponible en este momento.'); return; }
       var email = form.elements.namedItem('email').value.trim();
       if(!email){ formMessage('Escribe tu correo electrónico.'); return; }
@@ -2098,6 +2145,7 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
           submitBtn.disabled = false;
           if(res.error){ formMessage('No se pudo iniciar sesión: ' + res.error.message); return; }
           markPasswordReady();
+          trackEvent('login', { method: 'password' });
           formMessage('Sesión iniciada. Tu progreso se recuperó automáticamente.');
           setTimeout(closeDialog, 400);
         }).catch(function(err){
@@ -2138,6 +2186,7 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
         if(res.data && res.data.session){
           setSession(res.data.session);
           markPasswordReady();
+          trackEvent('sign_up', { method: 'password' });
           formMessage('Cuenta creada y sesión iniciada. Tu progreso ya está guardado.');
           setTimeout(closeDialog, 400);
         } else {
@@ -2161,9 +2210,9 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
   });
 
   window.supabaseClient.auth.getSession().then(function(res){
-    setSession(res.data.session);
-    if(!res.data.session && authNotice){ setTimeout(function(){ showDialog(false); }, 350); }
-  });
+    setSession(res && res.data ? res.data.session : null);
+    if(!res || !res.data || !res.data.session){ if(authNotice){ setTimeout(function(){ showDialog(false); }, 350); } }
+  }).catch(function(){ setSession(null); });
   window.supabaseClient.auth.onAuthStateChange(function(event, s){
     if(event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'INITIAL_SESSION') setSession(s);
     if(event === 'SIGNED_OUT') setSession(null);

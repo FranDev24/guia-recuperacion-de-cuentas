@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="color-scheme" content="light dark">
+  <meta name="supported-color-schemes" content="light dark">
+  <title>Tu enlace de acceso</title>
+  <style type="text/css">
+    :root { color-scheme: light dark; supported-color-schemes: light dark; }
+    body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+    img { border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }
+    a { text-decoration: none; }
+    @media screen and (max-width: 620px) {
+      .wrapper { width: 100% !important; }
+      .card { width: 100% !important; border-radius: 18px !important; }
+      .pad { padding: 28px 22px !important; }
+      .button a { display: block !important; text-align: center !important; }
+    }
+    @media (prefers-color-scheme: dark) {
+      .bg { background-color: #080b0c !important; }
+      .card { background-color: #0f1416 !important; border-color: #253033 !important; }
+      .title, .text { color: #f2f5f4 !important; }
+      .muted { color: #9aa8a5 !important; }
+      .button a { background-color: #f5c451 !important; color: #080b0c !important; }
+    }
+  </style>
+</head>
+<body class="bg" style="margin:0;padding:0;background-color:#f3f5f4;font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg" style="background-color:#f3f5f4;">
+    <tr>
+      <td align="center" style="padding:32px 12px;">
+        <table role="presentation" class="wrapper card" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background-color:#ffffff;border:1px solid #dfe6e4;border-radius:18px;overflow:hidden;">
+          <tr>
+            <td class="pad" style="padding:36px 40px 30px;">
+              <p style="margin:0 0 18px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#0f7333;">Guía de recuperación Ubisoft</p>
+              <h1 class="title" style="margin:0 0 14px;font-size:26px;line-height:1.2;font-weight:850;letter-spacing:-.02em;color:#101716;">Tu acceso de un solo uso</h1>
+              <p class="text" style="margin:0 0 20px;font-size:15px;line-height:1.6;color:#3b4644;">Hola{{ if .Email }} <strong>{{ .Email }}</strong>{{ end }}, recibimos una solicitud para entrar en tu cuenta. Usa el botón de abajo para continuar.</p>
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="button" style="margin:0 0 22px;">
+                <tr>
+                  <td style="border-radius:10px;background-color:#0f7333;">
+                    <a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:14px 26px;border-radius:10px;background-color:#0f7333;color:#ffffff;font-size:15px;font-weight:800;">Entrar a mi cuenta</a>
+                  </td>
+                </tr>
+              </table>
+              <p class="muted" style="margin:0 0 10px;font-size:12.5px;line-height:1.55;color:#6b7a77;">Este enlace es <strong>de un solo uso</strong> y caduca en poco tiempo. Si alguien más lo abre primero, la sesión dejará de ser válida.</p>
+              <p class="muted" style="margin:0;font-size:12.5px;line-height:1.55;color:#6b7a77;">Si no solicitaste este acceso, puedes ignorar este correo. Tu cuenta y tu progreso no se verán afectados.</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:18px 40px;background-color:#f8faf9;border-top:1px solid #e6ecea;">
+              <p class="muted" style="margin:0;font-size:11.5px;line-height:1.5;color:#6b7a77;">Enviado desde {{ .SiteURL }}. No compartas este enlace con nadie.</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
