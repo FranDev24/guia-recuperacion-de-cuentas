@@ -683,7 +683,21 @@
   .auth-privacy-body{padding:6px 0 0 2px;line-height:1.5;color:var(--muted)}
   .auth-privacy-body p{margin:0 0 6px;font-size:11.5px}
   .auth-privacy-body a{color:var(--accent-ink)}
+  .auth-policy{font-size:11.5px!important;color:var(--muted)!important;line-height:1.55!important;margin:2px 0 0!important}
+  .auth-policy a{color:var(--accent-ink);font-weight:700}
   .auth-status{min-height:18px;font-size:12.5px!important;color:var(--accent-ink)!important;margin:0!important}
+  .auth-code{display:none;margin-top:6px;padding-top:12px;border-top:1px dashed var(--line)}
+  .auth-code.show{display:block}
+  .auth-code label{margin-top:0}
+  .auth-code input{text-align:center;font-size:20px;font-weight:800;letter-spacing:.28em;padding-left:.28em}
+  .auth-verify{
+    margin-top:8px;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;
+    font:inherit;font-size:12.5px;font-weight:800;color:#fff;
+    background:linear-gradient(135deg,var(--btn),var(--accent));
+  }
+  .auth-verify:hover{background:linear-gradient(135deg,var(--btn-hover),var(--accent-ink))}
+  .auth-verify:disabled{opacity:.6;cursor:wait}
+  .auth-code-note{font-size:11.5px!important;color:var(--muted)!important;margin:6px 0 0!important}
   .auth-submit{margin-top:4px;align-self:flex-start}
   .auth-delete{
     display:none;align-self:flex-start;margin-top:8px;border:1px solid var(--line-strong);border-radius:999px;
@@ -692,6 +706,7 @@
   .auth-delete:hover{border-color:var(--danger,var(--accent));color:var(--danger-ink,var(--accent-ink))}
   .auth-delete:disabled{opacity:.6;cursor:wait}
   .auth-form.delete-mode label,.auth-form.delete-mode input,.auth-form.delete-mode .auth-submit{display:none}
+  .auth-form.delete-mode .auth-code{display:none}
   .auth-form.delete-mode .auth-delete{display:inline-flex}
 
   /* ===== Print ===== */
@@ -1352,7 +1367,7 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
           </nav>
         </div>
         <p class="disclaimer">Guía elaborada a partir de un caso real de recuperación de cuenta. No está afiliada ni patrocinada por Ubisoft. Los nombres de productos y marcas pertenecen a sus respectivos dueños.</p>
-        <div class="footer-meta"><span>© 2026 Fran Dev</span><span class="dot" aria-hidden="true">•</span><span>Comparte esta guía con quien la necesite.</span></div>
+        <div class="footer-meta"><span>© 2026 Fran Dev</span><span class="dot" aria-hidden="true">•</span><a href="politica-de-privacidad.html" target="_blank" rel="noopener">Política de privacidad</a><span class="dot" aria-hidden="true">•</span><span>Comparte esta guía con quien la necesite.</span></div>
       </footer>
 
     </main>
@@ -1369,7 +1384,7 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
     <button class="auth-close" id="authClose" type="button" aria-label="Cerrar">×</button>
     <span class="auth-kicker">Acceso opcional</span>
     <h2 id="authTitle">Guarda tu progreso</h2>
-    <p>La guía se puede leer completa sin registrarte. Con tu correo guardamos tu checklist y tus marcas para que no las pierdas.</p>
+    <p>La guía se puede leer completa sin registrarte. Tu checklist se guarda en este navegador desde el primer momento. Si quieres recuperarlo en otro dispositivo, confirma tu correo con el enlace o el código que te enviemos.</p>
 
     <label for="authEmail">Correo electrónico <span aria-hidden="true">*</span></label>
     <input id="authEmail" name="email" type="email" autocomplete="email" placeholder="tu@correo.com" required>
@@ -1383,16 +1398,15 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
     <label for="authDocumento">Documento</label>
     <input id="authDocumento" name="documento" type="text" autocomplete="off" placeholder="Cédula, tarjeta de identidad o extranjera">
 
-    <details class="auth-privacy">
-      <summary>Privacidad de tus datos</summary>
-      <div class="auth-privacy-body">
-        <p><strong>Recopilación y finalidad.</strong> Para completar el registro solicitamos correo electrónico, nombre, número de celular y documento de identidad. El correo permite enviarte el enlace de acceso y recuperar el progreso guardado. El nombre y el celular integran tu perfil y nos permiten contactarte cuando haga falta soporte. El documento se guarda para control interno y análisis de este proyecto; no se publica ni se muestra en la guía. Estos datos también se usan para atender solicitudes de recuperación de cuenta y de supresión de información.</p>
-        <p><strong>Acceso a la información.</strong> Los datos se alojan en Supabase, proveedor de almacenamiento de la guía. Las reglas de acceso permiten que cada persona consulte y actualice únicamente su propia información. El responsable del proyecto puede acceder a los registros para brindar soporte y gestionar solicitudes de recuperación o supresión. Este proyecto no prevé la venta ni la cesión de la información a terceros.</p>
-        <p><strong>Conservación y supresión.</strong> No hay un plazo fijo de eliminación: la información se conserva mientras la guía permanezca operativa. Para pedir acceso, rectificación o supresión de tus datos, usa el botón «Solicitar eliminación de mis datos» o escribe al responsable en <a href="mailto:dalug.1996@gmail.com">dalug.1996@gmail.com</a>. Tu solicitud queda registrada como pendiente; los datos no se eliminan hasta que el responsable la revise y confirme por ese mismo correo. El responsable también puede eliminar registros directamente en Supabase. Al enviar el formulario, aceptas el tratamiento aquí descrito.</p>
-      </div>
-    </details>
+    <p class="auth-policy">Al enviar el formulario aceptas la <a href="politica-de-privacidad.html" target="_blank" rel="noopener">Política de Tratamiento de Datos Personales y Privacidad</a>. Allí se detallan los datos recolectados, su finalidad, almacenamiento, conservación y cómo solicitar su eliminación.</p>
     <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
-    <button class="auth-submit" id="authSubmit" type="submit">Enviar enlace de acceso</button>
+    <div class="auth-code" id="authCodeWrap">
+      <label for="authCode">Código de 6 dígitos</label>
+      <input id="authCode" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000">
+      <button class="auth-verify" id="authVerify" type="button">Confirmar código</button>
+      <p class="auth-code-note">También puedes abrir el enlace del correo. El código sirve si el enlace no abre.</p>
+    </div>
+    <button class="auth-submit" id="authSubmit" type="submit">Enviar enlace y código</button>
     <button class="auth-delete" id="authDelete" type="button">Solicitar eliminación de mis datos</button>
   </form>
 </dialog>
@@ -1556,10 +1570,25 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
   var submitBtn = document.getElementById('authSubmit');
   var accountDeleteBtn = document.getElementById('accountDelete');
   var deleteBtn = document.getElementById('authDelete');
+  var codeWrap = document.getElementById('authCodeWrap');
+  var codeInput = document.getElementById('authCode');
+  var verifyBtn = document.getElementById('authVerify');
   var hint = document.getElementById('checklistHint');
   var checks = Array.prototype.slice.call(document.querySelectorAll('[data-check]'));
   var session = null;
   var saveTimer;
+  var pendingEmail = '';
+  var authNotice = '';
+  var isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  var redirectTo = isLocal ? 'https://guia-recuperacion-ubisoft.vercel.app/' : window.location.origin + window.location.pathname;
+
+  try{
+    var hashParams = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
+    if(hashParams.get('error')){
+      authNotice = 'El enlace de acceso expiró o ya se usó. La guía sigue disponible; pide un código nuevo cuando quieras.';
+      if(window.history && history.replaceState) history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  }catch(e){}
 
   function checkKey(i){ return 'guia-check-' + i; }
 
@@ -1653,6 +1682,13 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
       if(dialog.showModal) dialog.showModal();
       else dialog.setAttribute('open', '');
     }catch(e){ dialog.setAttribute('open', ''); }
+    if(authNotice){ formMessage(authNotice); authNotice = ''; }
+  }
+
+  function closeDialog(){
+    if(!dialog) return;
+    try{ if(dialog.close) dialog.close(); else dialog.removeAttribute('open'); }
+    catch(e){ dialog.removeAttribute('open'); }
   }
 
   function openDialog(){
@@ -1704,10 +1740,7 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
   }
 
   if(closeBtn){
-    closeBtn.addEventListener('click', function(){
-      try{ if(dialog.close) dialog.close(); else dialog.removeAttribute('open'); }
-      catch(e){ dialog.removeAttribute('open'); }
-    });
+    closeBtn.addEventListener('click', closeDialog);
   }
 
   if(accountDeleteBtn){
@@ -1716,6 +1749,34 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
 
   if(deleteBtn){
     deleteBtn.addEventListener('click', requestDeletion);
+  }
+
+  function verifyCode(){
+    if(!window.supabaseClient){ formMessage('Supabase no está disponible en este momento.'); return; }
+    if(!pendingEmail){ formMessage('Primero escribe tu correo y solicita el código.'); return; }
+    var code = (codeInput && codeInput.value ? codeInput.value : '').replace(/\D/g, '');
+    if(code.length !== 6){ formMessage('Escribe el código de 6 dígitos que llegó a tu correo.'); return; }
+    verifyBtn.disabled = true;
+    formMessage('Verificando código…');
+    window.supabaseClient.auth.verifyOtp({ email: pendingEmail, token: code, type: 'email' }).then(function(res){
+      verifyBtn.disabled = false;
+      if(res.error){ formMessage('Código incorrecto o expirado. Pide uno nuevo.'); return; }
+      formMessage('¡Listo! Sesión iniciada.');
+      setTimeout(closeDialog, 700);
+    }).catch(function(err){
+      verifyBtn.disabled = false;
+      formMessage('No se pudo verificar: ' + err.message);
+    });
+  }
+
+  if(verifyBtn) verifyBtn.addEventListener('click', verifyCode);
+  if(codeInput){
+    codeInput.addEventListener('input', function(){
+      codeInput.value = codeInput.value.replace(/\D/g, '').slice(0, 6);
+    });
+    codeInput.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); verifyCode(); }
+    });
   }
 
   if(form){
@@ -1728,17 +1789,22 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
       var documento = form.elements.namedItem('documento').value.trim();
       if(!email || !nombre || !celular){ formMessage('Completa correo, nombre y celular.'); return; }
       submitBtn.disabled = true;
-      formMessage('Enviando enlace…');
+      formMessage('Enviando enlace y código…');
       window.supabaseClient.auth.signInWithOtp({
         email: email,
         options: {
+          shouldCreateUser: true,
           data: { nombre: nombre, celular: celular, documento: documento },
-          emailRedirectTo: window.location.origin + window.location.pathname
+          emailRedirectTo: redirectTo
         }
       }).then(function(res){
         submitBtn.disabled = false;
         if(res.error){ formMessage('No se pudo enviar: ' + res.error.message); return; }
-        formMessage('¡Listo! Revisa tu correo y abre el enlace para entrar.');
+        pendingEmail = email;
+        if(codeWrap) codeWrap.classList.add('show');
+        if(codeInput){ codeInput.value = ''; codeInput.focus(); }
+        submitBtn.textContent = 'Reenviar enlace y código';
+        formMessage('Te enviamos un enlace y un código a ' + email + '. Puedes abrir el enlace o escribir el código aquí.');
       }).catch(function(err){
         submitBtn.disabled = false;
         formMessage('No se pudo enviar: ' + err.message);
@@ -1756,7 +1822,10 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
   });
 
-  window.supabaseClient.auth.getSession().then(function(res){ setSession(res.data.session); });
+  window.supabaseClient.auth.getSession().then(function(res){
+    setSession(res.data.session);
+    if(!res.data.session && authNotice){ setTimeout(function(){ showDialog(false); }, 350); }
+  });
   window.supabaseClient.auth.onAuthStateChange(function(event, s){
     if(event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'INITIAL_SESSION') setSession(s);
     if(event === 'SIGNED_OUT') setSession(null);

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f8f7">
+<meta name="description" content="Política de Tratamiento de Datos Personales y Privacidad de la guía de recuperación de cuentas de videojuegos.">
+<title>Política de privacidad · Guía de recuperación de cuenta</title>
+<style>
+  :root{
+    --bg:#f6f8f7;
+    --bg-2:#eef3f1;
+    --surface:#ffffff;
+    --surface-2:#f1f5f3;
+    --ink:#0f1b17;
+    --ink-2:#263a33;
+    --muted:#5b6b66;
+    --line:#dbe5e1;
+    --line-strong:#c3d2cd;
+    --accent:#0f7333;
+    --accent-ink:#0a5c28;
+    --accent-soft:#e7f4ec;
+    --gold:#a66b12;
+    --focus:#0f7333;
+    --shadow:0 18px 50px rgba(15,27,23,.10);
+    --radius:20px;
+  }
+  [data-theme="dark"]{
+    --bg:#080b0c;
+    --bg-2:#0d1214;
+    --surface:#11181b;
+    --surface-2:#171f23;
+    --ink:#f7faf9;
+    --ink-2:#d7e2de;
+    --muted:#93a29d;
+    --line:#232d32;
+    --line-strong:#33424a;
+    --accent:#34d399;
+    --accent-ink:#8ff0c4;
+    --accent-soft:#0c2a1f;
+    --gold:#f5c451;
+    --focus:#9df3c8;
+    --shadow:0 24px 70px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.65;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+    background:
+      radial-gradient(900px 500px at 12% -8%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 65%),
+      radial-gradient(760px 460px at 92% 4%, color-mix(in srgb, var(--gold) 10%, transparent), transparent 62%);
+  }
+  a{color:var(--accent-ink);text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+  a:hover{color:var(--accent)}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+  .shell{width:min(980px,calc(100% - 32px));margin:0 auto;padding:22px 0 56px}
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    padding:12px 0 18px;
+  }
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+  .brand-mark{
+    width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#fff;
+    background:linear-gradient(135deg,#0f7333,#34d399 60%,#f5c451);
+    box-shadow:0 8px 20px rgba(15,115,51,.25);
+  }
+  .brand-mark svg{width:21px;height:21px}
+  .brand strong{display:block;font-size:14px;letter-spacing:-.01em}
+  .brand small{display:block;font-size:12px;color:var(--muted)}
+  .top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .back-link,.theme-toggle{
+    display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:9px 14px;
+    font:inherit;font-size:12.5px;font-weight:800;text-decoration:none;cursor:pointer;
+    border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);
+  }
+  .back-link:hover,.theme-toggle:hover{border-color:var(--accent);color:var(--accent-ink)}
+  .theme-toggle svg{width:16px;height:16px}
+  .policy{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:clamp(22px,4vw,48px);
+  }
+  .kicker{
+    display:inline-block;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:5px 11px;
+  }
+  h1{margin:14px 0 10px;font-size:clamp(26px,4vw,40px);line-height:1.15;letter-spacing:-.03em}
+  .meta{margin:0;color:var(--muted);font-size:13px;font-weight:700}
+  .lead{margin:16px 0 0;color:var(--ink-2);font-size:15.5px;max-width:72ch}
+  .toc{
+    margin:26px 0 8px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);
+  }
+  .toc strong{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .toc ol{margin:0;padding-left:20px;columns:2;column-gap:28px}
+  .toc li{margin:4px 0;font-size:13px;break-inside:avoid}
+  .toc a{text-decoration:none;font-weight:700}
+  .toc a:hover{text-decoration:underline}
+  section{margin-top:32px;scroll-margin-top:20px}
+  h2{margin:0 0 10px;font-size:20px;line-height:1.3;letter-spacing:-.02em}
+  h3{margin:18px 0 6px;font-size:15px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 12px;padding-left:22px}
+  li{margin:5px 0}
+  .note{
+    margin:18px 0;padding:14px 16px;border-left:4px solid var(--accent);border-radius:0 12px 12px 0;
+    background:var(--accent-soft);color:var(--ink-2);font-size:14px;
+  }
+  .note strong{color:var(--ink)}
+  .contact{
+    margin-top:30px;padding:20px;border:1px solid var(--line-strong);border-radius:16px;
+    background:linear-gradient(135deg,var(--surface-2),var(--surface));display:grid;gap:6px;
+  }
+  .contact strong{font-size:15px}
+  .contact a{font-weight:800}
+  .footer{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    margin-top:26px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;
+  }
+  .footer a{font-weight:800;text-decoration:none}
+  .footer a:hover{text-decoration:underline}
+  @media (max-width:640px){
+    .shell{width:calc(100% - 22px);padding-top:12px}
+    .policy{padding:22px 18px;border-radius:16px}
+    .toc ol{columns:1}
+    .top-actions{width:100%}
+    .back-link,.theme-toggle{flex:1;justify-content:center}
+  }
+  @media (prefers-contrast: more){
+    :root{--muted:#3d4a45;--line:#9fb0aa;--line-strong:#6f817a}
+    [data-theme="dark"]{--muted:#c7d2ce;--line:#5c6b66;--line-strong:#8a9a94}
+  }
+  @media (forced-colors: active){
+    .brand-mark,.note,.contact{forced-color-adjust:none}
+  }
+  @media print{
+    @page{margin:16mm}
+    body{background:#fff;color:#000}
+    body::before,.topbar,.theme-toggle,.back-link,.toc{display:none!important}
+    .shell{width:100%;padding:0}
+    .policy{box-shadow:none;border:0;padding:0}
+    a{color:#000;text-decoration:underline}
+    section{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <a class="brand" href="./" data-back>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      </span>
+      <span><strong>Guía de recuperación de cuenta</strong><small>Política de privacidad</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="back-link" href="./" data-back>← Volver a la guía</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Activar tema oscuro" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span>Tema oscuro</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="policy">
+    <span class="kicker">Documento legal</span>
+    <h1>Política de Tratamiento de Datos Personales y Privacidad</h1>
+    <p class="meta">Versión 1.1 · Última actualización: noviembre de 2026</p>
+    <p class="lead">Esta política explica qué datos recopila la plataforma, para qué se usan, dónde se almacenan, cuánto tiempo se conservan y cómo puedes ejercer tus derechos.</p>
+
+    <nav class="toc" aria-label="Contenido de la política">
+      <strong>Contenido</strong>
+      <ol>
+        <li><a href="#responsable">Responsable y alcance</a></li>
+        <li><a href="#datos">Datos recolectados y finalidades</a></li>
+        <li><a href="#seguridad">Almacenamiento, seguridad y no comercialización</a></li>
+        <li><a href="#servicio">Naturaleza del servicio y limitación</a></li>
+        <li><a href="#conservacion">Conservación y supresión</a></li>
+        <li><a href="#derechos">Derechos del titular</a></li>
+        <li><a href="#local">Almacenamiento local</a></li>
+        <li><a href="#aceptacion">Aceptación y modificaciones</a></li>
+      </ol>
+    </nav>
+
+    <section id="responsable">
+      <h2>1. Responsable y alcance</h2>
+      <p>La presente Política regula la recolección, almacenamiento, uso, circulación, conservación y supresión de los datos personales suministrados a través de la guía de recuperación de cuentas de videojuegos y recursos formativos asociados (en adelante, la «Plataforma»), operada por <strong>Franchesco David Benavides</strong>, identificado con documento de identidad reservado, con domicilio en Colombia y canal oficial de contacto en <a href="mailto:dalug.1996@gmail.com">dalug.1996@gmail.com</a>.</p>
+      <p>Al registrarse, enviar formularios, solicitar asistencia o utilizar las funcionalidades de la Plataforma, el usuario (en adelante, el «Titular») declara ser mayor de edad o contar con la autorización legal correspondiente, y otorga su autorización previa, expresa e informada para el tratamiento de sus datos personales conforme a lo aquí establecido y a la normativa aplicable en materia de protección de datos, incluida la Ley Estatutaria 1581 de 2012 y el Decreto 1377 de 2013 de la República de Colombia, así como los estándares internacionales aplicables según el origen de la consulta.</p>
+    </section>
+
+    <section id="datos">
+      <h2>2. Datos recolectados y finalidades del tratamiento</h2>
+      <p>Para el registro, la validación de identidad y la prestación del servicio, se recolectan datos bajo dos categorías diferenciadas:</p>
+
+      <h3>Datos obligatorios</h3>
+      <ul>
+        <li><strong>Correo electrónico:</strong> envío de enlaces o códigos de acceso, autenticación de sesión, comunicaciones operativas, notificación de avances y recuperación del progreso o historial guardado.</li>
+        <li><strong>Nombre:</strong> conformación del perfil de usuario, individualización del solicitante y trazabilidad interna de la atención.</li>
+        <li><strong>Número de celular:</strong> contacto directo, coordinación operativa y soporte cuando sea necesario gestionar o aclarar una solicitud.</li>
+      </ul>
+
+      <h3>Datos opcionales</h3>
+      <ul>
+        <li><strong>Documento de identidad (cédula o equivalente):</strong> su entrega es facultativa y voluntaria. No constituye un requisito indispensable para completar el registro inicial. Si el Titular decide suministrarlo, se emplea exclusivamente para fortalecer y agilizar la acreditación de titularidad, facilitar la gestión de recuperación de cuenta y precisar los registros asociados en caso de consultas, rectificaciones o solicitudes de supresión. Este dato permanece bajo resguardo interno y no se publica ni se exhibe en la Plataforma.</li>
+      </ul>
+
+      <h3>Información de contexto aportada voluntariamente</h3>
+      <p>El Titular puede suministrar datos descriptivos, identificadores públicos (gamertags o IDs), fechas aproximadas o capturas para documentar su solicitud de orientación o recuperación de cuenta. <strong>No se deben compartir contraseñas, códigos de autenticación en dos pasos ni credenciales privadas.</strong></p>
+
+      <h3>Finalidades</h3>
+      <ul>
+        <li>Crear y administrar el registro del usuario.</li>
+        <li>Enviar el enlace o código de acceso y autenticar la sesión.</li>
+        <li>Guardar y recuperar el checklist y el progreso asociado a la cuenta.</li>
+        <li>Prestar soporte, orientación y acompañamiento en solicitudes de recuperación de cuentas.</li>
+        <li>Atender solicitudes de acceso, actualización, rectificación, supresión o revocatoria.</li>
+        <li>Realizar análisis estadísticos internos, mejorar el servicio, mantener la seguridad de la información y adelantar auditorías internas.</li>
+      </ul>
+      <p>Los datos no se utilizan para publicidad de terceros ni para finalidades distintas a las aquí descritas.</p>
+    </section>
+
+    <section id="seguridad">
+      <h2>3. Almacenamiento, seguridad y no comercialización</h2>
+      <p>Los registros se alojan en la infraestructura tecnológica de <strong>Supabase</strong> y en los proveedores de nube y alojamiento vinculados a la operación de la Plataforma, bajo políticas y controles de acceso orientados a que cada usuario consulte y actualice únicamente la información asociada a su perfil, sin perjuicio del acceso autorizado del Responsable para fines de soporte, seguridad, verificación de identidad, cumplimiento legal y atención de solicitudes de recuperación o supresión.</p>
+      <p>El Responsable adopta medidas técnicas, administrativas y humanas razonables para proteger la información frente a pérdida, consulta no autorizada, alteración o uso indebido. La Plataforma no comercializa, vende ni cede a título oneroso bases de datos personales a terceros ajenos a la operación, sin perjuicio de las transferencias o encargos tecnológicos necesarios para el funcionamiento del servicio o de los requerimientos efectuados por autoridad competente conforme a la ley.</p>
+    </section>
+
+    <section id="servicio">
+      <h2>4. Naturaleza del servicio y limitación de responsabilidad</h2>
+      <p>La Plataforma presta exclusivamente servicios de orientación, estructuración de información y acompañamiento técnico o documental relacionados con procesos de recuperación de cuentas y contenidos asociados. El Responsable no es el propietario, administrador ni operador de plataformas de terceros (tales como Epic Games, Ubisoft Connect, Activision, PlayStation u otras).</p>
+      <p>En consecuencia, la decisión final sobre la recuperación, reactivación o acceso a cuentas de terceros depende exclusivamente de las políticas, criterios de seguridad y tiempos de respuesta de cada proveedor externo, así como de la veracidad, exactitud y suficiencia de los datos y pruebas aportados por el Titular. El Responsable no garantiza resultados específicos ni asume responsabilidad por decisiones de terceros, caídas o cambios de políticas de dichas plataformas, ni por información falsa, incompleta o inexacta suministrada por el Titular, en la máxima medida permitida por la ley aplicable.</p>
+    </section>
+
+    <section id="conservacion">
+      <h2>5. Conservación y supresión de datos</h2>
+      <p>No existe eliminación automática de los registros: la información se conservará mientras la Plataforma o sus funcionalidades permanezcan activas, o durante el tiempo necesario para cumplir las finalidades descritas, resolver disputas, prevenir fraudes y atender obligaciones legales o de auditoría.</p>
+      <p>El Titular podrá solicitar la supresión de sus datos mediante el botón «Solicitar eliminación de mis datos» disponible en la guía o escribiendo al canal oficial <a href="mailto:dalug.1996@gmail.com">dalug.1996@gmail.com</a>. Toda solicitud de supresión quedará sujeta a un proceso previo de verificación de identidad y validación de titularidad frente a los datos registrados (incluyendo el documento de identidad si fue suministrado voluntariamente, o mediante los demás mecanismos de validación disponibles cuando no se haya registrado dicho documento), con el fin de evitar eliminaciones fraudulentas, erróneas o no autorizadas.</p>
+      <p>Una vez recibida, revisada y verificada la solicitud, y confirmada por el Responsable a través del canal oficial, la supresión efectiva de los registros en la base de datos se ejecutará dentro de un plazo máximo de <strong>treinta (30) días hábiles</strong>, salvo que exista un deber legal o contractual de conservar determinada información. Durante el trámite de verificación y el plazo de ejecución, los datos permanecerán almacenados bajo resguardo. El Responsable también puede depurar o eliminar registros directamente en Supabase cuando lo considere procedente por razones operativas, técnicas o de seguridad.</p>
+    </section>
+
+    <section id="derechos">
+      <h2>6. Derechos del titular</h2>
+      <p>El Titular puede ejercer los derechos de conocer, actualizar, rectificar, suprimir sus datos y revocar la autorización otorgada, así como solicitar prueba de la autorización y presentar quejas ante la autoridad de protección de datos competente.</p>
+      <p>Para ejercer estos derechos, escribe a <a href="mailto:dalug.1996@gmail.com">dalug.1996@gmail.com</a> indicando tu nombre, un medio de contacto, la solicitud concreta y, si aplica, los documentos que permitan verificar tu identidad. La solicitud será atendida en los términos y plazos previstos por la ley aplicable.</p>
+    </section>
+
+    <section id="local">
+      <h2>7. Almacenamiento local y cookies</h2>
+      <p>La Plataforma utiliza el almacenamiento local del navegador para recordar el tema visual y el estado del checklist. Esta información permanece en el dispositivo del Titular y no se utiliza para publicidad ni para seguimiento entre sitios. El Titular puede borrarla desde la configuración de su navegador.</p>
+      <p>La carga del servicio de autenticación y de la librería de Supabase puede implicar conexiones técnicas a sus servidores, sujetas a las políticas de dicho proveedor.</p>
+    </section>
+
+    <section id="aceptacion">
+      <h2>8. Aceptación y modificaciones</h2>
+      <p>Al enviar un formulario o utilizar la Plataforma, el Titular reconoce haber leído y comprendido esta Política, acepta la distinción entre datos obligatorios y opcionales, y autoriza el tratamiento de sus datos en los términos aquí expuestos.</p>
+      <p>El Responsable podrá actualizar esta Política en cualquier momento. La versión vigente será la publicada en la Plataforma, con su fecha de última actualización. Si los cambios son sustanciales, se procurará comunicarlos por los canales disponibles.</p>
+    </section>
+
+    <div class="contact">
+      <strong>Contacto para privacidad y protección de datos</strong>
+      <span>Responsable: Franchesco David Benavides · Colombia</span>
+      <span>Correo oficial: <a href="mailto:dalug.1996@gmail.com">dalug.1996@gmail.com</a></span>
+    </div>
+
+    <div class="note">
+      <strong>Importante:</strong> esta guía no solicita contraseñas, códigos de autenticación en dos pasos ni credenciales privadas. Si alguien te los pide en nombre de esta plataforma, no los compartas.
+    </div>
+
+    <footer class="footer">
+      <a href="./" data-back>← Volver a la guía</a>
+      <span>© 2026 Fran Dev · Política versión 1.1</span>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var btn = document.getElementById('themeToggle');
+  var meta = document.querySelector('meta[name="theme-color"]');
+  function apply(t){
+    root.setAttribute('data-theme', t);
+    var dark = t === 'dark';
+    if(btn){
+      btn.setAttribute('aria-pressed', String(dark));
+      btn.setAttribute('aria-label', dark ? 'Desactivar tema oscuro' : 'Activar tema oscuro');
+      var label = btn.querySelector('span');
+      if(label) label.textContent = dark ? 'Tema claro' : 'Tema oscuro';
+    }
+    if(meta) meta.setAttribute('content', dark ? '#080b0c' : '#f6f8f7');
+  }
+  var stored = null;
+  try{ stored = localStorage.getItem('guia-theme'); }catch(e){}
+  apply(stored || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  if(btn){
+    btn.addEventListener('click', function(){
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      try{ localStorage.setItem('guia-theme', next); }catch(e){}
+      apply(next);
+    });
+  }
+
+  var local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if(local){
+    Array.prototype.forEach.call(document.querySelectorAll('[data-back]'), function(a){
+      a.setAttribute('href', 'GUIA-RECUPERACION-UBISOFT.html');
+    });
+  }
+})();
+</script>
+</body>
+</html>
