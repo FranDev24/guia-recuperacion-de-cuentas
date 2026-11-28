@@ -36,7 +36,7 @@ Guía paso a paso para **recuperar una cuenta de Ubisoft cuando ya no tienes acc
 
 ## 🤝 Contribuir
 
-¿Encontraste un error o tienes una idea? Abre un [issue](https://github.com/FranDev24/guia-recuperacion-ubisoft/issues/new/choose) o envía un pull request. Lee primero [CONTRIBUTING.md](CONTRIBUTING.md): todo cambio pasa por revisión del autor antes de publicarse.
+¿Encontraste un error o tienes una idea? Abre un [issue](https://github.com/FranDev24/guia-recuperacion-de-cuentas/issues/new/choose) o envía un pull request. Lee primero [CONTRIBUTING.md](CONTRIBUTING.md): todo cambio pasa por revisión del autor antes de publicarse.
 
 ## 🔗 Conecta conmigo
 

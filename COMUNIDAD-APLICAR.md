@@ -54,20 +54,20 @@ git push origin main
 Issues ya están activos; solo falta Discussions, que es donde apunta la plantilla de contacto.
 
 ```powershell
-gh repo edit FranDev24/guia-recuperacion-ubisoft --enable-issues --enable-discussions
+gh repo edit FranDev24/guia-recuperacion-de-cuentas --enable-issues --enable-discussions
 ```
 
 ### 3. Aplicar la protección de `main`
 
 ```powershell
-gh api -X PUT repos/FranDev24/guia-recuperacion-ubisoft/branches/main/protection --input .github/branch-protection.json
+gh api -X PUT repos/FranDev24/guia-recuperacion-de-cuentas/branches/main/protection --input .github/branch-protection.json
 ```
 
 ### 4. Verificar
 
 ```powershell
-gh api repos/FranDev24/guia-recuperacion-ubisoft --jq '{has_issues,has_discussions,default_branch,private}'
-gh api repos/FranDev24/guia-recuperacion-ubisoft/branches/main/protection --jq '{required_pull_request_reviews,allow_force_pushes,allow_deletions,required_conversation_resolution,enforce_admins}'
+gh api repos/FranDev24/guia-recuperacion-de-cuentas --jq '{has_issues,has_discussions,default_branch,private}'
+gh api repos/FranDev24/guia-recuperacion-de-cuentas/branches/main/protection --jq '{required_pull_request_reviews,allow_force_pushes,allow_deletions,required_conversation_resolution,enforce_admins}'
 ```
 
 Resultado esperado: `has_issues: true`, `has_discussions: true`, `required_pull_request_reviews` con `required_approving_review_count: 1`, `allow_force_pushes: false`, `allow_deletions: false`, `required_conversation_resolution: true`.
@@ -75,8 +75,8 @@ Resultado esperado: `has_issues: true`, `has_discussions: true`, `required_pull_
 ## Reversión (si decides volver atrás)
 
 ```powershell
-gh api -X DELETE repos/FranDev24/guia-recuperacion-ubisoft/branches/main/protection
-gh repo edit FranDev24/guia-recuperacion-ubisoft --enable-discussions=false
+gh api -X DELETE repos/FranDev24/guia-recuperacion-de-cuentas/branches/main/protection
+gh repo edit FranDev24/guia-recuperacion-de-cuentas --enable-discussions=false
 ```
 
 Los archivos locales seguirían en el repo; para quitarlos habría que hacer otro commit.

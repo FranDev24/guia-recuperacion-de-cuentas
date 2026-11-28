@@ -7,8 +7,8 @@ La guía ya está publicada y hay personas usándola. Por eso **ningún cambio s
 ## Antes de empezar
 
 - Lee la [guía publicada](https://guia-recuperacion-ubisoft.vercel.app) y comprueba si el problema ya está corregido.
-- Revisa los [issues abiertos](https://github.com/FranDev24/guia-recuperacion-ubisoft/issues) para no duplicar reportes.
-- Para preguntas generales, usa [Discussions](https://github.com/FranDev24/guia-recuperacion-ubisoft/discussions).
+- Revisa los [issues abiertos](https://github.com/FranDev24/guia-recuperacion-de-cuentas/issues) para no duplicar reportes.
+- Para preguntas generales, usa [Discussions](https://github.com/FranDev24/guia-recuperacion-de-cuentas/discussions).
 
 ## Reportar un error o sugerir una mejora
 

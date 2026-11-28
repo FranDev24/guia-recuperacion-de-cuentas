@@ -1,11 +1,11 @@
 blank_issues_enabled: false
 contact_links:
   - name: Preguntas y dudas generales
-    url: https://github.com/FranDev24/guia-recuperacion-ubisoft/discussions
+    url: https://github.com/FranDev24/guia-recuperacion-de-cuentas/discussions
     about: Usa Discussions para preguntas, ideas abiertas y conversación de la comunidad.
   - name: Probar la guía publicada
     url: https://guia-recuperacion-ubisoft.vercel.app
     about: Comprueba primero si lo que reportas ocurre en la versión oficial.
   - name: Normas para contribuir
-    url: https://github.com/FranDev24/guia-recuperacion-ubisoft/blob/main/CONTRIBUTING.md
+    url: https://github.com/FranDev24/guia-recuperacion-de-cuentas/blob/main/CONTRIBUTING.md
     about: Lee cómo proponer cambios antes de abrir un pull request.
