@@ -699,14 +699,14 @@
 
 /* ===== Profile Dropdown ===== */
 .profile-dropdown{position:relative;width:100%}
-.profile-btn{width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;display:flex;align-items:center;justify-content:space-between;cursor:transition;gap:12px}
+.profile-btn{width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;gap:12px}
 .profile-btn[aria-expanded="true"]{border-color:var(--accent);background:var(--surface-2)}
 .profile-btn:hover{border-color:var(--line-strong)}
 .profile-initials{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-soft));color:var(--accent-ink);font:italic bold 14px/1.5 system-ui;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .profile-name{font-weight:600;white-space:nowrap}
 .profile-dropdown-arrow{width:0;height:0;border-left:6px solid var(--ink);border-top:6px solid transparent;border-bottom:6px solid transparent}
 .profile-dropdown[aria-expanded="true"] .profile-dropdown-arrow{border-left:6px solid var(--accent);border-top:0;border-bottom:0}
-.profile-content{position:absolute;top:100%;left:0;margin-top:8px;width:260px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;min-width:260px;box-shadow:0 12px 32px rgba(0,0,0,.15);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s ease,visibility .2s ease,transform .2s ease}
+.profile-content{position:absolute;top:100%;left:0;margin-top:8px;width:260px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;min-width:260px;box-shadow:0 12px 32px rgba(0,0,0,.15);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease}
 .profile-dropdown[aria-expanded="true"] .profile-content{opacity:1;visibility:visible;transform:translateY(0)}
 .profile-header{display:flex;align-items:center;gap:16px;margin-bottom:24px}
 .profile-avatar{width:64px;height:64px;border-radius:8px;object-fit:cover;background:#e2e8f0}
@@ -719,6 +719,7 @@
 .profile-menu-item.divider{height:1px;margin:8px 0;background:var(--line);border:none}
 .profile-menu-item.danger{color:var(--danger);background:rgba(251,113,133,.05)}
 .profile-menu-item.danger:hover{background:rgba(251,113,133,.08)}
+.profile-divider{height:1px;margin:8px 0;background:var(--line);border:none}
 /* ===== Print ===== */
 
   /* ===== Print ===== */
@@ -1411,6 +1412,10 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
     <input id="authDocumento" name="documento" type="text" autocomplete="off" placeholder="Cédula, tarjeta de identidad o extranjera">
 
     <p class="auth-policy">Al enviar el formulario aceptas la <a href="politica-de-privacidad.html" target="_blank" rel="noopener">Política de Tratamiento de Datos Personales y Privacidad</a>. Allí se detallan los datos recolectados, su finalidad, almacenamiento, conservación y cómo solicitar su eliminación.</p>
+    <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
+    <button class="auth-submit" id="authSubmit" type="submit">Enviar enlace</button>
+    <button class="auth-delete" id="authDelete" type="button">Solicitar eliminación de mis datos</button>
+  </form>
     <!-- Perfil de usuario desplegable -->
     <div class="profile-dropdown" id="profileDropdown">
       <button class="profile-btn" aria-haspopup="true" aria-expanded="false" aria-label="Menú de perfil">
@@ -1420,7 +1425,7 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
           <path d="M7.41 8.59L10.59 11.76 14.18 8.28 20 13.97l-4.59 4.68L18.3 21 21 19.3l4.59-4.68L12 7.79 7.41 8.59z"/>
         </svg>
       </button>
-      <div class="profile-dropdown-content" id="profileContent">
+      <div class="profile-content" id="profileContent">
         <div class="profile-header">
           <img src="https://ui-avatars.com/api/?name=User&background=080b0c&color=f5c451&size=128&bold=true" alt="Avatar" class="profile-avatar">
           <div class="profile-info">
@@ -1598,6 +1603,13 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
   var submitBtn = document.getElementById('authSubmit');
   var accountDeleteBtn = document.getElementById('accountDelete');
   var deleteBtn = document.getElementById('authDelete');
+  var profileDropdown = document.getElementById('profileDropdown');
+  var profileBtn = profileDropdown ? profileDropdown.querySelector('.profile-btn') : null;
+  var profileInitials = document.getElementById('profileInitials');
+  var profileName = document.getElementById('profileName');
+  var profileEmail = document.getElementById('profileEmail');
+  var profileStatus = document.getElementById('profileStatus');
+  var profileAvatar = document.querySelector('.profile-avatar');
   var hint = document.getElementById('checklistHint');
   var checks = Array.prototype.slice.call(document.querySelectorAll('[data-check]'));
   var session = null;
@@ -1688,8 +1700,36 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
     });
   }
 
+  function profileInitialsFrom(name, email){
+    var source = (name || email || 'Usuario').trim();
+    var parts = source.split(/\s+/).filter(Boolean);
+    var initials = parts.slice(0, 2).map(function(p){ return p.charAt(0); }).join('');
+    return (initials || 'US').toUpperCase().slice(0, 2);
+  }
+
+  function updateProfileUI(s){
+    if(!profileBtn) return;
+    var meta = s && s.user ? (s.user.user_metadata || {}) : {};
+    var name = meta.nombre || (s && s.user ? s.user.email : 'Invitado');
+    var email = s && s.user ? s.user.email : 'Sin sesión';
+    if(profileInitials) profileInitials.textContent = profileInitialsFrom(name, email);
+    if(profileName) profileName.textContent = name || 'Invitado';
+    if(profileEmail) profileEmail.textContent = email;
+    if(profileStatus) profileStatus.textContent = s ? 'Sesión activa' : 'Sin sesión';
+    if(profileAvatar){
+      profileAvatar.src = 'https://ui-avatars.com/api/?name=' + encodeURIComponent(name || 'User') + '&background=080b0c&color=f5c451&size=128&bold=true';
+    }
+  }
+
+  function setProfileOpen(open){
+    if(!profileDropdown) return;
+    profileDropdown.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if(profileBtn) profileBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
   function setSession(s){
     session = s || null;
+    updateProfileUI(session);
     if(session){
       if(statusEl) statusEl.textContent = 'Sesión iniciada como ' + (session.user.email || 'tu cuenta') + '. Tu checklist se guarda automáticamente.';
       if(openBtn) openBtn.textContent = 'Cerrar sesión';
@@ -1777,6 +1817,49 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
 
   if(deleteBtn){
     deleteBtn.addEventListener('click', requestDeletion);
+  }
+
+  if(profileBtn){
+    profileBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      var open = profileDropdown.getAttribute('aria-expanded') === 'true';
+      setProfileOpen(!open);
+    });
+  }
+
+  document.addEventListener('click', function(e){
+    if(profileDropdown && !profileDropdown.contains(e.target)) setProfileOpen(false);
+  });
+
+  var menuMisDatos = document.getElementById('menuMisDatos');
+  var menuChecklist = document.getElementById('menuChecklist');
+  var menuEliminarCuenta = document.getElementById('menuEliminarCuenta');
+
+  if(menuMisDatos){
+    menuMisDatos.addEventListener('click', function(e){
+      e.preventDefault();
+      setProfileOpen(false);
+      var emailInput = document.getElementById('authEmail');
+      if(emailInput) emailInput.focus();
+    });
+  }
+
+  if(menuChecklist){
+    menuChecklist.addEventListener('click', function(e){
+      e.preventDefault();
+      setProfileOpen(false);
+      closeDialog();
+      var target = document.getElementById('checklist');
+      if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  if(menuEliminarCuenta){
+    menuEliminarCuenta.addEventListener('click', function(e){
+      e.preventDefault();
+      setProfileOpen(false);
+      openDeletionDialog();
+    });
   }
 
   
