@@ -1401,8 +1401,8 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
     <p class="auth-policy">Al enviar el formulario aceptas la <a href="politica-de-privacidad.html" target="_blank" rel="noopener">Política de Tratamiento de Datos Personales y Privacidad</a>. Allí se detallan los datos recolectados, su finalidad, almacenamiento, conservación y cómo solicitar su eliminación.</p>
     <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
     <div class="auth-code" id="authCodeWrap">
-      <label for="authCode">Código de 6 dígitos</label>
-      <input id="authCode" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000">
+      <label for="authCode">Código de 8 dígitos</label>
+      <input id="authCode" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" pattern="[0-9]{8}" placeholder="00000000">
       <button class="auth-verify" id="authVerify" type="button">Confirmar código</button>
       <p class="auth-code-note">También puedes abrir el enlace del correo. El código sirve si el enlace no abre.</p>
     </div>
@@ -1755,7 +1755,7 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
     if(!window.supabaseClient){ formMessage('Supabase no está disponible en este momento.'); return; }
     if(!pendingEmail){ formMessage('Primero escribe tu correo y solicita el código.'); return; }
     var code = (codeInput && codeInput.value ? codeInput.value : '').replace(/\D/g, '');
-    if(code.length !== 6){ formMessage('Escribe el código de 6 dígitos que llegó a tu correo.'); return; }
+    if(code.length !== 8){ formMessage('Escribe el código de 8 dígitos que llegó a tu correo.'); return; }
     verifyBtn.disabled = true;
     formMessage('Verificando código…');
     window.supabaseClient.auth.verifyOtp({ email: pendingEmail, token: code, type: 'email' }).then(function(res){
@@ -1772,7 +1772,7 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
   if(verifyBtn) verifyBtn.addEventListener('click', verifyCode);
   if(codeInput){
     codeInput.addEventListener('input', function(){
-      codeInput.value = codeInput.value.replace(/\D/g, '').slice(0, 6);
+      codeInput.value = codeInput.value.replace(/\D/g, '').slice(0, 8);
     });
     codeInput.addEventListener('keydown', function(e){
       if(e.key === 'Enter'){ e.preventDefault(); verifyCode(); }
