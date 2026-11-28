@@ -702,6 +702,15 @@
     font:inherit;font-size:12.5px;font-weight:800;
   }
   .account-password:hover{background:color-mix(in srgb,var(--accent) 20%,transparent)}
+  .account-star{
+    display:inline-flex;align-items:center;gap:7px;text-decoration:none;white-space:nowrap;
+    border:1px solid var(--line-strong);border-radius:999px;padding:8px 13px;
+    background:color-mix(in srgb,var(--surface) 70%,transparent);color:var(--ink);
+    font:inherit;font-size:12.5px;font-weight:800;
+  }
+  .account-star .star-ico{color:var(--accent);font-size:15px;line-height:1}
+  .account-star .star-count{color:var(--muted);font-weight:700}
+  .account-star:hover{border-color:var(--accent);color:var(--accent-ink)}
   .account-btn,.auth-submit{
     border:0;border-radius:999px;padding:9px 16px;cursor:pointer;
     font:inherit;font-size:12.5px;font-weight:800;white-space:nowrap;color:#fff;
@@ -711,6 +720,23 @@
   .account-btn:hover,.auth-submit:hover{background:linear-gradient(135deg,var(--btn-hover),var(--accent-ink))}
   .account-btn:disabled,.auth-submit:disabled{opacity:.6;cursor:wait}
   .account-hint{font-size:12px;color:var(--muted);margin:-4px 0 12px}
+  .consent-banner{
+    position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:80;
+    width:min(560px,calc(100% - 28px));padding:14px 16px;
+    border:1px solid var(--line-strong);border-radius:16px;
+    background:var(--surface);color:var(--ink);
+    box-shadow:0 18px 50px -24px rgba(2,6,23,.55);
+  }
+  .consent-banner[hidden]{display:none}
+  .consent-banner p{margin:0 0 10px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+  .consent-banner p strong{color:var(--ink)}
+  .consent-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .consent-actions button{
+    border:1px solid var(--line-strong);border-radius:999px;padding:7px 13px;cursor:pointer;
+    background:transparent;color:var(--ink);font:inherit;font-size:12px;font-weight:800;
+  }
+  .consent-actions .consent-accept{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent-ink)}
+  .consent-actions button:hover{border-color:var(--accent)}
 
   .auth-dialog{
     position:relative;
@@ -892,6 +918,7 @@
             <span id="accountStatus">Lee y copia todo sin registrarte. Guarda tu checklist con tu correo.</span>
           </div>
           <div class="account-actions">
+            <a class="account-star" id="starRepo" href="https://github.com/FranDev24/guia-recuperacion-ubisoft" target="_blank" rel="noopener noreferrer" aria-label="Dar estrella al repositorio en GitHub (abre en pestaña nueva)"><span class="star-ico" aria-hidden="true">★</span><span>Dar estrella</span><span class="star-count" id="starCount" aria-live="polite"></span></a>
             <button class="account-delete" id="accountDelete" type="button">Solicitar eliminación</button>
             <button class="account-password" id="passwordSetupOpen" type="button" hidden>Crear contraseña</button>
             <button class="account-btn" id="authOpen" type="button">Guardar mi progreso</button>
@@ -1411,10 +1438,10 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
             <span class="social-actions"><span class="social-cta">Seguir</span></span>
           </a>
 
-          <a class="social gh" href="https://github.com/FranDev24" target="_blank" rel="noopener noreferrer">
+          <a class="social gh" href="https://github.com/FranDev24/guia-recuperacion-ubisoft" target="_blank" rel="noopener noreferrer" aria-label="Abrir el repositorio de la guía en GitHub para dar estrella (abre en pestaña nueva)">
             <span class="social-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
-            <span class="social-body"><strong>GitHub</strong><small>FranDev24</small></span>
-            <span class="social-actions"><span class="social-cta">Ver perfil</span></span>
+            <span class="social-body"><strong>GitHub</strong><small>Repositorio de la guía</small></span>
+            <span class="social-actions"><span class="social-cta">Dar estrella</span></span>
           </a>
           </div>
         </div>
@@ -1470,7 +1497,7 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
             <a href="https://x.com/frxn24" target="_blank" rel="noopener noreferrer" aria-label="X: @frxn24 (abre en pestaña nueva)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
             <a href="https://www.threads.com/@frxndev" target="_blank" rel="noopener noreferrer" aria-label="Threads: @frxndev (abre en pestaña nueva)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098c1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015c-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164c1.43 1.783 3.631 2.698 6.54 2.717c2.623-.02 4.358-.631 5.8-2.045c1.647-1.613 1.618-3.593 1.09-4.798c-.31-.71-.873-1.3-1.634-1.75c-.192 1.352-.622 2.446-1.284 3.272c-.886 1.102-2.14 1.704-3.73 1.79c-1.202.065-2.361-.218-3.259-.801c-1.063-.689-1.685-1.74-1.752-2.964c-.065-1.19.408-2.285 1.33-3.082c.88-.76 2.119-1.207 3.583-1.291a14 14 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757c-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32l-1.757-1.18c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388q.163.07.321.142c1.49.7 2.58 1.761 3.154 3.07c.797 1.82.871 4.79-1.548 7.158c-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69q-.362 0-.739.021c-1.836.103-2.98.946-2.916 2.143c.067 1.256 1.452 1.839 2.784 1.767c1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221"/></svg></a>
             <a href="https://www.facebook.com/share/1SnyAj1ebC/" target="_blank" rel="noopener noreferrer" aria-label="Facebook: Fran Dev (abre en pestaña nueva)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
-            <a href="https://github.com/FranDev24" target="_blank" rel="noopener noreferrer" aria-label="GitHub: FranDev24 (abre en pestaña nueva)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+            <a href="https://github.com/FranDev24/guia-recuperacion-ubisoft" target="_blank" rel="noopener noreferrer" aria-label="GitHub: repositorio de la guía (abre en pestaña nueva)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
           </nav>
         </div>
         <p class="disclaimer">Guía elaborada a partir de un caso real de recuperación de cuenta. No está afiliada ni patrocinada por Ubisoft. Los nombres de productos y marcas pertenecen a sus respectivos dueños.</p>
@@ -1478,6 +1505,14 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
       </footer>
 
     </main>
+  </div>
+</div>
+
+<div class="consent-banner" id="consentBanner" hidden role="region" aria-label="Preferencias de privacidad">
+  <p>Usamos Google Analytics solo para entender qué partes de la guía ayudan más y mejorar el contenido. Puedes aceptar o rechazar la medición; tu decisión se guarda en este navegador. Consulta la <a href="politica-de-privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</p>
+  <div class="consent-actions">
+    <button class="consent-accept" id="consentAccept" type="button">Aceptar medición</button>
+    <button class="consent-reject" id="consentReject" type="button">Rechazar</button>
   </div>
 </div>
 
@@ -1690,17 +1725,42 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
     });
   });
 
+  var consentState = null;
+
   window.guideTrack = function(name, params){
-    if(typeof window.gtag === 'function') window.gtag('event', name, params || {});
+    if(typeof window.gtag === 'function' && consentState && consentState.analytics_storage === 'granted'){
+      window.gtag('event', name, params || {});
+    }
   };
 
   (function(){
     var id = root.getAttribute('data-ga-id') || '';
+    var CONSENT_KEY = 'guia-analytics-consent';
+    var banner = document.getElementById('consentBanner');
+    var acceptBtn = document.getElementById('consentAccept');
+    var rejectBtn = document.getElementById('consentReject');
+    var starRepo = document.getElementById('starRepo');
+    var starCount = document.getElementById('starCount');
+
     function load(measurementId){
       if(!measurementId || !/^G-[A-Z0-9]+$/i.test(measurementId)) return;
       window.dataLayer = window.dataLayer || [];
       function gtag(){ window.dataLayer.push(arguments); }
       window.gtag = gtag;
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied'
+      });
+      var saved = null;
+      try{ saved = JSON.parse(localStorage.getItem(CONSENT_KEY) || 'null'); }catch(e){}
+      if(saved && typeof saved === 'object'){
+        consentState = saved;
+        gtag('consent', 'update', saved);
+      } else if(banner){
+        banner.hidden = false;
+      }
       gtag('js', new Date());
       gtag('config', measurementId, { send_page_view: false });
       gtag('event', 'page_view', { page_path: location.pathname || '/' });
@@ -1709,6 +1769,43 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
       s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
       document.head.appendChild(s);
     }
+
+    function setConsent(value){
+      consentState = value;
+      try{ localStorage.setItem(CONSENT_KEY, JSON.stringify(value)); }catch(e){}
+      if(typeof window.gtag === 'function') window.gtag('consent', 'update', value);
+      if(banner) banner.hidden = true;
+      window.guideTrack('consent_update', {
+        analytics: value.analytics_storage === 'granted' ? 'granted' : 'denied',
+        ads: value.ad_storage === 'granted' ? 'granted' : 'denied'
+      });
+    }
+
+    if(acceptBtn){
+      acceptBtn.addEventListener('click', function(){
+        setConsent({ ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+        window.guideTrack('consent_accepted', {});
+      });
+    }
+
+    if(rejectBtn){
+      rejectBtn.addEventListener('click', function(){
+        setConsent({ ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+        window.guideTrack('consent_denied', {});
+      });
+    }
+
+    if(starRepo){
+      starRepo.addEventListener('click', function(){ window.guideTrack('star_click', { source: 'guide' }); });
+    }
+
+    if(starCount && /^https?:$/.test(location.protocol)){
+      fetch('https://api.github.com/repos/FranDev24/guia-recuperacion-ubisoft/stargazers/count', { credentials: 'omit' })
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(c){ if(c && typeof c.count === 'number') starCount.textContent = '(' + c.count + ')'; })
+        .catch(function(){});
+    }
+
     if(id){ load(id); return; }
     if(!/^https?:$/.test(location.protocol)) return;
     if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
