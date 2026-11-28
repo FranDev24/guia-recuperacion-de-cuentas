@@ -696,6 +696,12 @@
     background:transparent;color:var(--ink);font:inherit;font-size:12.5px;font-weight:800;
   }
   .account-delete:hover{border-color:var(--danger,var(--accent));color:var(--danger-ink,var(--accent-ink))}
+  .account-password{
+    border:1px solid var(--accent);border-radius:999px;padding:8px 13px;cursor:pointer;
+    background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent-ink);
+    font:inherit;font-size:12.5px;font-weight:800;
+  }
+  .account-password:hover{background:color-mix(in srgb,var(--accent) 20%,transparent)}
   .account-btn,.auth-submit{
     border:0;border-radius:999px;padding:9px 16px;cursor:pointer;
     font:inherit;font-size:12.5px;font-weight:800;white-space:nowrap;color:#fff;
@@ -707,28 +713,41 @@
   .account-hint{font-size:12px;color:var(--muted);margin:-4px 0 12px}
 
   .auth-dialog{
+    position:relative;
     width:min(440px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;
     padding:0;border:1px solid var(--line-strong);border-radius:18px;
     background:var(--surface);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45);
   }
   .auth-dialog::backdrop{background:rgba(3,7,9,.72);backdrop-filter:blur(3px)}
-  .auth-form{position:relative;display:flex;flex-direction:column;gap:9px;padding:26px}
   .auth-close{
     position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;border-radius:50%;
-    background:var(--surface-2);color:var(--muted);font-size:22px;line-height:1;cursor:pointer;
+    background:var(--surface-2);color:var(--muted);font-size:22px;line-height:1;cursor:pointer;z-index:1;
   }
   .auth-close:hover{color:var(--ink);background:var(--line)}
-  .auth-kicker{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)}
-  .auth-form h2{margin:0;font-size:22px;letter-spacing:-.02em}
-  .auth-form p{margin:0 0 6px;font-size:13px;line-height:1.5;color:var(--muted)}
-  .auth-form label{margin-top:6px;font-size:12.5px;font-weight:800}
-  .auth-form label small{font-weight:600;color:var(--muted)}
-  .auth-form input{
+  .auth-form,.auth-panel{position:relative;display:flex;flex-direction:column;gap:9px;padding:26px}
+  .auth-form[hidden],.auth-panel[hidden]{display:none}
+  .auth-field-group{display:contents}
+  .auth-form.login-mode .signup-only,.auth-form.login-mode .confirm-only{display:none}
+  .auth-form h2,.auth-panel h3{margin:0;font-size:22px;letter-spacing:-.02em}
+  .auth-panel h3{font-size:20px}
+  .auth-form p,.auth-panel p{margin:0 0 6px;font-size:13px;line-height:1.5;color:var(--muted)}
+  .auth-form label,.auth-panel label{margin-top:6px;font-size:12.5px;font-weight:800}
+  .auth-form label small,.auth-panel label small{font-weight:600;color:var(--muted)}
+  .auth-form input,.auth-panel input{
     width:100%;padding:10px 12px;border:1px solid var(--line-strong);border-radius:10px;
     background:var(--bg-2);color:var(--ink);font:inherit;font-size:14px;
   }
-  .auth-form input::placeholder{color:var(--muted);opacity:.75}
-  .auth-form input:focus{outline:3px solid var(--focus,var(--accent));outline-offset:1px;border-color:var(--accent)}
+  .auth-form input::placeholder,.auth-panel input::placeholder{color:var(--muted);opacity:.75}
+  .auth-form input:focus,.auth-panel input:focus{outline:3px solid var(--focus,var(--accent));outline-offset:1px;border-color:var(--accent)}
+  .auth-switch{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:2px}
+  .auth-link{
+    align-self:flex-start;border:0;background:transparent;padding:2px 0;
+    color:var(--accent-ink);font:inherit;font-size:12.5px;font-weight:800;
+    cursor:pointer;text-decoration:underline;text-underline-offset:3px;
+  }
+  .auth-link:hover{color:var(--ink)}
+  .auth-switch[hidden],.auth-link[hidden]{display:none}
+  .auth-form.delete-mode .auth-switch{display:none}
   .auth-privacy{font-size:11.5px!important;margin-top:2px!important}
   .auth-privacy summary{cursor:pointer;color:var(--accent-ink);font-weight:800;list-style:none}
   .auth-privacy summary::-webkit-details-marker{display:none}
@@ -874,6 +893,7 @@
           </div>
           <div class="account-actions">
             <button class="account-delete" id="accountDelete" type="button">Solicitar eliminación</button>
+            <button class="account-password" id="passwordSetupOpen" type="button" hidden>Crear contraseña</button>
             <button class="account-btn" id="authOpen" type="button">Guardar mi progreso</button>
           </div>
         </div>
@@ -1467,29 +1487,64 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
 </button>
 
 <dialog class="auth-dialog" id="authDialog" aria-labelledby="authTitle">
+  <button class="auth-close" id="authClose" type="button" aria-label="Cerrar">×</button>
+
   <form class="auth-form" id="authForm" novalidate>
-    <button class="auth-close" id="authClose" type="button" aria-label="Cerrar">×</button>
     <span class="auth-kicker">Acceso opcional</span>
     <h2 id="authTitle">Guarda tu progreso</h2>
-    <p>La guía se puede leer completa sin registrarte. Tu checklist se guarda en este navegador desde el primer momento. Si quieres recuperarlo en otro dispositivo, confirma tu correo con el enlace que te enviemos.</p>
+    <p id="formIntro">Crea tu cuenta con correo y contraseña. Tu checklist queda guardada automáticamente y podrás recuperarla sin verificar el correo cada vez.</p>
 
     <label for="authEmail">Correo electrónico <span aria-hidden="true">*</span></label>
     <input id="authEmail" name="email" type="email" autocomplete="email" placeholder="tu@correo.com" required>
 
-    <label for="authNombre">Nombre <span aria-hidden="true">*</span></label>
-    <input id="authNombre" name="nombre" type="text" autocomplete="given-name" placeholder="Tu nombre" required>
+    <div class="auth-field-group signup-only" id="signupFields">
+      <label for="authNombre">Nombre <span aria-hidden="true">*</span></label>
+      <input id="authNombre" name="nombre" type="text" autocomplete="given-name" placeholder="Tu nombre" required>
 
-    <label for="authCelular">Celular <span aria-hidden="true">*</span></label>
-    <input id="authCelular" name="celular" type="tel" autocomplete="tel" placeholder="Tu número de celular" required>
+      <label for="authCelular">Celular <span aria-hidden="true">*</span></label>
+      <input id="authCelular" name="celular" type="tel" autocomplete="tel" placeholder="Tu número de celular" required>
 
-    <label for="authDocumento">Documento</label>
-    <input id="authDocumento" name="documento" type="text" autocomplete="off" placeholder="Cédula, tarjeta de identidad o extranjera">
+      <label for="authDocumento">Documento <small>(opcional)</small></label>
+      <input id="authDocumento" name="documento" type="text" autocomplete="off" placeholder="Cédula, tarjeta de identidad o extranjera">
+    </div>
 
-    <p class="auth-policy">Al enviar el formulario aceptas la <a href="politica-de-privacidad.html" target="_blank" rel="noopener">Política de Tratamiento de Datos Personales y Privacidad</a>. Allí se detallan los datos recolectados, su finalidad, almacenamiento, conservación y cómo solicitar su eliminación.</p>
+    <div class="auth-field-group">
+      <label for="authPassword">Contraseña <small id="passwordHint">· mínimo 8 caracteres</small></label>
+      <input id="authPassword" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="Mínimo 8 caracteres" required>
+
+      <div class="confirm-only" id="confirmPasswordField">
+        <label for="authPasswordConfirm">Confirmar contraseña</label>
+        <input id="authPasswordConfirm" name="passwordConfirm" type="password" autocomplete="new-password" minlength="8" placeholder="Repite tu contraseña" required>
+      </div>
+    </div>
+
+    <p class="auth-policy">Al crear tu cuenta aceptas la <a href="politica-de-privacidad.html" target="_blank" rel="noopener">Política de Tratamiento de Datos Personales y Privacidad</a>. Tu contraseña se guarda de forma segura en Supabase Auth: nunca se almacena en texto plano ni en este navegador.</p>
     <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
-    <button class="auth-submit" id="authSubmit" type="submit">Enviar enlace</button>
+    <button class="auth-submit" id="authSubmit" type="submit">Crear cuenta y guardar progreso</button>
+
+    <div class="auth-switch">
+      <button class="auth-link" id="authModeBtn" type="button">¿Ya tienes cuenta? Inicia sesión</button>
+      <button class="auth-link" id="authMagicBtn" type="button" hidden>Entrar con enlace por correo</button>
+    </div>
+
     <button class="auth-delete" id="authDelete" type="button">Solicitar eliminación de mis datos</button>
   </form>
+
+  <section class="auth-panel" id="passwordSetup" hidden aria-labelledby="passwordSetupTitle">
+    <span class="auth-kicker">Seguridad de la cuenta</span>
+    <h3 id="passwordSetupTitle">Crea tu contraseña</h3>
+    <p>Con una contraseña podrás entrar siempre con tu correo, sin depender del enlace de verificación. Se guarda de forma segura en Supabase Auth.</p>
+
+    <label for="newPassword">Nueva contraseña <small>· mínimo 8 caracteres</small></label>
+    <input id="newPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Mínimo 8 caracteres">
+
+    <label for="newPasswordConfirm">Confirmar contraseña</label>
+    <input id="newPasswordConfirm" type="password" autocomplete="new-password" minlength="8" placeholder="Repite tu contraseña">
+
+    <p class="auth-status" id="passwordSetupStatus" role="status" aria-live="polite"></p>
+    <button class="auth-submit" id="passwordSetupSave" type="button">Guardar contraseña</button>
+    <button class="auth-link" id="passwordSetupCancel" type="button">Ahora no</button>
+  </section>
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1649,6 +1704,20 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
   var form = document.getElementById('authForm');
   var formStatus = document.getElementById('authStatus');
   var submitBtn = document.getElementById('authSubmit');
+  var formTitle = document.getElementById('authTitle');
+  var formIntro = document.getElementById('formIntro');
+  var modeBtn = document.getElementById('authModeBtn');
+  var magicBtn = document.getElementById('authMagicBtn');
+  var passwordInput = document.getElementById('authPassword');
+  var passwordConfirmInput = document.getElementById('authPasswordConfirm');
+  var passwordHint = document.getElementById('passwordHint');
+  var passwordSetup = document.getElementById('passwordSetup');
+  var passwordSetupOpen = document.getElementById('passwordSetupOpen');
+  var passwordSetupSave = document.getElementById('passwordSetupSave');
+  var passwordSetupCancel = document.getElementById('passwordSetupCancel');
+  var passwordSetupStatus = document.getElementById('passwordSetupStatus');
+  var newPasswordInput = document.getElementById('newPassword');
+  var newPasswordConfirmInput = document.getElementById('newPasswordConfirm');
   var accountDeleteBtn = document.getElementById('accountDelete');
   var deleteBtn = document.getElementById('authDelete');
   var hint = document.getElementById('checklistHint');
@@ -1667,7 +1736,7 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
   var RING_CIRCUMFERENCE = 2 * Math.PI * 52;
   var session = null;
   var saveTimer;
-  var pendingEmail = '';
+  var authMode = 'register';
   var authNotice = '';
   var isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
   var redirectTo = isLocal ? 'https://guia-recuperacion-ubisoft.vercel.app/' : window.location.origin + window.location.pathname;
@@ -1675,12 +1744,50 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
   try{
     var hashParams = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
     if(hashParams.get('error')){
-      authNotice = 'El enlace de acceso expiró o ya se usó. La guía sigue disponible; pide un código nuevo cuando quieras.';
+      authNotice = 'El enlace de acceso expiró o ya se usó. La guía sigue disponible; pide un enlace nuevo cuando quieras.';
       if(window.history && history.replaceState) history.replaceState(null, '', window.location.pathname + window.location.search);
     }
   }catch(e){}
 
   function checkKey(i){ return 'guia-check-' + i; }
+
+  function passwordKey(uid){ return 'guia-password-ready-' + uid; }
+
+  function isPasswordReady(){
+    if(!session || !session.user) return false;
+    try{ return localStorage.getItem(passwordKey(session.user.id)) === '1'; }catch(e){ return false; }
+  }
+
+  function markPasswordReady(){
+    if(!session || !session.user) return;
+    try{ localStorage.setItem(passwordKey(session.user.id), '1'); }catch(e){}
+    updatePasswordButton();
+  }
+
+  function updatePasswordButton(){
+    if(!passwordSetupOpen) return;
+    passwordSetupOpen.hidden = !session || isPasswordReady();
+  }
+
+  function setAuthMode(mode){
+    authMode = mode;
+    var setup = mode === 'password';
+    if(form) form.hidden = setup;
+    if(passwordSetup) passwordSetup.hidden = !setup;
+    if(form) form.classList.toggle('login-mode', mode === 'login');
+    if(submitBtn) submitBtn.textContent = mode === 'login' ? 'Iniciar sesión' : 'Crear cuenta y guardar progreso';
+    if(modeBtn) modeBtn.textContent = mode === 'login' ? '¿No tienes cuenta? Créala aquí' : '¿Ya tienes cuenta? Inicia sesión';
+    if(magicBtn) magicBtn.hidden = mode !== 'login';
+    if(passwordInput) passwordInput.setAttribute('autocomplete', mode === 'login' ? 'current-password' : 'new-password');
+    if(passwordHint) passwordHint.textContent = mode === 'login' ? '' : '· mínimo 8 caracteres';
+    if(formTitle) formTitle.textContent = mode === 'login' ? 'Bienvenido de nuevo' : 'Guarda tu progreso';
+    if(formIntro) formIntro.textContent = mode === 'login'
+      ? 'Entra con tu correo y contraseña para recuperar tu checklist en cualquier dispositivo.'
+      : 'Crea tu cuenta con correo y contraseña. Tu checklist queda guardada automáticamente y podrás recuperarla sin verificar el correo cada vez.';
+    if(formStatus) formStatus.textContent = '';
+    if(passwordSetupStatus) passwordSetupStatus.textContent = '';
+    if(setup && newPasswordInput) setTimeout(function(){ newPasswordInput.focus(); }, 50);
+  }
 
   function readLocal(){
     return checks.map(function(c, i){
@@ -1810,6 +1917,7 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
   function setSession(s){
     session = s || null;
     setSyncState(session ? 'Sincronizado con tu cuenta' : 'Guardado local', session ? 'ok' : 'local');
+    updatePasswordButton();
     updateProgressUI();
     if(session){
       if(statusEl) statusEl.textContent = 'Sesión iniciada como ' + (session.user.email || 'tu cuenta') + '. Tu checklist se guarda automáticamente.';
@@ -1826,6 +1934,7 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
 
   function showDialog(deleteMode){
     if(!dialog) return;
+    setAuthMode('register');
     if(form) form.classList.toggle('delete-mode', !!deleteMode && !!session);
     try{
       if(dialog.showModal) dialog.showModal();
@@ -1908,33 +2017,135 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
     });
   }
 
+  if(modeBtn){
+    modeBtn.addEventListener('click', function(){
+      setAuthMode(authMode === 'login' ? 'register' : 'login');
+      var emailField = document.getElementById('authEmail');
+      if(emailField) emailField.focus();
+    });
+  }
+
+  if(magicBtn){
+    magicBtn.addEventListener('click', function(){
+      if(!window.supabaseClient){ formMessage('Supabase no está disponible en este momento.'); return; }
+      var email = form.elements.namedItem('email').value.trim();
+      if(!email){ formMessage('Escribe tu correo para enviarte el enlace.'); return; }
+      magicBtn.disabled = true;
+      formMessage('Enviando enlace…');
+      window.supabaseClient.auth.signInWithOtp({
+        email: email,
+        options: { shouldCreateUser: false, emailRedirectTo: redirectTo }
+      }).then(function(res){
+        magicBtn.disabled = false;
+        if(res.error){ formMessage('No se pudo enviar: ' + res.error.message); return; }
+        formMessage('Te enviamos un enlace a ' + email + '. Ábrelo en este mismo navegador.');
+      }).catch(function(err){
+        magicBtn.disabled = false;
+        formMessage('No se pudo enviar: ' + err.message);
+      });
+    });
+  }
+
+  if(passwordSetupOpen){
+    passwordSetupOpen.addEventListener('click', function(){
+      if(!dialog) return;
+      if(!dialog.open) showDialog(false);
+      setAuthMode('password');
+    });
+  }
+
+  if(passwordSetupCancel){
+    passwordSetupCancel.addEventListener('click', closeDialog);
+  }
+
+  if(passwordSetupSave){
+    passwordSetupSave.addEventListener('click', function(){
+      if(!window.supabaseClient){ passwordSetupStatus.textContent = 'Supabase no está disponible en este momento.'; return; }
+      var pass = newPasswordInput ? newPasswordInput.value : '';
+      var confirm = newPasswordConfirmInput ? newPasswordConfirmInput.value : '';
+      if(pass.length < 8){ passwordSetupStatus.textContent = 'La contraseña debe tener al menos 8 caracteres.'; return; }
+      if(pass !== confirm){ passwordSetupStatus.textContent = 'Las contraseñas no coinciden.'; return; }
+      passwordSetupSave.disabled = true;
+      passwordSetupStatus.textContent = 'Guardando contraseña…';
+      window.supabaseClient.auth.updateUser({ password: pass }).then(function(res){
+        passwordSetupSave.disabled = false;
+        if(res.error){ passwordSetupStatus.textContent = 'No se pudo guardar: ' + res.error.message; return; }
+        markPasswordReady();
+        if(newPasswordInput) newPasswordInput.value = '';
+        if(newPasswordConfirmInput) newPasswordConfirmInput.value = '';
+        closeDialog();
+      }).catch(function(err){
+        passwordSetupSave.disabled = false;
+        passwordSetupStatus.textContent = 'No se pudo guardar: ' + err.message;
+      });
+    });
+  }
+
   if(form){
     form.addEventListener('submit', function(e){
       e.preventDefault();
       if(!window.supabaseClient){ formMessage('Supabase no está disponible en este momento.'); return; }
       var email = form.elements.namedItem('email').value.trim();
+      if(!email){ formMessage('Escribe tu correo electrónico.'); return; }
+      var pass = passwordInput ? passwordInput.value : '';
+      var confirm = passwordConfirmInput ? passwordConfirmInput.value : '';
+
+      if(authMode === 'login'){
+        if(!pass){ formMessage('Escribe tu contraseña.'); return; }
+        submitBtn.disabled = true;
+        formMessage('Iniciando sesión…');
+        window.supabaseClient.auth.signInWithPassword({ email: email, password: pass }).then(function(res){
+          submitBtn.disabled = false;
+          if(res.error){ formMessage('No se pudo iniciar sesión: ' + res.error.message); return; }
+          markPasswordReady();
+          formMessage('Sesión iniciada. Tu progreso se recuperó automáticamente.');
+          setTimeout(closeDialog, 400);
+        }).catch(function(err){
+          submitBtn.disabled = false;
+          formMessage('No se pudo iniciar sesión: ' + err.message);
+        });
+        return;
+      }
+
       var nombre = form.elements.namedItem('nombre').value.trim();
       var celular = form.elements.namedItem('celular').value.trim();
       var documento = form.elements.namedItem('documento').value.trim();
-      if(!email || !nombre || !celular){ formMessage('Completa correo, nombre y celular.'); return; }
+      if(!nombre || !celular){ formMessage('Completa nombre y celular.'); return; }
+      if(pass.length < 8){ formMessage('La contraseña debe tener al menos 8 caracteres.'); return; }
+      if(pass !== confirm){ formMessage('Las contraseñas no coinciden.'); return; }
+
       submitBtn.disabled = true;
-      formMessage('Enviando enlace…');
-      window.supabaseClient.auth.signInWithOtp({
+      formMessage('Creando cuenta y guardando tu progreso…');
+      window.supabaseClient.auth.signUp({
         email: email,
+        password: pass,
         options: {
-          shouldCreateUser: true,
           data: { nombre: nombre, celular: celular, documento: documento },
           emailRedirectTo: redirectTo
         }
       }).then(function(res){
         submitBtn.disabled = false;
-        if(res.error){ formMessage('No se pudo enviar: ' + res.error.message); return; }
-        pendingEmail = email;
-        submitBtn.textContent = 'Reenviar enlace';
-        formMessage('Te enviamos un enlace a ' + email + '. Revisa tu bandeja de entrada.');
+        if(res.error){
+          var msg = (res.error.message || '').toLowerCase();
+          if(msg.indexOf('already registered') >= 0 || msg.indexOf('already exists') >= 0){
+            setAuthMode('login');
+            formMessage('Esta cuenta ya existe. Inicia sesión con tu contraseña o usa el enlace por correo.');
+          } else {
+            formMessage('No se pudo crear la cuenta: ' + res.error.message);
+          }
+          return;
+        }
+        if(res.data && res.data.session){
+          setSession(res.data.session);
+          markPasswordReady();
+          formMessage('Cuenta creada y sesión iniciada. Tu progreso ya está guardado.');
+          setTimeout(closeDialog, 400);
+        } else {
+          formMessage('Cuenta creada. Revisa tu correo para confirmarla, o inicia sesión con tu contraseña.');
+        }
       }).catch(function(err){
         submitBtn.disabled = false;
-        formMessage('No se pudo enviar: ' + err.message);
+        formMessage('No se pudo crear la cuenta: ' + err.message);
       });
     });
   }
