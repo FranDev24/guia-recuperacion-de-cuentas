@@ -636,6 +636,12 @@
   .account-bar-text{display:flex;flex-direction:column;gap:2px;min-width:0}
   .account-bar-text strong{font-size:13px;font-weight:800}
   .account-bar-text span{font-size:12px;color:var(--muted);line-height:1.45}
+  .account-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .account-delete{
+    border:1px solid var(--line-strong);border-radius:999px;padding:8px 13px;cursor:pointer;
+    background:transparent;color:var(--ink);font:inherit;font-size:12.5px;font-weight:800;
+  }
+  .account-delete:hover{border-color:var(--danger,var(--accent));color:var(--danger-ink,var(--accent-ink))}
   .account-btn,.auth-submit{
     border:0;border-radius:999px;padding:9px 16px;cursor:pointer;
     font:inherit;font-size:12.5px;font-weight:800;white-space:nowrap;color:#fff;
@@ -679,6 +685,14 @@
   .auth-privacy-body a{color:var(--accent-ink)}
   .auth-status{min-height:18px;font-size:12.5px!important;color:var(--accent-ink)!important;margin:0!important}
   .auth-submit{margin-top:4px;align-self:flex-start}
+  .auth-delete{
+    display:none;align-self:flex-start;margin-top:8px;border:1px solid var(--line-strong);border-radius:999px;
+    padding:9px 16px;background:transparent;color:var(--ink);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;
+  }
+  .auth-delete:hover{border-color:var(--danger,var(--accent));color:var(--danger-ink,var(--accent-ink))}
+  .auth-delete:disabled{opacity:.6;cursor:wait}
+  .auth-form.delete-mode label,.auth-form.delete-mode input,.auth-form.delete-mode .auth-submit{display:none}
+  .auth-form.delete-mode .auth-delete{display:inline-flex}
 
   /* ===== Print ===== */
   @media print{
@@ -798,7 +812,10 @@
           <strong>Tu progreso, siempre contigo</strong>
           <span id="accountStatus">Lee y copia todo sin registrarte. Guarda tu checklist con tu correo.</span>
         </div>
-        <button class="account-btn" id="authOpen" type="button">Guardar mi progreso</button>
+        <div class="account-actions">
+          <button class="account-delete" id="accountDelete" type="button">Solicitar eliminación</button>
+          <button class="account-btn" id="authOpen" type="button">Guardar mi progreso</button>
+        </div>
       </div>
 
       <header class="hero">
@@ -1369,13 +1386,14 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
     <details class="auth-privacy">
       <summary>Privacidad de tus datos</summary>
       <div class="auth-privacy-body">
-        <p><strong>Recopilación y finalidad.</strong> Para completar el registro solicitamos correo electrónico, nombre, número de celular y documento de identidad. El correo permite enviar el enlace de acceso, acreditar la identidad del usuario y recuperar el progreso guardado. El nombre y el celular integran el perfil de registro y habilitan la comunicación cuando es necesario prestar soporte. El documento se conserva con fines de control interno y análisis de este proyecto; no se publica ni se exhibe en la guía. El conjunto de datos registrados también se considera al atender solicitudes de recuperación de la cuenta y de supresión de información, de modo que el responsable pueda verificar la identidad del titular antes de gestionarlas.</p>
-        <p><strong>Acceso a la información.</strong> Los datos se alojan en Supabase, proveedor de almacenamiento de la guía. Las reglas de acceso limitan a cada persona a consultar y actualizar únicamente su propia información. El responsable del proyecto puede acceder a los registros para brindar soporte y revisar solicitudes de recuperación o supresión. Este proyecto no prevé la venta ni la cesión de la información a terceros.</p>
-        <p><strong>Conservación y supresión.</strong> No existe un borrado automático: la información se conserva mientras la guía permanezca operativa. Para solicitar acceso, rectificación o supresión, escribe directamente al responsable en <a href="mailto:dalug.1996@gmail.com">dalug.1996@gmail.com</a>. La solicitud queda registrada como pendiente y los datos no se eliminan hasta que el responsable la revise, verifique la identidad del titular con la información registrada y confirme a través de ese mismo correo. A partir de la confirmación, la supresión se ejecuta en un plazo máximo de 30 días hábiles; durante ese intervalo la información continúa almacenada. El responsable también puede eliminar los registros directamente en Supabase. Al enviar el formulario, aceptas el tratamiento aquí descrito.</p>
+        <p><strong>Recopilación y finalidad.</strong> Para completar el registro solicitamos correo electrónico, nombre, número de celular y documento de identidad. El correo permite enviarte el enlace de acceso y recuperar el progreso guardado. El nombre y el celular integran tu perfil y nos permiten contactarte cuando haga falta soporte. El documento se guarda para control interno y análisis de este proyecto; no se publica ni se muestra en la guía. Estos datos también se usan para atender solicitudes de recuperación de cuenta y de supresión de información.</p>
+        <p><strong>Acceso a la información.</strong> Los datos se alojan en Supabase, proveedor de almacenamiento de la guía. Las reglas de acceso permiten que cada persona consulte y actualice únicamente su propia información. El responsable del proyecto puede acceder a los registros para brindar soporte y gestionar solicitudes de recuperación o supresión. Este proyecto no prevé la venta ni la cesión de la información a terceros.</p>
+        <p><strong>Conservación y supresión.</strong> No hay un plazo fijo de eliminación: la información se conserva mientras la guía permanezca operativa. Para pedir acceso, rectificación o supresión de tus datos, usa el botón «Solicitar eliminación de mis datos» o escribe al responsable en <a href="mailto:dalug.1996@gmail.com">dalug.1996@gmail.com</a>. Tu solicitud queda registrada como pendiente; los datos no se eliminan hasta que el responsable la revise y confirme por ese mismo correo. El responsable también puede eliminar registros directamente en Supabase. Al enviar el formulario, aceptas el tratamiento aquí descrito.</p>
       </div>
     </details>
     <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
     <button class="auth-submit" id="authSubmit" type="submit">Enviar enlace de acceso</button>
+    <button class="auth-delete" id="authDelete" type="button">Solicitar eliminación de mis datos</button>
   </form>
 </dialog>
 
@@ -1536,6 +1554,8 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
   var form = document.getElementById('authForm');
   var formStatus = document.getElementById('authStatus');
   var submitBtn = document.getElementById('authSubmit');
+  var accountDeleteBtn = document.getElementById('accountDelete');
+  var deleteBtn = document.getElementById('authDelete');
   var hint = document.getElementById('checklistHint');
   var checks = Array.prototype.slice.call(document.querySelectorAll('[data-check]'));
   var session = null;
@@ -1626,12 +1646,51 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
     }
   }
 
-  function openDialog(){
-    if(session || !dialog) return;
+  function showDialog(deleteMode){
+    if(!dialog) return;
+    if(form) form.classList.toggle('delete-mode', !!deleteMode && !!session);
     try{
       if(dialog.showModal) dialog.showModal();
       else dialog.setAttribute('open', '');
     }catch(e){ dialog.setAttribute('open', ''); }
+  }
+
+  function openDialog(){
+    if(session || !dialog) return;
+    showDialog(false);
+  }
+
+  function openDeletionDialog(){
+    if(!session){
+      showDialog(false);
+      formMessage('Inicia sesión con tu correo para solicitar la eliminación de tus datos.');
+      return;
+    }
+    showDialog(true);
+    if(deleteBtn) deleteBtn.focus();
+  }
+
+  function requestDeletion(){
+    if(!session){
+      showDialog(false);
+      formMessage('Inicia sesión con tu correo para solicitar la eliminación de tus datos.');
+      return;
+    }
+    if(!window.supabaseClient){ formMessage('Supabase no está disponible en este momento.'); return; }
+    deleteBtn.disabled = true;
+    formMessage('Registrando tu solicitud…');
+    window.supabaseClient.from('deletion_requests').upsert({
+      user_id: session.user.id,
+      email: session.user.email,
+      status: 'pendiente'
+    }, { onConflict: 'user_id', ignoreDuplicates: true }).then(function(res){
+      deleteBtn.disabled = false;
+      if(res.error){ formMessage('No se pudo registrar: ' + res.error.message); return; }
+      formMessage('Solicitud registrada. El responsable la revisará y te confirmará por correo.');
+    }).catch(function(err){
+      deleteBtn.disabled = false;
+      formMessage('No se pudo registrar: ' + err.message);
+    });
   }
 
   if(openBtn){
@@ -1649,6 +1708,14 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
       try{ if(dialog.close) dialog.close(); else dialog.removeAttribute('open'); }
       catch(e){ dialog.removeAttribute('open'); }
     });
+  }
+
+  if(accountDeleteBtn){
+    accountDeleteBtn.addEventListener('click', openDeletionDialog);
+  }
+
+  if(deleteBtn){
+    deleteBtn.addEventListener('click', requestDeletion);
   }
 
   if(form){

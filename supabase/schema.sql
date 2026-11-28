@@ -18,8 +18,16 @@ create table if not exists public.checklists (
   updated_at timestamptz not null default now()
 );
 
+create table if not exists public.deletion_requests (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  email text not null,
+  status text not null default 'pendiente',
+  created_at timestamptz not null default now()
+);
+
 alter table public.profiles enable row level security;
 alter table public.checklists enable row level security;
+alter table public.deletion_requests enable row level security;
 
 -- Perfiles: cada usuario solo accede a su propia fila.
 drop policy if exists "profiles_select_own" on public.profiles;
@@ -53,4 +61,16 @@ drop policy if exists "checklists_update_own" on public.checklists;
 create policy "checklists_update_own"
   on public.checklists for update to authenticated
   using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+
+-- Solicitudes de eliminación: cada usuario registra y consulta la suya.
+-- No hay política de actualización para el usuario: el responsable gestiona el estado desde el dashboard.
+drop policy if exists "deletion_requests_select_own" on public.deletion_requests;
+create policy "deletion_requests_select_own"
+  on public.deletion_requests for select to authenticated
+  using (auth.uid() = user_id);
+
+drop policy if exists "deletion_requests_insert_own" on public.deletion_requests;
+create policy "deletion_requests_insert_own"
+  on public.deletion_requests for insert to authenticated
   with check (auth.uid() = user_id);
