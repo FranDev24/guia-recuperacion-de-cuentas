@@ -670,6 +670,13 @@
   .auth-form input::placeholder{color:var(--muted);opacity:.75}
   .auth-form input:focus{outline:3px solid var(--focus,var(--accent));outline-offset:1px;border-color:var(--accent)}
   .auth-privacy{font-size:11.5px!important;margin-top:2px!important}
+  .auth-privacy summary{cursor:pointer;color:var(--accent-ink);font-weight:800;list-style:none}
+  .auth-privacy summary::-webkit-details-marker{display:none}
+  .auth-privacy summary::before{content:"▸ ";display:inline-block}
+  .auth-privacy[open] summary::before{content:"▾ "}
+  .auth-privacy-body{padding:6px 0 0 2px;line-height:1.5;color:var(--muted)}
+  .auth-privacy-body p{margin:0 0 6px;font-size:11.5px}
+  .auth-privacy-body a{color:var(--accent-ink)}
   .auth-status{min-height:18px;font-size:12.5px!important;color:var(--accent-ink)!important;margin:0!important}
   .auth-submit{margin-top:4px;align-self:flex-start}
 
@@ -1359,7 +1366,13 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
     <label for="authDocumento">Documento</label>
     <input id="authDocumento" name="documento" type="text" autocomplete="off" placeholder="Cédula, tarjeta de identidad o extranjera">
 
-    <p class="auth-privacy">Te enviaremos un enlace de acceso a tu correo. Solo guardamos estos datos para tu progreso y para contactarte sobre la guía.</p>
+    <details class="auth-privacy">
+      <summary>Privacidad de tus datos</summary>
+      <div class="auth-privacy-body">
+        <p>Usamos tu correo, nombre y celular para crear tu acceso, guardar tu checklist y enviarte el enlace de ingreso. El campo Documento se usa únicamente para estudios internos y no se muestra públicamente.</p>
+        <p>Los datos se guardan en Supabase con acceso restringido a tu cuenta. No los vendemos ni los compartimos con terceros. Puedes pedir su eliminación escribiendo a <a href="mailto:dalug.1996@gmail.com">dalug.1996@gmail.com</a>.</p>
+      </div>
+    </details>
     <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
     <button class="auth-submit" id="authSubmit" type="submit">Enviar enlace de acceso</button>
   </form>
