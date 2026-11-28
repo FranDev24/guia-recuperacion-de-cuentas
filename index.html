@@ -1760,7 +1760,7 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
     formMessage('Verificando código…');
     window.supabaseClient.auth.verifyOtp({ email: pendingEmail, token: code, type: 'email' }).then(function(res){
       verifyBtn.disabled = false;
-      if(res.error){ formMessage('Código incorrecto o expirado. Pide uno nuevo.'); return; }
+      if(res.error){ formMessage('Código incorrecto o expirado: ' + res.error.message + '. Pide uno nuevo.'); return; }
       formMessage('¡Listo! Sesión iniciada.');
       setTimeout(closeDialog, 700);
     }).catch(function(err){
