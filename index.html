@@ -1635,13 +1635,16 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
   function saveProfile(s){
     if(!window.supabaseClient) return Promise.resolve();
     var meta = s.user.user_metadata || {};
-    return window.supabaseClient.from('profiles').upsert({
+    var r = window.supabaseClient.from('profiles').upsert({
       user_id: s.user.id,
       email: s.user.email,
       nombre: meta.nombre || '',
       celular: meta.celular || '',
       documento: meta.documento || null
     }, { onConflict: 'user_id' });
+    // asegurar que sea un Promise
+    if(r && typeof r.then === 'function') return r;
+    return Promise.resolve(r);
   }
 
   function syncChecklist(){
@@ -1666,7 +1669,7 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
       if(statusEl) statusEl.textContent = 'Sesión iniciada como ' + (session.user.email || 'tu cuenta') + '. Tu checklist se guarda automáticamente.';
       if(openBtn) openBtn.textContent = 'Cerrar sesión';
       if(hint) hint.textContent = 'Tu checklist se guarda en tu cuenta y se recupera en cualquier dispositivo.';
-      saveProfile(session).catch(function(){});
+      saveProfile(session).catch(function(err){ formMessage('Error guardando perfil: ' + (err.message||err)); });
       loadChecklist(session);
     } else {
       if(statusEl) statusEl.textContent = 'Lee y copia todo sin registrarte. Guarda tu checklist con tu correo.';
