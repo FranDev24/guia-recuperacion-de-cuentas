@@ -74,3 +74,16 @@ drop policy if exists "deletion_requests_insert_own" on public.deletion_requests
 create policy "deletion_requests_insert_own"
   on public.deletion_requests for insert to authenticated
   with check (auth.uid() = user_id);
+
+-- Geolocalización aproximada del perfil. No se almacena la IP cruda.
+alter table public.profiles add column if not exists continente text;
+alter table public.profiles add column if not exists pais text;
+alter table public.profiles add column if not exists region text;
+alter table public.profiles add column if not exists ciudad text;
+alter table public.profiles add column if not exists codigo_postal text;
+alter table public.profiles add column if not exists zona_horaria text;
+alter table public.profiles add column if not exists idioma text;
+alter table public.profiles add column if not exists latitud double precision;
+alter table public.profiles add column if not exists longitud double precision;
+alter table public.profiles add column if not exists fuente_ubicacion text;
+alter table public.profiles add column if not exists ubicacion_actualizada_en timestamptz;

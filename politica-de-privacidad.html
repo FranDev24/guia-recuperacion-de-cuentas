@@ -168,7 +168,7 @@
   <main class="policy">
     <span class="kicker">Documento legal</span>
     <h1>Política de Tratamiento de Datos Personales y Privacidad</h1>
-    <p class="meta">Versión 1.2 · Última actualización: noviembre de 2026</p>
+    <p class="meta">Versión 1.3 · Última actualización: noviembre de 2026</p>
     <p class="lead">Esta política explica qué datos recopila la plataforma, para qué se usan, dónde se almacenan, cuánto tiempo se conservan y cómo puedes ejercer tus derechos.</p>
 
     <nav class="toc" aria-label="Contenido de la política">
@@ -181,6 +181,7 @@
         <li><a href="#conservacion">Conservación y supresión</a></li>
         <li><a href="#derechos">Derechos del titular</a></li>
         <li><a href="#local">Almacenamiento local</a></li>
+        <li><a href="#geolocalizacion">Geolocalización aproximada</a></li>
         <li><a href="#analitica">Analítica y consentimiento</a></li>
         <li><a href="#aceptacion">Aceptación y modificaciones</a></li>
       </ol>
@@ -254,15 +255,22 @@
       <p>La carga del servicio de autenticación y de la librería de Supabase puede implicar conexiones técnicas a sus servidores, sujetas a las políticas de dicho proveedor.</p>
     </section>
 
+    <section id="geolocalizacion">
+      <h2>8. Geolocalización aproximada</h2>
+      <p>Cuando el Titular crea una cuenta o inicia sesión, la Plataforma consulta los datos de ubicación aproximada que la red de Vercel adjunta a cada petición: continente, país, región, ciudad, código postal, zona horaria y coordenadas aproximadas. Estos datos se obtienen de forma automática, sin pedir permisos al dispositivo y sin consultar servicios externos de mapas.</p>
+      <p>También se guarda el idioma declarado por el navegador y la fecha de actualización. La dirección IP completa NO se almacena. La finalidad es entender desde qué regiones se usa la guía y adaptar futuras mejoras; los datos se asocian al perfil del Titular en Supabase y se rigen por las mismas políticas de acceso y eliminación descritas en esta Política.</p>
+      <p>La geolocalización por red es aproximada y puede ser inexacta. La Plataforma no utiliza estos datos para decisiones automatizadas con efectos legales ni para publicidad dirigida. En futuras versiones, si se solicita información más precisa del dispositivo, se pedirá consentimiento explícito antes de recogerla.</p>
+    </section>
+
     <section id="analitica">
-      <h2>8. Analítica y consentimiento</h2>
+      <h2>9. Analítica y consentimiento</h2>
       <p>Para medir el uso de la Plataforma y mejorar los contenidos, se puede activar Google Analytics 4 solo cuando el Responsable ha configurado un identificador de medición y el Titular ha otorgado su consentimiento. Antes de cargar la etiqueta se aplica el modo de consentimiento de Google: analítica y publicidad permanecen denegadas por defecto y solo se habilitan tras una decisión explícita.</p>
       <p>Los eventos enviados son de uso general (por ejemplo, apertura de la página, ingreso, creación de cuenta y cambios en el checklist) y no incluyen correos, nombres, documentos, contraseñas ni otros datos personales. La decisión se guarda en el navegador del Titular bajo la clave <code>guia-analytics-consent</code> y puede cambiarse borrando ese almacenamiento local o desde el banner de privacidad cuando esté disponible.</p>
       <p>El botón «Dar estrella» abre el repositorio público en GitHub para que el Titular decida libremente si otorga una estrella. La Plataforma solo consulta el contador público de estrellas y no realiza acciones autenticadas en nombre del Titular.</p>
     </section>
 
     <section id="aceptacion">
-      <h2>9. Aceptación y modificaciones</h2>
+      <h2>10. Aceptación y modificaciones</h2>
       <p>Al enviar un formulario o utilizar la Plataforma, el Titular reconoce haber leído y comprendido esta Política, acepta la distinción entre datos obligatorios y opcionales, y autoriza el tratamiento de sus datos en los términos aquí expuestos.</p>
       <p>El Responsable podrá actualizar esta Política en cualquier momento. La versión vigente será la publicada en la Plataforma, con su fecha de última actualización. Si los cambios son sustanciales, se procurará comunicarlos por los canales disponibles.</p>
     </section>
@@ -279,7 +287,7 @@
 
     <footer class="footer">
       <a href="./" data-back>← Volver a la guía</a>
-      <span>© 2026 Fran Dev · Política versión 1.2</span>
+      <span>© 2026 Fran Dev · Política versión 1.3</span>
     </footer>
   </main>
 </div>

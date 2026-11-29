@@ -1979,19 +1979,62 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
     if(formStatus) formStatus.textContent = msg;
   }
 
+  var locationDataPromise = null;
+
+  function getLocationData(){
+    if(locationDataPromise) return locationDataPromise;
+    var base = {
+      source: 'no-disponible', continent: '', country: '', region: '', city: '',
+      postalCode: '', timezone: '', latitude: null, longitude: null,
+      idioma: navigator.language || ''
+    };
+    if(!window.fetch){ locationDataPromise = Promise.resolve(base); return locationDataPromise; }
+    locationDataPromise = window.fetch('/api/geo', { credentials: 'omit' })
+      .then(function(res){ return res.ok ? res.json() : null; })
+      .then(function(geo){
+        if(!geo) return base;
+        return {
+          source: geo.source || 'vercel',
+          continent: geo.continent || '',
+          country: geo.country || '',
+          region: geo.region || '',
+          city: geo.city || '',
+          postalCode: geo.postalCode || '',
+          timezone: geo.timezone || '',
+          latitude: typeof geo.latitude === 'number' ? geo.latitude : null,
+          longitude: typeof geo.longitude === 'number' ? geo.longitude : null,
+          idioma: navigator.language || ''
+        };
+      })
+      .catch(function(){ return base; });
+    return locationDataPromise;
+  }
+
   function saveProfile(s){
     if(!window.supabaseClient) return Promise.resolve();
     var meta = s.user.user_metadata || {};
-    var r = window.supabaseClient.from('profiles').upsert({
-      user_id: s.user.id,
-      email: s.user.email,
-      nombre: meta.nombre || '',
-      celular: meta.celular || '',
-      documento: meta.documento || null
-    }, { onConflict: 'user_id' });
-    // asegurar que sea un Promise
-    if(r && typeof r.then === 'function') return r;
-    return Promise.resolve(r);
+    return getLocationData().then(function(geo){
+      var r = window.supabaseClient.from('profiles').upsert({
+        user_id: s.user.id,
+        email: s.user.email,
+        nombre: meta.nombre || '',
+        celular: meta.celular || '',
+        documento: meta.documento || null,
+        continente: geo.continent || null,
+        pais: geo.country || null,
+        region: geo.region || null,
+        ciudad: geo.city || null,
+        codigo_postal: geo.postalCode || null,
+        zona_horaria: geo.timezone || null,
+        idioma: geo.idioma || null,
+        latitud: geo.latitude,
+        longitud: geo.longitude,
+        fuente_ubicacion: geo.source,
+        ubicacion_actualizada_en: new Date().toISOString()
+      }, { onConflict: 'user_id' });
+      if(r && typeof r.then === 'function') return r;
+      return Promise.resolve(r);
+    });
   }
 
   function syncChecklist(){
@@ -2265,7 +2308,7 @@ Caso [NÚMERO DE CASO]. Gracias.</pre>
         email: email,
         password: pass,
         options: {
-          data: { nombre: nombre, celular: celular, documento: documento },
+          data: { nombre: nombre, celular: celular, documento: documento, idioma: navigator.language || '' },
           emailRedirectTo: redirectTo
         }
       }).then(function(res){
